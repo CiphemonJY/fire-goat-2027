@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<!-- Built by build.js from template.html and data/. Edit those, not the built page. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2027 Fire Goat forecast</title>
+<!-- connect-src falls back to 'none': the birthday and the wish cannot leave the phone. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data: blob:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1c1a17">
+<meta name="description" content="Your birthday, one wish, and a straight answer from the Year of the Fire Goat.">
+<meta property="og:title" content="2027 Fire Goat forecast">
+<meta property="og:description" content="Your birthday, one wish, and a straight answer from the Year of the Fire Goat.">
+<style>
+@font-face{font-family:"Board";font-weight:400;src:url({{FONT_400}}) format("woff2")}
+@font-face{font-family:"Board";font-weight:700;src:url({{FONT_700}}) format("woff2")}
+@font-face{font-family:"Stems";src:url({{FONT_STEMS}}) format("woff2")}
+/* Charcoal ground, paper ink, hairlines, square corners. Crimson and gold are
+   for the new year. */
+:root{--ground:#1c1a17;--line:#454038;--ink:#f5f1e9;--soft:#b9b0a1;--crimson:#b3322a;--gold:#dcb66c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ground);-webkit-text-size-adjust:100%}
+body{font:400 16px/1.45 "Board",system-ui,sans-serif;color:var(--ink);background:var(--ground)}
+[hidden]{display:none!important}
+[lang=zh]{font-family:"Stems","Songti SC","Noto Serif CJK SC",serif;font-weight:400}
+main{max-width:430px;min-height:100vh;min-height:100svh;margin:0 auto;padding:18px 24px;display:flex;flex-direction:column}
+.badge{color:var(--gold);font-size:14px}
+
+form{flex:1;display:flex;flex-direction:column}
+.sun{flex:1 1 200px;min-height:96px;margin:14px 0;display:grid;place-items:center}
+.sun svg{height:100%;width:100%;max-height:342px}
+label{display:block;font-weight:700;margin-bottom:6px}
+.hint{color:var(--soft);font-weight:400;font-size:14px}
+.field{position:relative;margin-bottom:16px}
+input{display:block;width:100%;min-width:0;height:52px;padding:0 14px;font:400 17px "Board",system-ui,sans-serif;color:var(--ink);
+  background:transparent;border:1px solid var(--soft);border-radius:0;-webkit-appearance:none;appearance:none;color-scheme:dark}
+input::placeholder{color:var(--soft);opacity:1}
+input::-webkit-date-and-time-value{text-align:left}
+/* An empty date field is a blank box on iPhone, so say what to do with it. */
+.pick{display:none}
+@supports (-webkit-touch-callout:none){
+  input.empty+.pick{display:block;position:absolute;left:14px;bottom:14px;color:var(--soft);font-size:17px;line-height:24px;pointer-events:none}
+  input[type=date].empty{color:transparent}
+}
+button,.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 16px;font:700 17px "Board",system-ui,sans-serif;
+  border:1px solid var(--soft);border-radius:0;background:transparent;color:var(--ink);text-decoration:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+.go{background:var(--crimson);border-color:var(--crimson);color:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h1:focus{outline:0}
+.err{color:var(--gold);min-height:24px;font-size:15px;margin:-6px 0 6px}
+.foot{color:var(--soft);font-size:14px;margin-top:12px}
+
+#reveal{flex:1;display:flex;flex-direction:column;gap:14px}
+.card{flex:1;display:flex;flex-direction:column;max-height:720px;border:1px solid var(--gold)}
+.card>div{padding:14px 18px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:12px;align-items:center;border-bottom:1px solid var(--line)}
+h1{font-size:25px;line-height:1.15;letter-spacing:-.015em}
+.tag{color:var(--gold);font-size:15px;margin-top:5px}
+.seal{width:62px;height:62px;display:block}
+.year{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.year p{line-height:1.4}
+h2{font-size:14px;font-weight:400;color:var(--soft)}
+.move,.verdict{text-wrap:balance}
+.move{font-size:21px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.answer{background:var(--crimson);color:#fff}
+.answer h2{color:#fff;overflow-wrap:anywhere}
+.verdict{font-size:22px;font-weight:700;line-height:1.22;letter-spacing:-.01em;margin-top:6px}
+.gentle .answer,.crisis .answer{background:transparent;color:var(--ink);border-top:1px solid var(--line)}
+.gentle .answer h2,.crisis .answer h2{color:var(--soft)}
+.crisis .head,.crisis .year{display:none}
+.crisis .card{flex:none;margin:auto 0}
+.crisis .answer{border:0}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acts :only-child,.crisis #again{grid-column:1/-1}
+
+#saver{position:fixed;inset:0;z-index:2;background:var(--ground);padding:18px 24px;display:flex;flex-direction:column;align-items:center;gap:14px}
+#saver img{flex:1;min-height:0;max-width:100%;object-fit:contain;-webkit-touch-callout:default}
+#saver .acts{width:100%;max-width:382px}
+@media (min-height:740px){.year{gap:26px}.year p{font-size:20px}.year .move{font-size:27px;margin-top:4px}.verdict{font-size:25px}.card>div{padding:18px}}
+@media (max-height:600px){.field{margin-bottom:10px}input,button{height:46px;min-height:46px}.err{min-height:0}}
+@media (min-width:600px){main{min-height:0;height:min(100vh,844px)}}
+</style>
+</head>
+<body>
+<main>
+<form id="ask" novalidate>
+  <p class="badge">2027 FIRE GOAT // LUCK FORECAST</p>
+  <div class="sun"><svg viewBox="0 0 200 200" role="img" aria-label="Ding Wei, the Fire Goat year"><circle cx="100" cy="100" r="98" fill="#b3322a"/><text x="100" y="124" text-anchor="middle" font-family="Stems,Songti SC,serif" font-size="70" fill="#f1d08a">丁未</text></svg></div>
+  <div class="field">
+    <label for="birthday">Birthday <span class="hint">(no birth time needed)</span></label>
+    <input id="birthday" class="empty" type="date" min="1900-01-01" required autocomplete="bday">
+    <span class="pick" aria-hidden="true">Tap to pick a date</span>
+  </div>
+  <div class="field">
+    <label for="wish">One 2027 Wish</label>
+    <input id="wish" type="text" maxlength="80" autocomplete="off" enterkeyhint="go" placeholder="Win the lottery">
+  </div>
+  <p class="err" id="err" role="alert"></p>
+  <button class="go">Pull 2027 Forecast</button>
+  <p class="foot">Just for fun. What you type stays on this phone.</p>
+</form>
+
+<section id="reveal" hidden>
+  <p class="badge">2027 FIRE GOAT // LUCK FORECAST</p>
+  <div class="card">
+    <div class="head">
+      <div><h1 id="who" tabindex="-1"></h1><p class="tag" id="tag"></p></div>
+      <svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#b3322a"/><text x="100" y="124" text-anchor="middle" font-family="Stems,Songti SC,serif" font-size="70" fill="#f1d08a">丁未</text></svg>
+    </div>
+    <div class="year">
+      <p id="vibe"></p>
+      <div><h2>The green light</h2><p class="move" id="move"></p></div>
+    </div>
+    <div class="answer"><h2 id="asked"></h2><p class="verdict" id="verdict" tabindex="-1"></p></div>
+  </div>
+  <div class="acts">
+    <button type="button" id="again">Try Another Wish</button>
+    <button type="button" id="save">Save Card</button>
+  </div>
+</section>
+</main>
+
+<div id="saver" role="dialog" aria-modal="true" aria-label="Save your card" hidden>
+  <p>Press and hold the picture to save it.</p>
+  <img id="shot" alt="Your 2027 forecast card">
+  <div class="acts"><button type="button" id="close">Back</button><a class="btn" id="file" download="fire-goat-2027.png">Download</a></div>
+</div>
+
+<script>
+'use strict';
+const MATRIX = {{MATRIX}};
+const WISHES = {{WISHES}};
+
+// ---------- logic ----------
+
+const STEMS = '甲乙丙丁戊己庚辛壬癸';
+
+/** Day Master for a calendar date. The 60-day cycle never skips, so this is
+ *  plain counting; tests/page.test.js checks every day of 1900 to 2100 against
+ *  lunar-javascript. */
+function dayMaster(date) {
+  const n = (Date.parse(`${date}T00:00:00Z`) / 86400000 - 10957 + 54) % 10;
+  return STEMS[(n + 10) % 10];
+}
+
+function verdictFor(wish, date) {
+  const text = wish.trim().toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, ' ');
+  const hit = WISHES.buckets.find((b) => new RegExp(b.pattern).test(text));
+  if (hit) return { text: hit.verdict, tone: hit.tone || 'dry', bucket: hit.id };
+  const i = (Number(date.slice(8, 10)) + text.length) % WISHES.fallback.length;
+  return { text: WISHES.fallback[i], tone: 'dry', bucket: 'fallback' };
+}
+
+function forecast(date, wish) {
+  const m = MATRIX[dayMaster(date)];
+  return { who: `${m.day_master} × 2027\u00a0Fire\u00a0Goat`, tag: m.element_note, vibe: m.vibe, move: m.green_light, wish: wish.trim().replace(/\s+/g, ' '), verdict: verdictFor(wish, date) };
+}
+
+// ---------- page ----------
+
+const $ = (id) => document.getElementById(id);
+const ideas = ['Win the lottery', 'Get a raise without working harder', 'Finally keep a plant alive', 'Reply to one text on time', 'Become a morning person', 'Open the mystery drawer'];
+let idea = 0;
+setInterval(() => { idea = (idea + 1) % ideas.length; $('wish').placeholder = ideas[idea]; }, 2800);
+
+const pad = (n) => String(n).padStart(2, '0');
+const now = new Date();
+const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+$('birthday').max = today;
+for (const type of ['input', 'change']) $('birthday').addEventListener(type, (e) => e.target.classList.toggle('empty', !e.target.value));
+
+let current = null;
+let picture = null; // the finished PNG, made ahead so Share still counts as a tap
+
+function show(f) {
+  current = f;
+  $('who').textContent = f.who;
+  $('tag').textContent = f.tag;
+  $('vibe').textContent = f.vibe;
+  $('move').textContent = f.move;
+  $('asked').textContent = `You wished: “${f.wish}”`;
+  $('verdict').textContent = f.verdict.text;
+  $('reveal').className = f.verdict.tone;
+  $('save').hidden = f.verdict.tone === 'crisis';
+  $('ask').hidden = true;
+  $('reveal').hidden = false;
+  scrollTo(0, 0);
+  $(f.verdict.tone === 'crisis' ? 'verdict' : 'who').focus({ preventScroll: true });
+  picture = null;
+  if (f.verdict.tone !== 'crisis') draw(f).then((blob) => { if (current === f) picture = blob; });
+}
+
+$('ask').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const date = $('birthday').value;
+  const wish = $('wish').value;
+  const problem = !date ? ['birthday', 'Pick your birthday first.']
+    : date > today ? ['birthday', "That's in the future. Bold, but no."]
+    : date < '1900-01-01' ? ['birthday', 'Pick a year from 1900 on.']
+    : !wish.trim() ? ['wish', 'One wish, please. Small ones count.'] : null;
+  $('err').textContent = problem ? problem[1] : '';
+  if (problem) { $(problem[0]).focus(); return; }
+  document.activeElement.blur(); // puts the phone keyboard away
+  show(forecast(date, wish));
+});
+
+$('again').addEventListener('click', () => {
+  current = null;
+  $('wish').value = '';
+  $('reveal').hidden = true;
+  $('ask').hidden = false;
+  $('wish').focus();
+});
+
+// ---------- the picture: 1080 x 1920, drawn here, no library ----------
+
+function wrap(c, text, width) {
+  const lines = [''];
+  for (let word of text.split(' ')) {
+    const joined = lines[lines.length - 1] ? `${lines[lines.length - 1]} ${word}` : word;
+    if (c.measureText(joined).width <= width) { lines[lines.length - 1] = joined; continue; }
+    if (lines[lines.length - 1]) lines.push('');
+    while (c.measureText(word).width > width) {
+      let n = word.length;
+      while (n > 1 && c.measureText(word.slice(0, n)).width > width) n -= 1;
+      lines[lines.length - 1] = word.slice(0, n);
+      lines.push('');
+      word = word.slice(n);
+    }
+    lines[lines.length - 1] = word;
+  }
+  return lines;
+}
+
+async function draw(f) {
+  await Promise.all(['400 40px Board', '700 40px Board', '40px Stems'].map((s) => document.fonts.load(s, s.includes('Stems') ? '丁未' : 'A')));
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1920;
+  const c = canvas.getContext('2d');
+  const css = getComputedStyle(document.documentElement);
+  const color = (name) => css.getPropertyValue(`--${name}`).trim();
+  const L = 100;
+  const W = 880;
+  const font = (weight, size) => { c.font = `${weight} ${size}px Board, system-ui, sans-serif`; };
+  const block = (text, weight, size, leading, fill, y) => {
+    font(weight, size);
+    c.fillStyle = fill;
+    for (const line of wrap(c, text, W)) { c.fillText(line, L, y + size * 0.82); y += size * leading; }
+    return y;
+  };
+  const height = (text, weight, size, leading) => { font(weight, size); return wrap(c, text, W).length * size * leading; };
+
+  c.fillStyle = color('ground');
+  c.fillRect(0, 0, 1080, 1920);
+  const dry = f.verdict.tone === 'dry';
+  const asked = `You wished: “${f.wish}”`;
+  const answer = height(asked, 400, 36, 1.3) + 24 + height(f.verdict.text, 700, 62, 1.2);
+  // Instagram covers roughly the top and bottom 250px, so words stay between.
+  const top = 1650 - answer - 60;
+  if (dry) { c.fillStyle = color('crimson'); c.fillRect(0, top, 1080, 1920 - top); }
+  else { c.fillStyle = color('line'); c.fillRect(L, top, W, 2); }
+
+  c.fillStyle = color('crimson');
+  c.beginPath(); c.arc(880, 330, 100, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#f1d08a';
+  c.textAlign = 'center';
+  c.font = '72px Stems, serif';
+  c.fillText('丁未', 880, 356);
+  c.textAlign = 'left';
+
+  block('2027 FIRE GOAT', 400, 36, 1.3, color('gold'), 290);
+  block('LUCK FORECAST', 400, 36, 1.3, color('gold'), 338);
+  let y = block(f.who, 700, 78, 1.12, color('ink'), 480);
+  y = block(f.tag, 400, 42, 1.3, color('gold'), y + 16);
+  const rest = height(f.vibe, 400, 44, 1.38) + 60 + 48 + height(f.move, 700, 60, 1.18);
+  y += Math.max(36, (top - y - rest) / 2);
+  y = block(f.vibe, 400, 44, 1.38, color('ink'), y) + 60;
+  y = block('The green light', 400, 36, 1.3, color('soft'), y);
+  block(f.move, 700, 60, 1.18, color('ink'), y);
+
+  y = block(asked, 400, 36, 1.3, dry ? '#fff' : color('soft'), top + 60);
+  block(f.verdict.text, 700, 62, 1.2, dry ? '#fff' : color('ink'), y + 24);
+  return new Promise((done) => canvas.toBlob(done, 'image/png'));
+}
+
+let shotUrl = '';
+function openSaver(blob) {
+  URL.revokeObjectURL(shotUrl);
+  shotUrl = URL.createObjectURL(blob);
+  $('shot').src = shotUrl;
+  $('file').href = shotUrl;
+  $('saver').hidden = false;
+  $('close').focus();
+}
+function closeSaver() { $('saver').hidden = true; $('save').focus(); }
+
+$('save').addEventListener('click', async () => {
+  const f = current;
+  const blob = picture || await draw(f);
+  if (current !== f) return;
+  const files = [new File([blob], 'fire-goat-2027.png', { type: 'image/png' })];
+  // A phone's share sheet has Save Image and Instagram in it. Elsewhere, or if refused, show the picture.
+  if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files })) {
+    try { await navigator.share({ files }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  openSaver(blob);
+});
+$('close').addEventListener('click', closeSaver);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('saver').hidden) closeSaver(); });
+</script>
+</body>
+</html>

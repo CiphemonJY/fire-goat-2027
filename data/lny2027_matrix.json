@@ -1,0 +1,62 @@
+{
+  "甲": {
+    "day_master": "Yang Wood (Jia)",
+    "vibe": "You're a tall tree in a candle's year, so 2027 runs on your ideas. Enjoy it, but don't volunteer to be all of the firewood.",
+    "green_light": "Pitch the weird idea in Q2.",
+    "element_note": "Output Year — High Momentum"
+  },
+  "乙": {
+    "day_master": "Yin Wood (Yi)",
+    "vibe": "You're a vine, and the Goat keeps a warm garden. Expect to grow all over this year, including places nobody asked.",
+    "green_light": "Say yes to the last-minute trip.",
+    "element_note": "Output Year — Quiet Overgrowth"
+  },
+  "丙": {
+    "day_master": "Yang Fire (Bing)",
+    "vibe": "You're the sun, and 2027 brought a candle. It's flattering, slightly competitive, and you both want the good lighting.",
+    "green_light": "Team up with the person you'd normally try to outshine.",
+    "element_note": "Rival Year — Friendly Fire"
+  },
+  "丁": {
+    "day_master": "Yin Fire (Ding)",
+    "vibe": "It's a Ding year and you're a Ding. 2027 is basically your tribute act, so expect company and a few copycats.",
+    "green_light": "Host the dinner. Make everyone else bring the food.",
+    "element_note": "Mirror Year — Double Flame"
+  },
+  "戊": {
+    "day_master": "Yang Earth (Wu)",
+    "vibe": "You're the mountain, and 2027 keeps a fire going on your behalf. Accept the help. Mountains aren't known for asking.",
+    "green_light": "Ask for the favor you've been hinting at for a year.",
+    "element_note": "Support Year — Warm Ground"
+  },
+  "己": {
+    "day_master": "Yin Earth (Ji)",
+    "vibe": "You're garden soil in an earth year with the heating on. Very cozy, very fertile, very easy to never leave the house.",
+    "green_light": "Start the small thing at home, then invite people over to see it.",
+    "element_note": "Support Year — Extra Cozy"
+  },
+  "庚": {
+    "day_master": "Yang Metal (Geng)",
+    "vibe": "You're raw steel, and 2027 is a small, patient flame. It wants to make you useful, and it brought a checklist.",
+    "green_light": "Take the class. Be the worst one there for a month.",
+    "element_note": "Rules Year — Useful Heat"
+  },
+  "辛": {
+    "day_master": "Yin Metal (Xin)",
+    "vibe": "You're fine jewelry under a very close lamp. Everyone else sees the sparkle. You see every fingerprint.",
+    "green_light": "Wear the nice thing you've been saving. A Tuesday counts.",
+    "element_note": "Spotlight Year — Polish Included"
+  },
+  "壬": {
+    "day_master": "Yang Water (Ren)",
+    "vibe": "You're the ocean, and 2027's candle has a crush on you. The old books call you two a match. The Goat is chaperoning.",
+    "green_light": "Introduce two friends who should already know each other.",
+    "element_note": "Match Year — Suspicious Chemistry"
+  },
+  "癸": {
+    "day_master": "Yin Water (Gui)",
+    "vibe": "You're the rain, and 2027 is a candle. One of you has to be careful, and it's the one holding the water.",
+    "green_light": "Pick one fight worth having. Let the other nine evaporate.",
+    "element_note": "Clash Year — Mostly Steam"
+  }
+}

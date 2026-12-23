@@ -1,0 +1,53 @@
+{
+  "buckets": [
+    {
+      "id": "crisis",
+      "tone": "crisis",
+      "pattern": "\\b(suicid(e|al)|kill(ing)? myself|end(ing)? (my life|it all)|(want|wish|like) to die|(hurt|harm)(ing)? myself|self[- ]?harm|not wake up|wish i (was|were) dead)\\b",
+      "verdict": "This one is bigger than a card. Please tell someone near you tonight. In the US you can call or text 988 at any hour. Elsewhere, findahelpline.com lists local lines."
+    },
+    {
+      "id": "gentle",
+      "tone": "gentle",
+      "pattern": "\\b(cancer|chemo|tumou?r|illness|sick|disease|surgery|hospital|remission|recover(y|s|ed)?|get(s)? better soon|pregnan(t|cy)|ivf|fertility|miscarriage|(have|having|for) (a|another) (baby|child|kid)|died|dead|death|passed away|grief|grieving|funeral|divorced?|save my marriage|depress(ed|ion)|anxiety|panic attacks?|sober|sobriety|stop drinking|quit drinking|addict(ion|ed)?|rehab|abuse|evict(ed|ion)|homeless|deport(ed|ation)|custody)\\b",
+      "verdict": "No punchline for this one. Hoping 2027 is gentle with it, and with you."
+    },
+    {
+      "id": "money",
+      "pattern": "\\b(money|lott(o|ery)|jackpot|powerball|mega ?millions|rich(er)?|wealth(y)?|(m|b)illion(aire|s)?|cash|crypto|bitcoin|casino)\\b",
+      "verdict": "Buy one lottery ticket and stop. Statistically, that's the peak."
+    },
+    {
+      "id": "travel",
+      "pattern": "\\b(travel(l?ing)?|vacations?|holiday|trips?|flights?|passport|backpacking|cruise|road ?trip|(visit|go to|move to) (japan|tokyo|italy|paris|europe|hawaii|mexico|korea|thailand|bali|spain|greece))\\b",
+      "verdict": "Book the flight before you check your calendar. Future-you will figure it out."
+    },
+    {
+      "id": "career",
+      "pattern": "\\b(careers?|jobs?|promot(ed|ion)|(a|big|pay|get) raise|boss|coworkers?|new role|interviews?|hired|salary|quit work|at work)\\b",
+      "verdict": "Automate the boring part first, then act very busy."
+    },
+    {
+      "id": "love",
+      "pattern": "\\b(find(ing)? love|fall(ing)? in love|true love|love life|^love$|dating|(a|first|second|third|hot|go on) dates?|date (more|someone|again)|girlfriend|boyfriend|soul ?mate|(a|rich|find|new) (husband|wife)|marr(y|ied|iage)|wedding|engaged|crush|romance|relationship|tinder|hinge)\\b",
+      "verdict": "Your chart says stop overthinking the text and just pick a bar."
+    }
+  ],
+  "fallback": [
+    "Approved, pending one small action by you. That's usually where these stall.",
+    "The Goat has reviewed your wish and would like to see a plan. A bad plan is fine.",
+    "Possible. Annoyingly, it starts on a Tuesday and looks like work.",
+    "Strong wish. Put it on a calendar and it becomes a threat.",
+    "The stars are neutral. Your group chat is not. Tell them and let guilt do the rest.",
+    "Granted in spirit. The paperwork is yours.",
+    "Yes, but slower than you'd like and with more spreadsheets.",
+    "The universe says to ask again after you've tried it twice.",
+    "You already know the first step. You were hoping for a different one.",
+    "Good news: nothing in your chart is stopping you. Bad news: same.",
+    "Do it badly in February. By June, people will call it a talent.",
+    "The Goat is stubborn, so borrow that. Skip the part where it eats the instructions.",
+    "Reasonable. Lower the bar, step over it, act surprised.",
+    "Ninety percent of this is showing up. The rest is telling people you showed up.",
+    "Outlook decent. It improves if you close the other forty tabs."
+  ]
+}

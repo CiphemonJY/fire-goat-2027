@@ -1,0 +1,13 @@
+{
+  "name": "fire-goat-2027",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A birthday, one wish, and a straight answer from the Year of the Fire Goat.",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": { "lunar-javascript": "1.7.9" }
+}
