@@ -20,11 +20,13 @@
 @font-face{font-family:"Board";font-weight:700;src:url({{FONT_700}}) format("woff2")}
 /* Charcoal ground, paper ink, hairlines, square corners. Crimson and gold are
    for the new year. */
-:root{--ground:#1c1a17;--line:#454038;--ink:#f5f1e9;--soft:#b9b0a1;--crimson:#a8241d;--gold:#dcb66c;--art:{{ART_GROUND}};
+/* The embedded font has no Chinese. Each phone has its own, so none is shipped. */
+:root{--han:"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei";--ground:#1c1a17;--line:#454038;--ink:#f5f1e9;--soft:#b9b0a1;--crimson:#a8241d;--gold:#dcb66c;--art:{{ART_GROUND}};
   --out:cubic-bezier(.05,.7,.1,1);--in:cubic-bezier(.3,0,.8,.15)}
+html:lang(zh-Hans){--han:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei"}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--ground);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
-body{font:400 16px/1.45 "Board",system-ui,sans-serif;color:var(--ink);background:var(--ground)}
+body{font:400 16px/1.45 "Board",var(--han),system-ui,sans-serif;color:var(--ink);background:var(--ground)}
 [hidden]{display:none!important}
 main{max-width:430px;min-height:100vh;min-height:100svh;margin:0 auto;padding:18px 24px;display:flex;flex-direction:column}
 .badge{color:var(--gold);font-size:14px}
@@ -48,7 +50,7 @@ form{flex:1;display:flex;flex-direction:column}
 label{display:block;font-weight:700;margin-bottom:6px}
 .hint{color:var(--soft);font-weight:400;font-size:14px}
 .field{position:relative;margin-bottom:16px}
-input{display:block;width:100%;min-width:0;height:52px;padding:0 14px;font:400 17px "Board",system-ui,sans-serif;color:var(--ink);
+input{display:block;width:100%;min-width:0;height:52px;padding:0 14px;font:400 17px "Board",var(--han),system-ui,sans-serif;color:var(--ink);
   background:transparent;border:1px solid var(--soft);border-radius:0;-webkit-appearance:none;appearance:none;color-scheme:dark}
 input::placeholder{color:var(--soft);opacity:1}
 input::-webkit-date-and-time-value{text-align:left}
@@ -58,13 +60,21 @@ input::-webkit-date-and-time-value{text-align:left}
   input.empty+.pick{display:block;position:absolute;left:14px;bottom:14px;color:var(--soft);font-size:17px;line-height:24px;pointer-events:none}
   input[type=date].empty{color:transparent}
 }
-button,.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 16px;font:700 17px "Board",system-ui,sans-serif;
+button,.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 16px;font:700 17px "Board",var(--han),system-ui,sans-serif;
   border:1px solid var(--soft);border-radius:0;background:transparent;color:var(--ink);text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none;transition:transform .1s ease-out}
 button:active,.btn:active{transform:scale(.97)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 h1:focus{outline:0}
 .err{color:var(--gold);min-height:24px;font-size:15px;margin:-6px 0 6px}
-.foot{color:var(--soft);font-size:14px;margin-top:12px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--soft);font-size:14px;margin:6px 0 -10px}
+.foot p{text-wrap:balance}
+.foot button{flex:none}
+/* 16px or more, or an iPhone zooms in when it opens. */
+#lang{flex:none;field-sizing:content;height:44px;padding:0 20px 0 8px;margin-right:-4px;font:400 16px "Board",var(--han),system-ui,sans-serif;color:var(--soft);border:0;border-radius:0;-webkit-appearance:none;appearance:none;
+  background:linear-gradient(45deg,#0000 50%,var(--soft) 50%) right 9px center/6px 6px no-repeat,linear-gradient(-45deg,#0000 50%,var(--soft) 50%) right 3px center/6px 6px no-repeat}
+#lang option{color:var(--ink);background:var(--ground)}
+:lang(zh) :is(h1,.move,.verdict){letter-spacing:0;line-height:1.3}
+:lang(zh) :is(#vibe,#list p){text-wrap:pretty;line-height:1.5}
 
 #shake{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 #shake .badge{align-self:flex-start}
@@ -160,35 +170,37 @@ button.switch{text-decoration:none;gap:8px}
 <body>
 <main>
 <form id="ask" novalidate>
-  <div class="top"><p class="badge">2027 FIRE GOAT // LUCK FORECAST</p><button type="button" class="text recent">Recent pulls</button></div>
+  <div class="top"><p class="badge" data-t="badge"></p>
+    <select id="lang" data-label="language"><option value="en" lang="en">English</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="zh-Hans" lang="zh-Hans">简体中文</option></select>
+  </div>
   <div class="envelope">
-  <div class="flap art"><img src="{{ART}}" alt="{{ART_ALT}}"></div>
+  <div class="flap art"><img src="{{ART}}" data-alt="art"></div>
   <div class="body">
   <div class="field">
-    <label for="birthday">Birthday <span class="hint" id="tip"></span></label>
+    <label for="birthday"><span data-t="birthday"></span> <span class="hint" id="tip" data-t="tip" hidden></span></label>
     <input id="birthday" class="empty" type="date" min="1900-01-01" required autocomplete="bday">
-    <span class="pick" aria-hidden="true">Tap to pick a date</span>
+    <span class="pick" aria-hidden="true" data-t="pick"></span>
   </div>
   <div class="field">
-    <label for="wish">Your 2027 Wish</label>
-    <input id="wish" type="text" maxlength="80" autocomplete="off" enterkeyhint="go" placeholder="Win the lottery">
+    <label for="wish" data-t="wish"></label>
+    <input id="wish" type="text" maxlength="80" autocomplete="off" enterkeyhint="go">
   </div>
   <p class="err" id="err" role="alert"></p>
-  <button class="go">Pull 2027 Forecast</button>
+  <button class="go" data-t="go"></button>
   </div>
   </div>
-  <p class="foot">Just for fun. Pulls are saved on this phone only.</p>
+  <div class="foot"><p data-t="foot"></p><button type="button" class="text recent" data-t="recent"></button></div>
 </form>
 
 <section id="shake" hidden>
-  <p class="badge">2027 FIRE GOAT // LUCK FORECAST</p>
-  <h1 id="how" tabindex="-1">Think of your wish and shake</h1>
-  <button type="button" id="tap" aria-label="Shake the cup of fortune sticks"><svg viewBox="0 -40 300 500" aria-hidden="true"><g id="cup"><ellipse cx="150" cy="222" rx="92" ry="20" fill="#4d110d" stroke="#dcb66c" stroke-width="2"/><g transform="translate(88 188) rotate(-9)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(106 158) rotate(-5)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(123 176) rotate(-7)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(140 150) rotate(-2)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(176 164) rotate(4)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(193 182) rotate(8)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(210 170) rotate(10)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(158 160) rotate(2)"><g class="stick" id="lucky"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><path d="M58 222a92 20 0 0 0 184 0l-10 218a82 18 0 0 1-164 0z" fill="{{ART_GROUND}}" stroke="#dcb66c" stroke-width="2"/><path d="M59.500 254a90.500 20 0 0 0 181 0M67.500 424a82.500 18 0 0 0 165 0" fill="none" stroke="#dcb66c" stroke-width="2"/><image class="goat" x="80" y="272" width="140" height="153"/></g></svg></button>
+  <p class="badge" data-t="badge"></p>
+  <h1 id="how" tabindex="-1"></h1>
+  <button type="button" id="tap" data-label="cup"><svg viewBox="0 -40 300 500" aria-hidden="true"><g id="cup"><ellipse cx="150" cy="222" rx="92" ry="20" fill="#4d110d" stroke="#dcb66c" stroke-width="2"/><g transform="translate(88 188) rotate(-9)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(106 158) rotate(-5)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(123 176) rotate(-7)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(140 150) rotate(-2)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(176 164) rotate(4)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(193 182) rotate(8)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(210 170) rotate(10)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(158 160) rotate(2)"><g class="stick" id="lucky"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><path d="M58 222a92 20 0 0 0 184 0l-10 218a82 18 0 0 1-164 0z" fill="{{ART_GROUND}}" stroke="#dcb66c" stroke-width="2"/><path d="M59.500 254a90.500 20 0 0 0 181 0M67.500 424a82.500 18 0 0 0 165 0" fill="none" stroke="#dcb66c" stroke-width="2"/><image class="goat" x="80" y="272" width="140" height="153"/></g></svg></button>
   <p id="or" aria-live="polite"></p>
 </section>
 
 <section id="reveal" hidden>
-  <div class="top"><p class="badge">2027 FIRE GOAT // LUCK FORECAST</p><button type="button" class="text recent">Recent pulls</button></div>
+  <div class="top"><p class="badge" data-t="badge"></p><button type="button" class="text recent" data-t="recent"></button></div>
   <div class="stage">
   <div class="back"></div>
   <div class="card">
@@ -196,40 +208,58 @@ button.switch{text-decoration:none;gap:8px}
     <div class="head"><h1 id="who" tabindex="-1"></h1><p class="tag" id="tag"></p></div>
     <div class="year">
       <p id="vibe"></p>
-      <div><h2>The green light</h2><p class="move" id="move"></p></div>
+      <div><h2 data-t="green"></h2><p class="move" id="move"></p></div>
     </div>
   </div>
   <div class="answer"><h2 id="asked"></h2><p class="verdict" id="verdict" tabindex="-1"></p></div>
   <div class="front" aria-hidden="true"><div class="pocket"></div></div>
   </div>
   <div class="acts">
-    <button type="button" id="again">Try Another Wish</button>
-    <button type="button" id="save">Save Card</button>
+    <button type="button" id="again" data-t="again"></button>
+    <button type="button" id="save" data-t="save"></button>
     <div class="extras">
-      <button type="button" class="text" id="cal">Add birthday to calendar</button>
-      <button type="button" class="text switch" id="show" role="switch" aria-checked="true">Show birthday<i></i></button>
+      <button type="button" class="text" id="cal" data-t="calendar"></button>
+      <button type="button" class="text switch" id="show" role="switch" aria-checked="true"><span data-t="show"></span><i></i></button>
     </div>
   </div>
 </section>
 </main>
 
 <div id="log" role="dialog" aria-modal="true" aria-labelledby="logname" hidden>
-  <h2 id="logname">Recent pulls</h2>
-  <p>Saved on this phone only. Nothing is sent anywhere.</p>
+  <h2 id="logname" data-t="recent"></h2>
+  <p data-t="private"></p>
   <ul id="list"></ul>
-  <div class="acts"><button type="button" id="shut">Back</button><button type="button" id="wipe">Delete all</button></div>
+  <div class="acts"><button type="button" id="shut" data-t="back"></button><button type="button" id="wipe"></button></div>
 </div>
 
-<div id="saver" role="dialog" aria-modal="true" aria-label="Save your card" hidden>
-  <p>Press and hold the picture to save it.</p>
-  <img id="shot" alt="Your 2027 forecast card">
-  <div class="acts"><button type="button" id="close">Back</button><a class="btn" id="file" download="fire-goat-2027.png">Download</a></div>
+<div id="saver" role="dialog" aria-modal="true" data-label="saver" hidden>
+  <p data-t="hold"></p>
+  <img id="shot" data-alt="shot">
+  <div class="acts"><button type="button" id="close" data-t="back"></button><a class="btn" id="file" download="fire-goat-2027.png" data-t="download"></a></div>
 </div>
 
 <script>
 'use strict';
 const MATRIX = {{MATRIX}};
 const WISHES = {{WISHES}};
+const TEXT = {
+  en: {{EN}},
+  'zh-Hant': {{HANT}},
+  'zh-Hans': {{HANS}},
+};
+
+// ---------- language ----------
+
+let lang = 'en';
+const t = (key, value) => TEXT[lang].ui[key].replace(/\{\w+\}/, () => value);
+/** English keeps its lines in the two tables. The other languages carry their own. */
+const reading = (stem) => (TEXT[lang].matrix || MATRIX)[stem];
+
+/** The phone's own language, from a tag such as zh-TW. */
+function languageOf(tag) {
+  if (!/^zh\b/i.test(tag)) return 'en';
+  return /hant/i.test(tag) || (/-(tw|hk|mo)\b/i.test(tag) && !/hans/i.test(tag)) ? 'zh-Hant' : 'zh-Hans';
+}
 
 // ---------- logic ----------
 
@@ -243,17 +273,34 @@ function dayMaster(date) {
   return STEMS[(n + 10) % 10];
 }
 
-function verdictFor(wish, date) {
+/** The wish picks the pile and luck picks the stick. `luck` is a number from 0 up to 1. */
+function verdictFor(wish, luck = Math.random()) {
   const text = wish.trim().toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, ' ');
-  const hit = WISHES.buckets.find((b) => new RegExp(b.pattern).test(text));
-  if (hit) return { text: hit.verdict, tone: hit.tone || 'dry', bucket: hit.id };
-  const i = (Number(date.slice(8, 10)) + text.length) % WISHES.fallback.length;
-  return { text: WISHES.fallback[i], tone: 'dry', bucket: 'fallback' };
+  const hit = WISHES.buckets.find((b) => new RegExp(b.pattern).test(text) || new RegExp(b.chinese).test(text));
+  const pile = [].concat(hit ? (TEXT[lang].verdicts || {})[hit.id] || hit.verdict : TEXT[lang].fallback || WISHES.fallback);
+  return { text: pile[Math.floor(luck * pile.length)], tone: (hit && hit.tone) || 'dry', bucket: hit ? hit.id : 'fallback' };
+}
+
+/** A new pull never hands out the line that just came up. */
+function pullStick(wish, before) {
+  let v = verdictFor(wish);
+  for (let i = 0; i < 20 && v.tone === 'dry' && v.text === before; i += 1) v = verdictFor(wish);
+  return v;
 }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-/** Month and day only. The birth year is never shown or kept. */
+/** Month and day only, in English, which is also how a pull is kept. The birth year is never shown or kept. */
 const monthDay = (date) => `${MONTHS[Number(date.slice(5, 7)) - 1]} ${Number(date.slice(8, 10))}`;
+/** "March 4" in the page's language. */
+function localDay(born) {
+  const [month, day] = born.split(' ');
+  return lang === 'en' ? born : `${MONTHS.indexOf(month) + 1}月${day}日`;
+}
+/** A kept pull holds the English Day Master, so it can be read in any language. */
+function localMaster(master) {
+  const stem = Object.keys(MATRIX).find((s) => MATRIX[s].day_master === master);
+  return stem ? reading(stem).day_master : master;
+}
 
 /** A yearly all-day event, as a calendar file. No name in it. */
 function calendarFile(date, now, id) {
@@ -272,9 +319,10 @@ function calendarFile(date, now, id) {
     rule, 'SUMMARY:Birthday', 'TRANSP:TRANSPARENT', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
 }
 
-function forecast(date, wish) {
-  const m = MATRIX[dayMaster(date)];
-  return { who: `${m.day_master} × 2027\u00a0Fire\u00a0Goat`, tag: m.element_note, vibe: m.vibe, move: m.green_light, wish: wish.trim().replace(/\s+/g, ' '), date, born: monthDay(date), master: m.day_master, verdict: verdictFor(wish, date) };
+function forecast(date, wish, before) {
+  const stem = dayMaster(date);
+  const m = reading(stem);
+  return { who: t('who', m.day_master), tag: m.element_note, vibe: m.vibe, move: m.green_light, wish: wish.trim().replace(/\s+/g, ' '), date, born: monthDay(date), master: MATRIX[stem].day_master, verdict: pullStick(wish, before) };
 }
 
 // ---------- page ----------
@@ -282,15 +330,34 @@ function forecast(date, wish) {
 const $ = (id) => document.getElementById(id);
 // One picture in the file, shown in several places.
 for (const i of document.querySelectorAll('.goat')) i.setAttribute('href', document.querySelector('.art img').src);
-const ideas = ['Win the lottery', 'Get a raise without working harder', 'Finally keep a plant alive', 'Reply to one text on time', 'Become a morning person', 'Open the mystery drawer'];
-let idea = 0;
-const nextIdea = () => { idea = (idea + 1) % ideas.length; $('wish').placeholder = ideas[idea]; };
+let idea = -1;
+const nextIdea = () => { const { ideas } = TEXT[lang].ui; idea = (idea + 1) % ideas.length; $('wish').placeholder = ideas[idea]; };
 // Text that changes by itself needs a way to stop: any tap or key ends it, and it runs once round.
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let turns = 0;
-const ticker = setInterval(() => { if (still.matches || turns >= ideas.length) stopIdeas(); else { nextIdea(); turns += 1; } }, 2800);
+const ticker = setInterval(() => { if (still.matches || turns >= TEXT.en.ui.ideas.length) stopIdeas(); else { nextIdea(); turns += 1; } }, 2800);
 function stopIdeas() { clearInterval(ticker); }
 for (const type of ['pointerdown', 'keydown']) addEventListener(type, stopIdeas, { once: true });
+
+const LANG_KEY = 'fire-goat-lang';
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.title = t('title');
+  for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
+  for (const el of document.querySelectorAll('[data-label]')) el.setAttribute('aria-label', t(el.dataset.label));
+  for (const el of document.querySelectorAll('[data-alt]')) el.alt = t(el.dataset.alt);
+  $('lang').value = l;
+  $('err').textContent = '';
+  nextIdea();
+}
+let chosen = null;
+try { chosen = localStorage.getItem(LANG_KEY); } catch { /* storage is off */ }
+setLang(TEXT[chosen] ? chosen : languageOf(navigator.language || ''));
+$('lang').addEventListener('change', (e) => {
+  setLang(e.target.value);
+  try { localStorage.setItem(LANG_KEY, lang); } catch { /* asked again next time */ }
+});
 
 const pad = (n) => String(n).padStart(2, '0');
 const now = new Date();
@@ -305,7 +372,7 @@ let lastWho = '';
 let shown = true; // the birthday on the card
 
 // On an iPhone the calendar opens on this month, and the way back to a birth year is easy to miss.
-if (CSS.supports('-webkit-touch-callout', 'none')) $('tip').textContent = '(tap the month name to change the year)';
+if (CSS.supports('-webkit-touch-callout', 'none')) $('tip').hidden = false;
 
 // ---------- recent pulls: this phone only ----------
 
@@ -328,21 +395,21 @@ function list() {
     const li = document.createElement('li');
     const text = document.createElement('div');
     const who = document.createElement('b');
-    who.textContent = `${p.born} · ${p.master}`;
+    who.textContent = `${localDay(p.born)} · ${localMaster(p.master)}`;
     text.append(who);
-    if (p.wish) { const w = document.createElement('p'); w.textContent = `“${p.wish}”`; text.append(w); }
+    if (p.wish) { const w = document.createElement('p'); w.textContent = t('quote', p.wish); text.append(w); }
     const del = document.createElement('button');
     del.type = 'button';
     del.className = 'text';
-    del.textContent = 'Delete';
-    del.setAttribute('aria-label', `Delete ${p.born}`);
+    del.textContent = t('delete');
+    del.setAttribute('aria-label', `${t('delete')} ${localDay(p.born)}`);
     del.addEventListener('click', () => { pulls = pulls.filter((x) => x !== p); keep(); list(); $('shut').focus(); });
     li.append(text, del);
     return li;
   }));
-  if (!pulls.length) { const li = document.createElement('li'); li.textContent = 'Nothing here yet.'; $('list').append(li); }
+  if (!pulls.length) { const li = document.createElement('li'); li.textContent = t('none'); $('list').append(li); }
   $('wipe').hidden = !pulls.length;
-  $('wipe').textContent = 'Delete all';
+  $('wipe').textContent = t('wipe');
 }
 
 let opener = null;
@@ -350,7 +417,7 @@ for (const b of document.querySelectorAll('.recent')) b.addEventListener('click'
 const closeLog = () => { $('log').hidden = true; opener.focus(); };
 $('shut').addEventListener('click', closeLog);
 $('wipe').addEventListener('click', () => {
-  if ($('wipe').textContent === 'Delete all') { $('wipe').textContent = 'Tap again to delete'; return; }
+  if ($('wipe').textContent !== t('sure')) { $('wipe').textContent = t('sure'); return; }
   pulls = []; keep(); list(); $('shut').focus();
 });
 
@@ -380,15 +447,15 @@ $('cal').addEventListener('click', () => {
 function show(f) {
   if (f.date !== (current || last || {}).date) showBorn(true); // a new person decides for themselves
   current = last = f;
-  $('born').textContent = f.born;
+  $('born').textContent = localDay(f.born);
   $('who').textContent = f.who;
   $('tag').textContent = f.tag;
   $('vibe').textContent = f.vibe;
   $('move').textContent = f.move;
-  $('asked').textContent = `You wished: “${f.wish}”`;
+  $('asked').textContent = t('asked', f.wish);
   $('verdict').textContent = f.verdict.text;
-  $('reveal').className = `${f.verdict.tone} ${f.who === lastWho ? 'next' : 'first'}`;
-  lastWho = f.verdict.tone === 'dry' ? f.who : '';
+  $('reveal').className = `${f.verdict.tone} ${f.master === lastWho ? 'next' : 'first'}`;
+  lastWho = f.verdict.tone === 'dry' ? f.master : '';
   $('save').hidden = f.verdict.tone === 'crisis';
   $('ask').hidden = true;
   $('shake').hidden = true;
@@ -406,32 +473,34 @@ $('ask').addEventListener('submit', (e) => {
   e.preventDefault();
   const date = $('birthday').value;
   const wish = $('wish').value;
-  const problem = !date ? ['birthday', 'Pick your birthday first.']
-    : date > today ? ['birthday', "That's in the future. Bold, but no."]
-    : date < '1900-01-01' ? ['birthday', 'Pick a year from 1900 on.']
-    : !wish.trim() ? ['wish', 'One wish, please. Small ones count.'] : null;
+  const problem = !date ? ['birthday', t('needBirthday')]
+    : date > today ? ['birthday', t('future')]
+    : date < '1900-01-01' ? ['birthday', t('tooOld')]
+    : !wish.trim() ? ['wish', t('needWish')] : null;
   $('err').textContent = problem ? problem[1] : '';
   if (problem) { $(problem[0]).focus(); return; }
   document.activeElement.blur(); // puts the phone keyboard away
-  const f = forecast(date, wish);
+  const f = forecast(date, wish, last && last.verdict.text);
   remember(f);
   // The same person's next wish, and any serious one, go straight to the card.
-  if (f.verdict.tone !== 'dry' || f.who === lastWho) show(f); else shakeFor(f);
+  if (f.verdict.tone !== 'dry' || f.master === lastWho) show(f); else shakeFor(f);
 });
 
 // ---------- the fortune sticks ----------
 // Shake the phone, or tap the cup: every motion needs a way to do it without moving.
 
 let shaking = null;
+// Each push lifts the lucky stick by a random amount. This is only the show: the answer is already drawn.
+const between = (low, high) => low + Math.random() * (high - low);
 
 async function shakeFor(f) {
-  const s = shaking = { f, done: 0, force: 0, last: null, when: 0 };
+  const s = shaking = { f, done: 0, lift: 0, force: 0, last: null, when: 0 };
   $('ask').hidden = true;
   $('shake').hidden = false;
   scrollTo(0, 0);
   $('how').focus({ preventScroll: true });
   for (const el of document.querySelectorAll('#cup, .stick')) el.removeAttribute('style');
-  const tapOnly = () => { $('how').textContent = 'Think of your wish and tap the cup'; $('or').textContent = ''; };
+  const tapOnly = () => { $('how').textContent = t('tap'); $('or').textContent = ''; };
   tapOnly();
   if (still.matches) return;
   requestAnimationFrame(rattle);
@@ -442,8 +511,8 @@ async function shakeFor(f) {
   } catch { return; }
   if (shaking !== s) return;
   addEventListener('devicemotion', feel);
-  $('how').textContent = 'Think of your wish and shake';
-  $('or').textContent = 'Shake the phone, or tap the cup.';
+  $('how').textContent = t('shake');
+  $('or').textContent = t('either');
 }
 
 function feel(e) {
@@ -454,7 +523,7 @@ function feel(e) {
   if (s.last && now - s.when < 40) return; // the same feel at any sensor speed
   if (s.last) {
     const jolt = Math.hypot(a.x - s.last.x, a.y - s.last.y, a.z - s.last.z);
-    if (jolt > 7) stir(Math.min(jolt / 25, 1), 0.035); // about 1.5 seconds of real shaking
+    if (jolt > 7) stir(Math.min(jolt / 25, 1), between(0.005, 0.065)); // about 1.5 seconds of real shaking
   }
   s.last = { x: a.x, y: a.y, z: a.z };
   s.when = now;
@@ -472,9 +541,10 @@ function rattle(t) {
   const s = shaking;
   if (!s || s.done >= 1) return;
   s.force *= 0.93;
+  s.lift += (s.done * 90 - s.lift) * 0.2; // the lucky one jumps up a little at each push
   $('cup').style.transform = `rotate(${Math.sin(t / 38) * 7 * s.force}deg)`;
   document.querySelectorAll('.stick').forEach((el, i) => {
-    const lift = el.id === 'lucky' ? s.done * 60 : 0; // the lucky one creeps up as you go
+    const lift = el.id === 'lucky' ? s.lift : 0;
     el.style.transform = `translateY(${-lift - Math.abs(Math.sin(t / 45 + i * 1.9)) * 24 * s.force}px)`;
   });
   requestAnimationFrame(rattle);
@@ -496,7 +566,7 @@ async function popOut(s) {
   $('lucky').getAnimations().forEach((a) => a.cancel());
 }
 
-$('tap').addEventListener('click', () => stir(1, still.matches ? 1 : 0.25));
+$('tap').addEventListener('click', () => stir(1, still.matches ? 1 : between(0.17, 0.45)));
 
 $('reveal').addEventListener('pointerdown', () => $('reveal').getAnimations({ subtree: true }).forEach((a) => a.finish()));
 
@@ -511,22 +581,42 @@ $('again').addEventListener('click', () => {
 
 // ---------- the picture: 1080 x 1920, drawn here, no library ----------
 
+// Chinese has no spaces: a line may break after any character, but never before closing punctuation or after an opening quote.
+const HAN = '\u3400-\u9fff';
+const OPEN = '「『（《“';
+const CLOSE = '，。！？、；：」』）》”…・·';
+const PIECE = new RegExp(`[${OPEN}]*(?:[${HAN}]|[^ ${HAN}${OPEN}${CLOSE}]+)[${CLOSE}]*| +|.`, 'gu');
+
 function wrap(c, text, width) {
   const lines = [''];
-  for (let word of text.split(' ')) {
-    const joined = lines[lines.length - 1] ? `${lines[lines.length - 1]} ${word}` : word;
-    if (c.measureText(joined).width <= width) { lines[lines.length - 1] = joined; continue; }
+  for (let piece of text.match(PIECE) || []) {
+    const joined = lines[lines.length - 1] + piece;
+    if (c.measureText(joined.trimEnd()).width <= width) { lines[lines.length - 1] = joined.trimStart(); continue; }
     if (lines[lines.length - 1]) lines.push('');
-    while (c.measureText(word).width > width) {
-      let n = word.length;
-      while (n > 1 && c.measureText(word.slice(0, n)).width > width) n -= 1;
-      lines[lines.length - 1] = word.slice(0, n);
+    while (c.measureText(piece).width > width) {
+      let n = piece.length;
+      while (n > 1 && c.measureText(piece.slice(0, n)).width > width) n -= 1;
+      lines[lines.length - 1] = piece.slice(0, n);
       lines.push('');
-      word = word.slice(n);
+      piece = piece.slice(n);
     }
-    lines[lines.length - 1] = word;
+    lines[lines.length - 1] = piece.trimStart();
   }
   return lines;
+}
+
+/** Chinese only: narrows the lines until each ends at a pause, or at least until the last is not a leftover word or two. */
+function settle(c, text, width) {
+  const lines = wrap(c, text, width);
+  if (lang === 'en' || lines.length < 2) return lines;
+  const same = [];
+  for (let w = width; w > width * 0.5; w -= 10) {
+    const next = wrap(c, text, w);
+    if (next.length > lines.length) break;
+    same.push(next);
+  }
+  const long = (l) => c.measureText(l[l.length - 1]).width > width * 0.35;
+  return same.find((l) => l.slice(0, -1).every((line) => CLOSE.includes(line.slice(-1)))) || same.find(long) || lines;
 }
 
 async function draw(f) {
@@ -539,21 +629,21 @@ async function draw(f) {
   const color = (name) => css.getPropertyValue(`--${name}`).trim();
   const L = 112;
   const W = 856;
-  const font = (weight, size) => { c.font = `${weight} ${size}px Board, system-ui, sans-serif`; };
+  const font = (weight, size) => { c.font = `${weight} ${size}px Board, ${css.getPropertyValue('--han')}, system-ui, sans-serif`; };
   const block = (text, weight, size, leading, fill, y) => {
     font(weight, size);
     c.fillStyle = fill;
-    for (const line of wrap(c, text, W)) { c.fillText(line, L, y + size * 0.82); y += size * leading; }
+    for (const line of settle(c, text, W)) { c.fillText(line, L, y + size * 0.82); y += size * leading; }
     return y;
   };
-  const height = (text, weight, size, leading) => { font(weight, size); return wrap(c, text, W).length * size * leading; };
+  const height = (text, weight, size, leading) => { font(weight, size); return settle(c, text, W).length * size * leading; };
 
-  const asked = `You wished: “${f.wish}”`;
+  const asked = t('asked', f.wish);
   const answer = height(asked, 400, 36, 1.3) + 24 + height(f.verdict.text, 700, 60, 1.2);
   // Instagram covers roughly the top and bottom 250px, so words stay between.
   const top = 1660 - answer - 70;
-  const reading = 32 * 2 + height(f.who, 700, 66, 1.12) + height(f.tag, 400, 40, 1.3) + height(f.vibe, 400, 42, 1.36) + 47 + height(f.move, 700, 54, 1.18);
-  const art = top - reading - 80; // where the goat ends and the words begin
+  const words = 32 * 2 + height(f.who, 700, 66, 1.12) + height(f.tag, 400, 40, 1.3) + height(f.vibe, 400, 42, 1.36) + 47 + height(f.move, 700, 54, 1.18);
+  const art = top - words - 80; // where the goat ends and the words begin
   const edge = (width) => { c.strokeStyle = color('gold'); c.lineWidth = width; c.stroke(); };
   const box = (fill, x, y, w, h) => { c.fillStyle = fill; c.beginPath(); c.rect(x, y, w, h); c.fill(); };
 
@@ -570,14 +660,14 @@ async function draw(f) {
   c.drawImage(img, 0, 0, img.naturalWidth, cut, (1080 - wide) / 2, art - tall, wide, tall);
   if (shown) {
     font(700, 44);
-    box(color('ground'), 66, art - 76, L - 66 + c.measureText(f.born).width + 36, 77);
+    box(color('ground'), 66, art - 76, L - 66 + c.measureText(localDay(f.born)).width + 36, 77);
     c.fillStyle = color('gold');
-    c.fillText(f.born, L, art - 20);
+    c.fillText(localDay(f.born), L, art - 20);
   }
   let y = block(f.who, 700, 66, 1.12, color('ink'), art + 40);
   y = block(f.tag, 400, 40, 1.3, color('gold'), y) + 32;
   y = block(f.vibe, 400, 42, 1.36, color('ink'), y) + 32;
-  y = block('The green light', 400, 36, 1.3, color('soft'), y);
+  y = block(t('green'), 400, 36, 1.3, color('soft'), y);
   block(f.move, 700, 54, 1.18, color('ink'), y);
 
   c.fillStyle = color('crimson');
