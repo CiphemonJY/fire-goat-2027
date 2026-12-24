@@ -8,6 +8,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data: blob:">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fire Goat">
 <meta name="theme-color" content="#1c1a17">
 <meta name="description" content="Your birthday, one wish, and a straight answer from the Year of the Fire Goat.">
 <meta property="og:title" content="2027 Fire Goat forecast">
@@ -20,11 +23,13 @@
 :root{--ground:#1c1a17;--line:#454038;--ink:#f5f1e9;--soft:#b9b0a1;--crimson:#b3322a;--gold:#dcb66c;--art:{{ART_GROUND}};
   --out:cubic-bezier(.05,.7,.1,1);--in:cubic-bezier(.3,0,.8,.15)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--ground);-webkit-text-size-adjust:100%}
+html{background:var(--ground);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 body{font:400 16px/1.45 "Board",system-ui,sans-serif;color:var(--ink);background:var(--ground)}
 [hidden]{display:none!important}
 main{max-width:430px;min-height:100vh;min-height:100svh;margin:0 auto;padding:18px 24px;display:flex;flex-direction:column}
 .badge{color:var(--gold);font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-11px 0}
+button.text{min-height:44px;height:auto;padding:0;border:0;color:var(--soft);font-weight:400;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 
 form{flex:1;display:flex;flex-direction:column}
 .art{flex:1 1 200px;min-height:96px;margin:14px -24px;background:var(--art)}
@@ -58,6 +63,8 @@ h1:focus{outline:0}
 .card{display:flex;flex-direction:column}
 .card>div{padding:12px 18px}
 .card .banner{flex:1 1 90px;height:0;min-height:90px;padding:0;background:var(--art)}
+.banner{position:relative}
+#born{position:absolute;left:0;bottom:0;padding:5px 12px 5px 18px;background:var(--ground);color:var(--gold);font-weight:700;font-size:17px}
 .cover{background:var(--art);height:100%;overflow:hidden;visibility:hidden;pointer-events:none}
 .cover img{position:relative;height:100%}
 h1{font-size:25px;line-height:1.15;letter-spacing:-.015em}
@@ -76,12 +83,24 @@ h2{font-size:14px;font-weight:400;color:var(--soft)}
 .crisis .card{align-self:center}
 .crisis .answer{border:0}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.acts :only-child,.crisis #again{grid-column:1/-1}
+.extras{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;margin:-8px 0 -12px}
+button.switch{text-decoration:none;gap:8px}
+.switch i{width:40px;height:24px;padding:3px;border:1px solid var(--soft);display:block}
+.switch i::after{content:"";display:block;width:16px;height:16px;background:var(--soft);transition:transform .15s ease-out}
+.switch[aria-checked=true] i::after{transform:translateX(16px);background:var(--gold)}
+.acts>:only-child,.crisis #again{grid-column:1/-1}
+.crisis .extras,.crisis .recent{display:none}
 
 #saver{position:fixed;inset:0;z-index:2;background:var(--ground);padding:18px 24px;display:flex;flex-direction:column;align-items:center;gap:14px}
 #saver img{flex:1;min-height:0;max-width:100%;object-fit:contain;-webkit-touch-callout:default}
 #saver .acts{width:100%;max-width:382px}
 @media (min-height:740px){.year{gap:16px}.year p{font-size:18px}.year .move{font-size:24px}.verdict{font-size:25px}.card>div{padding:16px 18px}}
+#log{position:fixed;inset:0;z-index:2;background:var(--ground);padding:22px 24px;display:flex;flex-direction:column;max-width:430px;margin:0 auto}
+#log h2{font-size:25px;font-weight:700;color:var(--ink)}
+#log>p{color:var(--soft);margin:4px 0 14px}
+#list{flex:1;overflow-y:auto;list-style:none;border-top:1px solid var(--line);margin-bottom:14px;overscroll-behavior:contain}
+#list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+#list b{font-size:18px}#list p{color:var(--soft);overflow-wrap:anywhere}
 @media (max-height:739px){.card .banner{flex-basis:64px;min-height:64px}.card>div{padding:10px 16px}#reveal{gap:12px}}
 @media (max-height:600px){.field{margin-bottom:10px}input,button{height:46px;min-height:46px}.err{min-height:0}}
 @media (min-width:600px){main{min-height:0;height:min(100vh,844px)}}
@@ -125,10 +144,10 @@ h2{font-size:14px;font-weight:400;color:var(--soft)}
 <body>
 <main>
 <form id="ask" novalidate>
-  <p class="badge">2027 FIRE GOAT // LUCK FORECAST</p>
+  <div class="top"><p class="badge">2027 FIRE GOAT // LUCK FORECAST</p><button type="button" class="text recent">Recent pulls</button></div>
   <div class="art"><img src="{{ART}}" alt="{{ART_ALT}}"></div>
   <div class="field">
-    <label for="birthday">Birthday <span class="hint">(no birth time needed)</span></label>
+    <label for="birthday">Birthday <span class="hint" id="tip">(no birth time needed)</span></label>
     <input id="birthday" class="empty" type="date" min="1900-01-01" required autocomplete="bday">
     <span class="pick" aria-hidden="true">Tap to pick a date</span>
   </div>
@@ -138,14 +157,14 @@ h2{font-size:14px;font-weight:400;color:var(--soft)}
   </div>
   <p class="err" id="err" role="alert"></p>
   <button class="go">Pull 2027 Forecast</button>
-  <p class="foot">Just for fun. What you type stays on this phone.</p>
+  <p class="foot">Just for fun. Pulls are saved on this phone only.</p>
 </form>
 
 <section id="reveal" hidden>
-  <p class="badge">2027 FIRE GOAT // LUCK FORECAST</p>
+  <div class="top"><p class="badge">2027 FIRE GOAT // LUCK FORECAST</p><button type="button" class="text recent">Recent pulls</button></div>
   <div class="stage">
   <div class="card">
-    <div class="banner"><img src="{{ART}}" alt=""></div>
+    <div class="banner"><img src="{{ART}}" alt=""><p id="born"></p></div>
     <div class="head"><h1 id="who" tabindex="-1"></h1><p class="tag" id="tag"></p></div>
     <div class="year">
       <p id="vibe"></p>
@@ -158,9 +177,20 @@ h2{font-size:14px;font-weight:400;color:var(--soft)}
   <div class="acts">
     <button type="button" id="again">Try Another Wish</button>
     <button type="button" id="save">Save Card</button>
+    <div class="extras">
+      <button type="button" class="text" id="cal">Add birthday to calendar</button>
+      <button type="button" class="text switch" id="show" role="switch" aria-checked="true">Show birthday<i></i></button>
+    </div>
   </div>
 </section>
 </main>
+
+<div id="log" role="dialog" aria-modal="true" aria-labelledby="logname" hidden>
+  <h2 id="logname">Recent pulls</h2>
+  <p>Saved on this phone only. Nothing is sent anywhere.</p>
+  <ul id="list"></ul>
+  <div class="acts"><button type="button" id="shut">Back</button><button type="button" id="wipe">Delete all</button></div>
+</div>
 
 <div id="saver" role="dialog" aria-modal="true" aria-label="Save your card" hidden>
   <p>Press and hold the picture to save it.</p>
@@ -193,9 +223,30 @@ function verdictFor(wish, date) {
   return { text: WISHES.fallback[i], tone: 'dry', bucket: 'fallback' };
 }
 
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** Month and day only. The birth year is never shown or kept. */
+const monthDay = (date) => `${MONTHS[Number(date.slice(5, 7)) - 1]} ${Number(date.slice(8, 10))}`;
+
+/** A yearly all-day event, as a calendar file. No name in it. */
+function calendarFile(date, now, id) {
+  const [month, day] = [Number(date.slice(5, 7)), Number(date.slice(8, 10))];
+  const leap = month === 2 && day === 29;
+  let year = now.getFullYear();
+  const at = () => new Date(year, month - 1, leap && new Date(year, 2, 0).getDate() === 28 ? 28 : day);
+  if (at() < new Date(now.getFullYear(), now.getMonth(), now.getDate())) year += 1;
+  const stamp = (d) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+  const start = at();
+  const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1);
+  // Born on February 29: the last day of February, every year.
+  const rule = `RRULE:FREQ=YEARLY${leap ? ';BYMONTH=2;BYMONTHDAY=-1' : ''}`;
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Fire Goat 2027//EN', 'BEGIN:VEVENT', `UID:${id}`,
+    `DTSTAMP:${now.toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART;VALUE=DATE:${stamp(start)}`, `DTEND;VALUE=DATE:${stamp(end)}`,
+    rule, 'SUMMARY:Birthday', 'TRANSP:TRANSPARENT', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+}
+
 function forecast(date, wish) {
   const m = MATRIX[dayMaster(date)];
-  return { who: `${m.day_master} × 2027\u00a0Fire\u00a0Goat`, tag: m.element_note, vibe: m.vibe, move: m.green_light, wish: wish.trim().replace(/\s+/g, ' '), verdict: verdictFor(wish, date) };
+  return { who: `${m.day_master} × 2027\u00a0Fire\u00a0Goat`, tag: m.element_note, vibe: m.vibe, move: m.green_light, wish: wish.trim().replace(/\s+/g, ' '), date, born: monthDay(date), master: m.day_master, verdict: verdictFor(wish, date) };
 }
 
 // ---------- page ----------
@@ -218,11 +269,88 @@ $('birthday').max = today;
 for (const type of ['input', 'change']) $('birthday').addEventListener(type, (e) => e.target.classList.toggle('empty', !e.target.value));
 
 let current = null;
+let last = null;
 let picture = null; // the finished PNG, made ahead so Share still counts as a tap
 let lastWho = '';
+let shown = true; // the birthday on the card
+
+// On an iPhone the calendar opens on this month, and the way back to a birth year is easy to miss.
+if (CSS.supports('-webkit-touch-callout', 'none')) $('tip').textContent = '(tap the month name to change the year)';
+
+// ---------- recent pulls: this phone only ----------
+
+const KEY = 'fire-goat-pulls';
+let pulls = [];
+try { const kept = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(kept)) pulls = kept; } catch { /* none yet, or storage is off */ }
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(pulls)); } catch { /* the list lasts until the page closes */ } };
+
+function remember(f) {
+  // Wishes about illness, loss or harm are never written down.
+  if (f.verdict.tone === 'crisis') return;
+  if (f.verdict.tone !== 'dry' && pulls.some((p) => p.born === f.born && p.master === f.master)) return;
+  const pull = { born: f.born, master: f.master, wish: f.verdict.tone === 'dry' ? f.wish : '' };
+  pulls = [pull, ...pulls.filter((p) => p.born !== pull.born || p.master !== pull.master || p.wish !== pull.wish)].slice(0, 100);
+  keep();
+}
+
+function list() {
+  $('list').replaceChildren(...pulls.map((p) => {
+    const li = document.createElement('li');
+    const text = document.createElement('div');
+    const who = document.createElement('b');
+    who.textContent = `${p.born} · ${p.master}`;
+    text.append(who);
+    if (p.wish) { const w = document.createElement('p'); w.textContent = `“${p.wish}”`; text.append(w); }
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'text';
+    del.textContent = 'Delete';
+    del.setAttribute('aria-label', `Delete ${p.born}`);
+    del.addEventListener('click', () => { pulls = pulls.filter((x) => x !== p); keep(); list(); $('shut').focus(); });
+    li.append(text, del);
+    return li;
+  }));
+  if (!pulls.length) { const li = document.createElement('li'); li.textContent = 'Nothing here yet.'; $('list').append(li); }
+  $('wipe').hidden = !pulls.length;
+  $('wipe').textContent = 'Delete all';
+}
+
+let opener = null;
+for (const b of document.querySelectorAll('.recent')) b.addEventListener('click', () => { opener = b; list(); $('log').hidden = false; $('shut').focus(); });
+const closeLog = () => { $('log').hidden = true; opener.focus(); };
+$('shut').addEventListener('click', closeLog);
+$('wipe').addEventListener('click', () => {
+  if ($('wipe').textContent === 'Delete all') { $('wipe').textContent = 'Tap again to delete'; return; }
+  pulls = []; keep(); list(); $('shut').focus();
+});
+
+// ---------- the reveal ----------
+
+function makePicture(f) {
+  picture = null;
+  const as = shown; // the switch may be tapped again while this one draws
+  draw(f).then((blob) => { if (current === f && shown === as) picture = blob; });
+}
+function showBorn(on) {
+  shown = on;
+  $('born').hidden = !on;
+  $('show').setAttribute('aria-checked', on);
+}
+$('show').addEventListener('click', () => { showBorn(!shown); makePicture(current); });
+
+$('cal').addEventListener('click', () => {
+  const file = new File([calendarFile(current.date, new Date(), crypto.randomUUID())], 'birthday.ics', { type: 'text/calendar' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file);
+  a.download = file.name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+});
 
 function show(f) {
-  current = f;
+  if (f.date !== (current || last || {}).date) showBorn(true); // a new person decides for themselves
+  current = last = f;
+  $('born').textContent = f.born;
   $('who').textContent = f.who;
   $('tag').textContent = f.tag;
   $('vibe').textContent = f.vibe;
@@ -240,7 +368,7 @@ function show(f) {
   if (f.verdict.tone === 'crisis') return;
   // Drawing the picture is slow work, so it waits until nothing is moving.
   Promise.allSettled($('reveal').getAnimations({ subtree: true }).map((a) => a.finished))
-    .then(() => current === f && draw(f)).then((blob) => { if (blob && current === f) picture = blob; });
+    .then(() => { if (current === f && !picture) makePicture(f); });
 }
 
 $('ask').addEventListener('submit', (e) => {
@@ -254,7 +382,9 @@ $('ask').addEventListener('submit', (e) => {
   $('err').textContent = problem ? problem[1] : '';
   if (problem) { $(problem[0]).focus(); return; }
   document.activeElement.blur(); // puts the phone keyboard away
-  show(forecast(date, wish));
+  const f = forecast(date, wish);
+  remember(f);
+  show(f);
 });
 
 $('reveal').addEventListener('pointerdown', () => $('reveal').getAnimations({ subtree: true }).forEach((a) => a.finish()));
@@ -326,6 +456,14 @@ async function draw(f) {
   await img.decode();
   const size = Math.min(1080, art - 120);
   c.drawImage(img, (1080 - size) / 2, art - size, size, size);
+  if (shown) {
+    font(700, 44);
+    const wide = c.measureText(f.born).width;
+    c.fillStyle = color('ground');
+    c.fillRect(0, art - 76, L + wide + 36, 77);
+    c.fillStyle = color('gold');
+    c.fillText(f.born, L, art - 20);
+  }
   let y = block(f.who, 700, 66, 1.12, color('ink'), art + 40);
   y = block(f.tag, 400, 40, 1.3, color('gold'), y) + 32;
   y = block(f.vibe, 400, 42, 1.36, color('ink'), y) + 32;
@@ -360,7 +498,7 @@ $('save').addEventListener('click', async () => {
   openSaver(blob);
 });
 $('close').addEventListener('click', closeSaver);
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('saver').hidden) closeSaver(); });
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('saver').hidden) closeSaver(); else if (!$('log').hidden) closeLog(); });
 </script>
 </body>
 </html>
