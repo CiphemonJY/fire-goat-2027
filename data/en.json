@@ -14,9 +14,13 @@
     "tap": "Think of your wish and tap the cup",
     "either": "Shake the phone, or tap the cup.",
     "cup": "Shake the cup of fortune sticks",
-    "who": "{master} × 2027\u00a0Fire\u00a0Goat",
+    "who": "{master} × 2027 Fire Goat",
+    "image": "By birthday, you're {image}",
     "green": "The green light",
     "asked": "You wished: “{wish}”",
+    "yes": "Yes",
+    "maybe": "Maybe",
+    "wait": "Not yet",
     "quote": "“{wish}”",
     "again": "Try Another Wish",
     "save": "Save Card",
@@ -37,6 +41,13 @@
     "future": "That's in the future. Bold, but no.",
     "tooOld": "Pick a year from 1900 on.",
     "needWish": "One wish, please. Small ones count.",
-    "ideas": ["Win the lottery", "Get a raise without working harder", "Finally keep a plant alive", "Reply to one text on time", "Become a morning person", "Open the mystery drawer"]
+    "ideas": [
+      "Win the lottery",
+      "Get a raise without working harder",
+      "Finally keep a plant alive",
+      "Reply to one text on time",
+      "Become a morning person",
+      "Open the mystery drawer"
+    ]
   }
 }

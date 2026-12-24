@@ -24,7 +24,8 @@
         "The jackpot is unconfirmed. A small refund looks promising.",
         "The Goat suggests cancelling the gym you don't go to. That's your jackpot.",
         "Possible. Until then, dress like it already happened."
-      ]
+      ],
+      "luck": ["wait", "wait", "maybe", "maybe", "maybe"]
     },
     {
       "id": "travel",
@@ -36,7 +37,8 @@
         "Approved. The group chat that's been planning this since 2023 need not be told.",
         "Pick the place you can't pronounce. Learn to say thank you on the plane.",
         "Take the window seat. Ignore one email per hour of flight."
-      ]
+      ],
+      "luck": ["yes", "yes", "yes", "yes", "yes"]
     },
     {
       "id": "career",
@@ -48,7 +50,8 @@
         "Say you'll follow up, then actually follow up. Nobody will be ready.",
         "Promising. First, rename the file that says final_v7.",
         "Decline one meeting this week. Nobody will notice, which tells you something."
-      ]
+      ],
+      "luck": ["maybe", "yes", "maybe", "yes", "wait"]
     },
     {
       "id": "marriage",
@@ -60,7 +63,8 @@
         "Approved. Be the one who texts back first. It's rarer than you think.",
         "Look for someone who argues fairly and shares the fries.",
         "Possible. Say yes to your friends' dinners. That's where the good ones hide."
-      ]
+      ],
+      "luck": ["maybe", "yes", "yes", "maybe", "maybe"]
     },
     {
       "id": "love",
@@ -72,7 +76,8 @@
         "Just ask. The worst answer is still shorter than your drafts folder.",
         "The Goat likes your odds. Order the food you actually want.",
         "Wear the good shoes. Leave the opening line at home."
-      ]
+      ],
+      "luck": ["maybe", "yes", "maybe", "yes", "maybe"]
     }
   ],
   "fallback": [
@@ -91,5 +96,6 @@
     "Reasonable. Lower the bar, step over it, act surprised.",
     "Ninety percent of this is showing up. The rest is telling people you showed up.",
     "Outlook decent. It improves if you close the other forty tabs."
-  ]
+  ],
+  "fallback_luck": ["yes", "maybe", "maybe", "yes", "maybe", "yes", "yes", "wait", "wait", "maybe", "yes", "maybe", "yes", "maybe", "maybe"]
 }
