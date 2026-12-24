@@ -1,22 +1,22 @@
 {
   "ui": {
-    "title": "2027 Fire Goat forecast",
-    "badge": "2027 FIRE GOAT // LUCK FORECAST",
+    "title": "{year} {name} forecast",
+    "badge": "{year} {NAME} // {LUCK}",
     "language": "Language",
     "recent": "Recent pulls",
     "birthday": "Birthday",
     "tip": "(tap the month name to change the year)",
     "pick": "Tap to pick a date",
-    "wish": "Your 2027 Wish",
-    "go": "Pull 2027 Forecast",
+    "wish": "Your {year} Wish",
+    "go": "Pull {year} Forecast",
     "foot": "Just for fun. Pulls are saved on this phone only.",
     "shake": "Think of your wish and shake",
     "tap": "Think of your wish and tap the cup",
     "either": "Shake the phone, or tap the cup.",
     "cup": "Shake the cup of fortune sticks",
-    "who": "{master} × 2027 Fire Goat",
-    "image": "By birthday, you're {image}",
-    "green": "The green light",
+    "who": "{master} × {year} {name}",
+    "image": "Your {year}: you're {image}",
+    "green": "Green light",
     "asked": "You wished: “{wish}”",
     "yes": "Yes",
     "maybe": "Maybe",
@@ -24,6 +24,7 @@
     "quote": "“{wish}”",
     "again": "Try Another Wish",
     "save": "Save Card",
+    "clip": "Save Clip",
     "calendar": "Add birthday to calendar",
     "show": "Show birthday",
     "private": "Saved on this phone only. Nothing is sent anywhere.",
@@ -34,9 +35,13 @@
     "sure": "Tap again to delete",
     "saver": "Save your card",
     "hold": "Press and hold the picture to save it.",
-    "shot": "Your 2027 forecast card",
+    "making": "Making your clip. It takes about ten seconds.",
+    "made": "Your clip is ready.",
+    "share": "Share clip",
+    "failed": "This browser couldn't make the clip. Save Card still works.",
+    "shot": "Your {year} forecast card",
     "download": "Download",
-    "art": "A goat in gold foil, with curling horns, a sun, flames and clouds",
+    "art": "A zodiac {animal} in gold foil, with a sun and clouds",
     "needBirthday": "Pick your birthday first.",
     "future": "That's in the future. Bold, but no.",
     "tooOld": "Pick a year from 1900 on.",
@@ -48,6 +53,294 @@
       "Reply to one text on time",
       "Become a morning person",
       "Open the mystery drawer"
-    ]
+    ],
+    "general": "In general",
+    "stick": "Stick {n}, {name}: {grade}",
+    "drew": "Stick {n}, {name}"
+  },
+  "elements": [
+    "Wood",
+    "Fire",
+    "Earth",
+    "Metal",
+    "Water"
+  ],
+  "animals": [
+    "Rat",
+    "Ox",
+    "Tiger",
+    "Rabbit",
+    "Dragon",
+    "Snake",
+    "Horse",
+    "Goat",
+    "Monkey",
+    "Rooster",
+    "Dog",
+    "Pig"
+  ],
+  "reasons": {
+    "year": {
+      "pair": "The {animal} is the {ruler}'s best match.",
+      "ally": "The {animal} and the {ruler} are old allies.",
+      "same": "It's the {ruler}'s own year. Loud, but friendly.",
+      "none": "The {animal} has no quarrel with the {ruler}.",
+      "bicker": "The {animal} and the {ruler} bicker.",
+      "annoy": "The {animal} gets on the {ruler}'s nerves.",
+      "clash": "The {animal} and the {ruler} are opposites.",
+      "self": "Two {animal}s in one year. They trip over each other."
+    },
+    "day": {
+      "pair": "The {animal} pairs with your day animal, the {mine}.",
+      "ally": "The {animal} is an ally of your day animal, the {mine}.",
+      "same": "The {animal} is your own day animal.",
+      "none": "The {animal} is fine with your day animal, the {mine}.",
+      "bicker": "The {animal} bickers with your day animal, the {mine}.",
+      "annoy": "The {animal} annoys your day animal, the {mine}.",
+      "clash": "The {animal} clashes with your day animal, the {mine}.",
+      "self": "Your day animal is the {mine} too. They trip over each other."
+    },
+    "stem": {
+      "pair": "Its {element} and your {me} are a natural pair.",
+      "clash": "Its {element} clashes with your {me}.",
+      "feedsGood": "Its {element} feeds your {me}, right when it helps.",
+      "feedsBad": "Its {element} feeds a {me} that's already full.",
+      "sameGood": "It's {element}, backup for yours.",
+      "sameBad": "More {element}. You had plenty.",
+      "outputGood": "Its {element} gives your {me} somewhere to go.",
+      "outputBad": "Its {element} tires out your {me}.",
+      "wealthGood": "Your {me} can handle its {element}.",
+      "wealthBad": "Its {element} is a lot for your {me}.",
+      "controlGood": "Its {element} keeps your {me} on track.",
+      "controlBad": "Its {element} holds your {me} back."
+    }
+  },
+  "general": {
+    "love": {
+      "name": "Love",
+      "yes": [
+        "Reply first. It's working.",
+        "Someone already noticed.",
+        "Say the nice thing out loud."
+      ],
+      "maybe": [
+        "Ask better questions.",
+        "Warm. Don't rush it.",
+        "Depends who picks the place."
+      ],
+      "wait": [
+        "Don't text anyone tonight.",
+        "Not your ex. Not again.",
+        "Clean your room first."
+      ]
+    },
+    "money": {
+      "name": "Money",
+      "yes": [
+        "Check the coat pockets.",
+        "A refund finds you.",
+        "Good year to sell the junk."
+      ],
+      "maybe": [
+        "Steady. Boring. Good.",
+        "It comes in, then it's lunch.",
+        "Cancel one subscription."
+      ],
+      "wait": [
+        "Don't fund the cousin's app.",
+        "Keep the receipt.",
+        "Sleep on it, then don't."
+      ]
+    },
+    "work": {
+      "name": "Work",
+      "yes": [
+        "Ask for it. Thursday's good.",
+        "Same idea, said louder.",
+        "People noticed. Act normal."
+      ],
+      "maybe": [
+        "Busy, mostly with email.",
+        "Do the dull part first.",
+        "Fewer meetings, more snacks."
+      ],
+      "wait": [
+        "Don't hit reply all.",
+        "Let someone else fix it.",
+        "Save the big speech."
+      ]
+    },
+    "travel": {
+      "name": "Travel",
+      "yes": [
+        "Go. Pack half.",
+        "Window seat, every time.",
+        "Say yes to the weekend."
+      ],
+      "maybe": [
+        "Short trips, good food.",
+        "Check the passport date.",
+        "Likely, once there's a date."
+      ],
+      "wait": [
+        "Traffic. Wait it out.",
+        "Stay in. Order noodles.",
+        "Unpack from last time."
+      ]
+    },
+    "lost": {
+      "name": "Lost things",
+      "yes": [
+        "Under the car seat.",
+        "In the other bag.",
+        "Someone's keeping it for you."
+      ],
+      "maybe": [
+        "Behind something heavy.",
+        "Ask the last friend you saw.",
+        "Exactly where you looked."
+      ],
+      "wait": [
+        "Buy a new one. It'll turn up.",
+        "The couch has it now.",
+        "Gone. Let it have a life."
+      ]
+    },
+    "moving": {
+      "name": "Moving",
+      "yes": [
+        "Good light, kind neighbors.",
+        "The next place has closets.",
+        "See it twice, then yes."
+      ],
+      "maybe": [
+        "Try moving the couch instead.",
+        "Measure the door first.",
+        "Wait for spring."
+      ],
+      "wait": [
+        "Stay. You just unpacked.",
+        "Not with that many books.",
+        "The stairs say no."
+      ]
+    },
+    "pets": {
+      "name": "Pets",
+      "yes": [
+        "They approve of you.",
+        "Extra naps, shared.",
+        "The cat will allow it."
+      ],
+      "maybe": [
+        "One more treat is fine.",
+        "They know it's vet day.",
+        "Quiet. Too quiet."
+      ],
+      "wait": [
+        "Hide the good shoes.",
+        "They've seen the suitcase.",
+        "No, not a second one."
+      ]
+    },
+    "visitors": {
+      "name": "Visitors",
+      "yes": [
+        "Good company. Find chairs.",
+        "An old friend turns up.",
+        "They're bringing dessert."
+      ],
+      "maybe": [
+        "On time, for once.",
+        "Staying for one more tea.",
+        "Someone's cousin, probably."
+      ],
+      "wait": [
+        "Running late. Eat first.",
+        "They forgot. Forgive them.",
+        "Pretend you're not home."
+      ]
+    }
+  },
+  "years": {
+    "same0": {
+      "element_note": "Mirror Year — Two of You",
+      "vibe": [
+        "You're {me}, and so is {year}. Expect company, copycats, and a lot of agreeing with yourself.",
+        "This is your home year. You'll feel unusually understood, mostly by yourself.",
+        "{year} is basically your tribute act. Wave from the balcony."
+      ]
+    },
+    "same1": {
+      "element_note": "Rival Year — Friendly Competition",
+      "vibe": [
+        "You're {me}, and {year} is {it}. Same family, different style, one bathroom.",
+        "Someone will borrow your idea and do it differently. Take the compliment, then take it back.",
+        "Good year for teammates. Agree on who's paying before the menus come."
+      ]
+    },
+    "output0": {
+      "element_note": "Output Year — Easy Does It",
+      "vibe": [
+        "You're {me}, and {year} is {it}. Good ideas come out of you this year with very little noise.",
+        "Make things this year. They don't have to be useful. Several will be lunch.",
+        "You'll enjoy yourself in {year} and get things done by accident."
+      ]
+    },
+    "output1": {
+      "element_note": "Output Year — Volume Up",
+      "vibe": [
+        "You're {me}, and {year} is {it}. You'll have a lot to say, and some of it should be said.",
+        "Rules will look like suggestions in {year}. Read them once before improvising.",
+        "Your best work this year starts with “hear me out.”"
+      ]
+    },
+    "wealth0": {
+      "element_note": "Fortune Year — Side Quests",
+      "vibe": [
+        "You're {me}, and {year} is {it}. Chances will wander by. Some of them only want directions.",
+        "Things move around this year, and so do you. Keep one eye on your keys.",
+        "Odd jobs, odd luck, odd number of socks. Say yes to the first two."
+      ]
+    },
+    "wealth1": {
+      "element_note": "Fortune Year — Slow and Steady",
+      "vibe": [
+        "You're {me}, and {year} is {it}. What you look after this year looks after you.",
+        "Small, regular effort wins in {year}. Annoying, but there it is.",
+        "Good year for lists. Better year for finishing one."
+      ]
+    },
+    "control0": {
+      "element_note": "Pressure Year — Stand Up Straight",
+      "vibe": [
+        "You're {me}, and {year} is {it}. It will test you a bit. You've survived worse group projects.",
+        "{year} moves fast and doesn't knock. Keep your shoes by the door.",
+        "You'll get braver this year, mostly because nobody else volunteered."
+      ]
+    },
+    "control1": {
+      "element_note": "Rules Year — Best Behavior",
+      "vibe": [
+        "You're {me}, and {year} is {it}. It likes you best when you're on time.",
+        "{year} will have feedback for you. Annoyingly, some of it will be correct.",
+        "People will trust you with the keys this year. Label them."
+      ]
+    },
+    "feeds0": {
+      "element_note": "Support Year — Strange Advice",
+      "vibe": [
+        "You're {me}, and {year} is {it}. Help arrives from an angle you weren't watching.",
+        "You'll learn something odd in {year} and use it within a week.",
+        "Follow the hobby nobody understands. It's going somewhere."
+      ]
+    },
+    "feeds1": {
+      "element_note": "Support Year — Looked After",
+      "vibe": [
+        "You're {me}, and {year} is {it}. It has your back, and it probably brought soup.",
+        "You don't have to push this year. The good stuff gets delivered. Do answer the door.",
+        "Accept help in {year}. You can still say it was your idea."
+      ]
+    }
   }
 }

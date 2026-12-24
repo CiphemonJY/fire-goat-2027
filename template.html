@@ -3,18 +3,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>2027 Fire Goat forecast</title>
+<title>Lunar New Year fortune sticks</title>
 <!-- connect-src falls back to 'none': the birthday and the wish cannot leave the phone. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data: blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data: blob:; media-src blob:">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Fire Goat">
+<meta name="apple-mobile-web-app-title" content="Fortune">
 <meta name="theme-color" content="#1c1a17">
-<meta name="description" content="Your birthday, one wish, and a straight answer from the Year of the Fire Goat.">
-<meta property="og:title" content="2027 Fire Goat forecast">
-<meta property="og:description" content="Your birthday, one wish, and a straight answer from the Year of the Fire Goat.">
+<meta name="description" content="Your birthday, one wish, and a straight answer from this year's animal.">
+<meta property="og:title" content="Lunar New Year fortune sticks">
+<meta property="og:description" content="Your birthday, one wish, and a straight answer from this year's animal.">
 <style>
 @font-face{font-family:"Board";font-weight:400;src:url({{FONT_400}}) format("woff2")}
 @font-face{font-family:"Board";font-weight:700;src:url({{FONT_700}}) format("woff2")}
@@ -75,12 +75,12 @@ h1:focus{outline:0}
 .lang{flex:none;field-sizing:content;height:44px;padding:0 20px 0 8px;margin-right:-4px;font:400 16px "Board",var(--han),system-ui,sans-serif;color:var(--soft);border:0;border-radius:0;-webkit-appearance:none;appearance:none;
   background:linear-gradient(45deg,#0000 50%,var(--soft) 50%) right 9px center/6px 6px no-repeat,linear-gradient(-45deg,#0000 50%,var(--soft) 50%) right 3px center/6px 6px no-repeat}
 .lang option{color:var(--ink);background:var(--ground)}
-:lang(zh) :is(h1,.move,.verdict){letter-spacing:0;line-height:1.3}
+:lang(zh) :is(h1,.verdict){letter-spacing:0;line-height:1.3}
 :lang(zh) :is(#vibe,#list p){text-wrap:pretty;line-height:1.5}
 
 #shake{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 #shake .badge{align-self:flex-start}
-#shake h1{margin-top:12px;text-wrap:balance}
+#shake h1{margin-top:12px;font-size:25px;text-wrap:balance}
 #or{color:var(--soft);min-height:24px}
 #tap{position:relative;flex:1;width:100%;min-height:0;max-height:600px;padding:0;border:0}
 #tap:active{transform:none}
@@ -97,20 +97,22 @@ h1:focus{outline:0}
 #born{position:absolute;left:0;bottom:0;padding:5px 12px 5px 18px;background:var(--ground);color:var(--gold);font-weight:700;font-size:17px}
 .front{position:absolute;inset:0;pointer-events:none;visibility:hidden}
 .front .pocket{position:absolute;inset:0;background:var(--crimson);border:1px solid var(--gold);border-radius:6px}
-h1{font-size:25px;line-height:1.15;letter-spacing:-.015em}
+h1{font-size:21px;line-height:1.15;letter-spacing:-.015em}
 .tag{color:var(--gold);font-size:15px;margin-top:5px}
 .year{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line)}
 .year p{font-size:17px;line-height:1.35}
 h2{font-size:14px;font-weight:400;color:var(--soft)}
-.move,.verdict{text-wrap:balance}
-.year .move{font-size:21px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.verdict{text-wrap:balance}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin-top:3px;font-size:15px;line-height:1.3}
+dt{color:var(--gold)}
 /* The front of the envelope, with a thumb notch. The verdict is printed on it. */
 .answer{position:relative;padding:20px 24px 18px;background:var(--crimson);color:#fff;border:1px solid var(--gold);border-radius:0 0 6px 6px}
 .answer::before{content:"";position:absolute;left:50%;top:-1px;width:52px;height:15px;margin-left:-26px;background:var(--ground);border:1px solid var(--gold);border-top:0;border-radius:0 0 26px 26px/0 0 15px 15px}
 .answer h2{color:#fff;overflow-wrap:anywhere}
 .grade{margin-top:6px;color:#ffe9bd;font-weight:700;font-size:17px;line-height:1.3}
-.grade:empty{display:none}
-.grade+.verdict{margin-top:0}
+.grade:empty,.why:empty{display:none}
+.why{font-size:15px;line-height:1.3;color:#ffe9bd}
+.why:not(:empty)+.verdict{margin-top:6px}
 .verdict{font-size:22px;font-weight:700;line-height:1.22;letter-spacing:-.01em;margin-top:6px}
 .crisis .answer{border:1px solid var(--line);border-radius:0;margin:auto 0;background:none}
 .crisis .answer::before{display:none}
@@ -121,20 +123,22 @@ button.switch{text-decoration:none;gap:8px}
 .switch i{width:40px;height:24px;padding:3px;border:1px solid var(--soft);display:block}
 .switch i::after{content:"";display:block;width:16px;height:16px;background:var(--soft);transition:transform .15s ease-out}
 .switch[aria-checked=true] i::after{transform:translateX(16px);background:var(--gold)}
+.acts:has(#film){grid-template-columns:1.4fr 1fr 1fr;gap:12px 8px}
+.acts:has(#film)>button{padding:0 4px;font-size:15px}
 .acts>:only-child,.crisis #again{grid-column:1/-1}
 .crisis .extras,.crisis .recent{display:none}
 
 #saver{position:fixed;inset:0;z-index:2;background:var(--ground);padding:18px 24px;display:flex;flex-direction:column;align-items:center;gap:14px}
-#saver img{flex:1;min-height:0;max-width:100%;object-fit:contain;-webkit-touch-callout:default}
+#saver :is(img,canvas,video){flex:1;min-height:0;max-width:100%;object-fit:contain;-webkit-touch-callout:default}
 #saver .acts{width:100%;max-width:382px}
-@media (min-height:860px){.year{gap:16px}.year p{font-size:18px}.year .move{font-size:24px}.verdict{font-size:25px}.card>div{padding:14px 18px}}
+@media (min-height:920px){.year{gap:16px}.year p{font-size:18px}dl{font-size:17px}.verdict{font-size:25px}.card>div{padding:14px 18px}}
 #log{position:fixed;inset:0;z-index:2;background:var(--ground);padding:22px 24px;display:flex;flex-direction:column;max-width:430px;margin:0 auto}
 #log h2{font-size:25px;font-weight:700;color:var(--ink)}
 #log>p{color:var(--soft);margin:4px 0 14px}
 #list{flex:1;overflow-y:auto;list-style:none;border-top:1px solid var(--line);margin-bottom:14px;overscroll-behavior:contain}
 #list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 #list b{font-size:18px}#list p{color:var(--soft);overflow-wrap:anywhere}
-@media (max-height:859px){.card .banner{flex-basis:64px;min-height:64px}.card>div{padding:8px 16px}#reveal{gap:10px}.year{gap:7px}.year p{font-size:16px}h1{font-size:23px}.answer{padding:16px 22px 12px}.verdict{font-size:21px;margin-top:3px}}
+@media (max-height:919px){#reveal .acts button:not(.text){min-height:46px;height:46px}dl{gap:1px 12px;margin-top:1px}.card .banner{flex-basis:64px;min-height:64px}.card>div{padding:8px 16px}#reveal{gap:10px}.year{gap:6px}.year p{font-size:15px}h1{font-size:19px}.answer{padding:16px 22px 12px}.verdict{font-size:21px;margin-top:3px}}
 @media (max-height:600px){.field{margin-bottom:10px}input,button,.body .pick{height:46px;min-height:46px}.err{min-height:0}}
 @media (min-width:600px){main{min-height:0;height:min(100vh,844px)}}
 
@@ -157,10 +161,10 @@ button.switch{text-decoration:none;gap:8px}
 .first .year div:first-child{animation:rise .35s .85s var(--out) backwards}
 .first .year div:last-child{animation:rise .35s 1.05s var(--out) backwards}
 .first #asked{animation:fade .25s 1.35s backwards}
-.first :is(.grade,.verdict){animation:land .4s 1.85s var(--out) backwards}
+.first :is(.grade,.why,.verdict){animation:land .4s 1.85s var(--out) backwards}
 .first .acts{animation:ready .25s 2.15s backwards}
 .next :is(#asked,.year){animation:fade .2s backwards}
-.next :is(.grade,.verdict){animation:land .35s .45s var(--out) backwards}
+.next :is(.grade,.why,.verdict){animation:land .35s .45s var(--out) backwards}
 .next .acts{animation:ready .2s .7s backwards}
 .gentle.first *,.gentle.next *,.crisis *{animation:none}
 .gentle .stage{animation:fade .3s!important}
@@ -179,7 +183,7 @@ button.switch{text-decoration:none;gap:8px}
     <select class="lang" data-label="language"><option value="en" lang="en">English</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="zh-Hans" lang="zh-Hans">简体中文</option></select>
   </div>
   <div class="envelope">
-  <div class="flap art"><img src="{{ART}}" data-alt="art"></div>
+  <div class="flap art"><img data-alt="art"></div>
   <div class="body">
   <div class="field">
     <label for="birthday"><span data-t="birthday"></span> <span class="hint" id="tip" data-t="tip" hidden></span></label>
@@ -200,7 +204,7 @@ button.switch{text-decoration:none;gap:8px}
 <section id="shake" hidden>
   <p class="badge" data-t="badge"></p>
   <h1 id="how" tabindex="-1"></h1>
-  <button type="button" id="tap" data-label="cup"><svg viewBox="0 -40 300 500" aria-hidden="true"><g id="cup"><ellipse cx="150" cy="222" rx="92" ry="20" fill="#4d110d" stroke="#dcb66c" stroke-width="2"/><g transform="translate(88 188) rotate(-9)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(106 158) rotate(-5)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(123 176) rotate(-7)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(140 150) rotate(-2)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(176 164) rotate(4)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(193 182) rotate(8)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(210 170) rotate(10)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(158 160) rotate(2)"><g class="stick" id="lucky"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><path d="M58 222a92 20 0 0 0 184 0l-10 218a82 18 0 0 1-164 0z" fill="{{ART_GROUND}}" stroke="#dcb66c" stroke-width="2"/><path d="M59.500 254a90.500 20 0 0 0 181 0M67.500 424a82.500 18 0 0 0 165 0" fill="none" stroke="#dcb66c" stroke-width="2"/><image class="goat" x="80" y="272" width="140" height="153"/></g></svg></button>
+  <button type="button" id="tap" data-label="cup"><svg viewBox="0 -40 300 500" aria-hidden="true"><g id="cup"><ellipse cx="150" cy="222" rx="92" ry="20" fill="#4d110d" stroke="#dcb66c" stroke-width="2"/><g transform="translate(88 188) rotate(-9)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(106 158) rotate(-5)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(123 176) rotate(-7)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(140 150) rotate(-2)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(176 164) rotate(4)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(193 182) rotate(8)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(210 170) rotate(10)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(158 160) rotate(2)"><g class="stick" id="lucky"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><path d="M58 222a92 20 0 0 0 184 0l-10 218a82 18 0 0 1-164 0z" fill="{{ART_GROUND}}" stroke="#dcb66c" stroke-width="2"/><path d="M59.500 254a90.500 20 0 0 0 181 0M67.500 424a82.500 18 0 0 0 165 0" fill="none" stroke="#dcb66c" stroke-width="2"/><image class="animal" x="80" y="272" width="140" height="153"/></g></svg></button>
   <p id="or" aria-live="polite"></p>
 </section>
 
@@ -211,19 +215,20 @@ button.switch{text-decoration:none;gap:8px}
   <div class="stage">
   <div class="back"></div>
   <div class="card">
-    <div class="banner"><svg viewBox="0 0 759 508" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><image class="goat" width="759" height="828"/></svg><p id="born"></p></div>
+    <div class="banner"><svg viewBox="0 0 759 508" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><image class="animal" width="759" height="828"/></svg><p id="born"></p></div>
     <div class="head"><h1 id="who" tabindex="-1"></h1><p class="tag" id="tag"></p></div>
     <div class="year">
       <div><h2 id="image"></h2><p id="vibe"></p></div>
-      <div><h2 data-t="green"></h2><p class="move" id="move"></p></div>
+      <div><h2 data-t="general"></h2><dl id="general"></dl></div>
     </div>
   </div>
-  <div class="answer"><h2 id="asked"></h2><p class="grade" id="grade"></p><p class="verdict" id="verdict" tabindex="-1"></p></div>
+  <div class="answer"><h2 id="asked"></h2><p class="grade" id="grade"></p><p class="why" id="why"></p><p class="verdict" id="verdict" tabindex="-1"></p></div>
   <div class="front" aria-hidden="true"><div class="pocket"></div></div>
   </div>
   <div class="acts">
     <button type="button" id="again" data-t="again"></button>
     <button type="button" id="save" data-t="save"></button>
+    <button type="button" id="film" data-t="clip"></button>
     <div class="extras">
       <button type="button" class="text" id="cal" data-t="calendar"></button>
       <button type="button" class="text switch" id="show" role="switch" aria-checked="true"><span data-t="show"></span><i></i></button>
@@ -240,9 +245,11 @@ button.switch{text-decoration:none;gap:8px}
 </div>
 
 <div id="saver" role="dialog" aria-modal="true" data-label="saver" hidden>
-  <p data-t="hold"></p>
+  <p id="said" role="status"></p>
   <img id="shot" data-alt="shot">
-  <div class="acts"><button type="button" id="close" data-t="back"></button><a class="btn" id="file" download="fire-goat-2027.png" data-t="download"></a></div>
+  <canvas id="reel" width="720" height="1280" hidden></canvas>
+  <video id="clip" playsinline muted loop controls hidden></video>
+  <div class="acts"><button type="button" id="close" data-t="back"></button><a class="btn" id="file" data-t="download"></a><button type="button" id="share" data-t="share" hidden></button></div>
 </div>
 
 <script>
@@ -254,11 +261,14 @@ const TEXT = {
   'zh-Hant': {{HANT}},
   'zh-Hans': {{HANS}},
 };
+// The twelve animals, 子 to 亥, in gold foil.
+const ART = {{ARTS}};
 
 // ---------- language ----------
 
 let lang = 'en';
-const t = (key, value) => TEXT[lang].ui[key].replace(/\{\w+\}/, () => value);
+const fillIn = (text, values) => text.replace(/\{(\w+)\}/g, (_, k) => values[k]);
+const t = (key, values) => fillIn(TEXT[lang].ui[key], { ...yearWords(), ...values });
 /** English keeps its lines in the two tables. The other languages carry their own. */
 const reading = (stem) => (TEXT[lang].matrix || MATRIX)[stem];
 
@@ -271,20 +281,112 @@ function languageOf(tag) {
 // ---------- logic ----------
 
 const STEMS = '甲乙丙丁戊己庚辛壬癸';
+const BRANCHES = '子丑寅卯辰巳午未申酉戌亥';
 
-/** Day Master for a calendar date. The 60-day cycle never skips, so this is
- *  plain counting; tests/page.test.js checks every day of 1900 to 2100 against
- *  lunar-javascript. */
-function dayMaster(date) {
-  const n = (Date.parse(`${date}T00:00:00Z`) / 86400000 - 10957 + 54) % 10;
-  return STEMS[(n + 10) % 10];
+/** The year on the page. It turns to the coming one on December 1, in time for the new year. */
+const yearOf = (now) => now.getFullYear() + (now.getMonth() === 11 ? 1 : 0);
+let YEAR = yearOf(new Date());
+/** The year's place in the same cycle of 60: 1984 was 甲子. */
+const yearPillar = () => (((YEAR - 1984) % 60) + 60) % 60;
+const ruler = () => yearPillar() % 12; // the year's animal
+
+/** The year's number, animal and name, such as "Fire Goat" or 火羊, in the page's language. */
+function yearWords() {
+  const words = TEXT[lang];
+  const animal = words.animals[ruler()];
+  const stem = yearPillar() % 10;
+  const name = words.elements ? `${words.elements[Math.floor(stem / 2)]} ${animal}` : `${reading(STEMS[stem]).day_master.slice(-1)}${animal}`;
+  return { year: YEAR, animal, name, NAME: name.toUpperCase(),
+    LUCK: name.length > 9 ? 'FORECAST' : 'LUCK FORECAST' }; // a long name leaves room for one word
+}
+/** What the year means for a Day Master: how its stem stands to theirs, one of the
+ *  ten gods (十神). 2027 has lines of its own in the first table. */
+function yearly(me) {
+  if (YEAR === 2027) return reading(STEMS[me]);
+  const stem = yearPillar() % 10;
+  const y = TEXT[lang].years[element(stem, me) + ((stem + me) % 2)];
+  const values = { year: YEAR, me: reading(STEMS[me]).image, it: reading(STEMS[stem]).image };
+  return { element_note: y.element_note, vibe: y.vibe.map((line) => fillIn(line, values)) };
 }
 
-/** The pile of lines a wish belongs to, in the page's language. */
-function pileFor(id) {
+/** The day's place in the 60-day cycle, from 0 (甲子). The cycle never skips, so
+ *  this is plain counting; tests/page.test.js checks every day of 1900 to 2100
+ *  against lunar-javascript. */
+const dayPillar = (date) => (((Date.parse(`${date}T00:00:00Z`) / 86400000 - 10957 + 54) % 60) + 60) % 60;
+const dayMaster = (date) => STEMS[dayPillar(date) % 10];
+
+/** The month branch, from 0 (子). BaZi months turn when the sun passes every 30
+ *  degrees, not on the 1st, so this works out where the sun was at noon in China. */
+function monthBranch(date) {
+  const d = Date.parse(`${date}T04:00:00Z`) / 86400000 - 10957.5; // days since noon on 1 January 2000
+  const g = (357.529 + 0.98560028 * d) * Math.PI / 180;
+  const sun = 280.459 + 0.98564736 * d + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g);
+  return (((Math.floor((sun + 45) / 30) + 2) % 12) + 12) % 12; // 315 degrees opens 寅
+}
+const BRANCH_ELEMENT = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4]; // wood 0, fire 1, earth 2, metal 3, water 4
+/** Strong when the birth month's element is the Day Master's own, or feeds it (得令). */
+const isStrong = (date) => ['same', 'feeds'].includes(element(BRANCH_ELEMENT[monthBranch(date)] * 2, dayPillar(date) % 10));
+
+// ---------- the sixty sticks ----------
+// Many temples use sixty sticks, one for each stem and branch pair (甲子 to 癸亥).
+// Each is read the BaZi way: its stem against the Day Master, and its animal
+// against the year's animal and the animal of the birth day. A strong Day Master
+// does well with work to do, and a weak one with help.
+
+
+/** How two animals get on. The first that fits wins. */
+function animals(a, b) {
+  const either = (list) => list.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
+  if (a === b) return [4, 6, 9, 11].includes(a) ? 'self' : 'same'; // 辰午酉亥自刑
+  if ((a + b) % 12 === 1) return 'pair'; // 六合
+  if ((a - b + 12) % 12 === 6) return 'clash'; // 六沖
+  if ((a - b + 12) % 4 === 0) return 'ally'; // 三合
+  if ((a + b) % 12 === 7) return 'annoy'; // 六害
+  return either([[1, 10], [10, 7], [0, 3]]) ? 'bicker' : 'none'; // 相刑
+}
+/** What the stick's element does to the Day Master's. */
+const element = (stick, me) => ['same', 'feeds', 'control', 'wealth', 'output'][(Math.floor(me / 2) - Math.floor(stick / 2) + 5) % 5];
+function stems(stick, me) {
+  if ((stick + 5) % 10 === me) return 'pair'; // 天干五合
+  if (Math.abs(stick - me) === 6) return 'clash'; // 天干相沖
+  return element(stick, me);
+}
+const SCORE = { pair: 2, ally: 1, same: 0, none: 0, self: -1, bicker: -1, annoy: -1, clash: -2 };
+const HELP = ['feeds', 'same'];
+const stemScore = (how, strong) => (how === 'pair' || how === 'clash' ? SCORE[how] : HELP.includes(how) === strong ? -1 : 1);
+
+function readStick(stick, day, strong) {
+  const how = { year: animals(stick % 12, ruler()), day: animals(stick % 12, day % 12), stem: stems(stick % 10, day % 10) };
+  const score = { year: SCORE[how.year], day: SCORE[how.day], stem: stemScore(how.stem, strong) };
+  const total = score.year + score.day + score.stem;
+  const grade = total >= 1 ? 'yes' : total <= -2 ? 'wait' : 'maybe';
+  // The reason shown is the one that weighed most. For a maybe, the calmest one.
+  const weight = (k) => ({ yes: score[k], maybe: -Math.abs(score[k]), wait: -score[k] })[grade];
+  const reason = ['year', 'day', 'stem'].reduce((best, k) => (weight(k) > weight(best) ? k : best));
+  const why = reason === 'stem' && !(how.stem in SCORE && how.stem !== 'same') ? `${how.stem}${score.stem > 0 ? 'Good' : 'Bad'}` : how[reason];
+  return { grade, reason, why };
+}
+
+// The rest of a temple slip: a word on each part of life. Love is read from the
+// animal of the birth day, money and work from the stems, the others from the year.
+// Each pair is for a strong Day Master, then a weak one.
+const MONEY = { wealth: ['yes', 'maybe'], output: ['yes', 'wait'], feeds: ['maybe', 'maybe'], control: ['maybe', 'wait'], same: ['wait', 'yes'] };
+const WORK = { control: ['yes', 'wait'], feeds: ['maybe', 'yes'], wealth: ['yes', 'maybe'], same: ['wait', 'maybe'], output: ['maybe', 'wait'] };
+const EXTRAS = ['travel', 'lost', 'moving', 'pets', 'visitors'];
+const bySign = (n) => (n > 0 ? 'yes' : n < 0 ? 'wait' : 'maybe');
+function gradeFor(topic, stick, day, strong) {
+  if (topic === 'love') return bySign(SCORE[animals(stick % 12, day % 12)]);
+  if (topic === 'money') return MONEY[element(stick % 10, day % 10)][strong ? 0 : 1];
+  if (topic === 'work') return WORK[element(stick % 10, day % 10)][strong ? 0 : 1];
+  return bySign(SCORE[animals(stick % 12, ruler())]);
+}
+
+/** The pile of lines for a wish, in the page's language. Serious ones hold a single line. */
+function pileFor(id, grade) {
   const words = TEXT[lang];
-  if (id === 'fallback') return words.fallback || WISHES.fallback;
-  return [].concat((words.verdicts || {})[id] || WISHES.buckets.find((b) => b.id === id).verdict);
+  const pile = id === 'fallback' ? words.fallback || WISHES.fallback
+    : (words.verdicts || {})[id] || WISHES.buckets.find((b) => b.id === id).verdict;
+  return (typeof pile === 'string' ? [pile] : pile[grade]).map((line) => fillIn(line, yearWords()));
 }
 function bucketFor(wish) {
   const text = wish.trim().toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, ' ');
@@ -298,16 +400,20 @@ function luck(n, before) {
   return others[Math.floor(Math.random() * others.length)];
 }
 
-/** One pull, kept as numbers so it reads the same in every language. The birthday
- *  sets the Day Master and the wish sets the pile. Luck picks the lines. */
+/** One pull, kept as numbers so it reads the same in every language. Luck picks
+ *  the stick, BaZi says how it stands, and luck picks among the lines that fit. */
 function pull(date, wish, before) {
-  const stem = dayMaster(date);
-  const bucket = bucketFor(wish);
   const was = before || {};
-  return { date, wish: wish.trim().replace(/\s+/g, ' '), stem, bucket,
-    vibe: luck(MATRIX[stem].vibe.length, was.stem === stem ? was.vibe : -1),
-    move: luck(STEMS.length, was.move),
-    line: luck(pileFor(bucket).length, was.bucket === bucket ? was.line : -1) };
+  const day = dayPillar(date);
+  const bucket = bucketFor(wish);
+  const stick = luck(60, was.stick);
+  const strong = isStrong(date);
+  const { grade } = readStick(stick, day, strong);
+  const extra = luck(EXTRAS.length, was.extra);
+  return { date, wish: wish.trim().replace(/\s+/g, ' '), day, strong, bucket, stick, extra,
+    vibe: luck(yearly(day % 10).vibe.length, was.day === day ? was.vibe : -1),
+    line: luck(pileFor(bucket, grade).length, was.bucket === bucket ? was.line : -1),
+    small: [0, 1, 2, 3].map((i) => luck(3, was.small && was.small[i])) };
 }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -336,25 +442,43 @@ function calendarFile(date, now, id) {
   const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1);
   // Born on February 29: the last day of February, every year.
   const rule = `RRULE:FREQ=YEARLY${leap ? ';BYMONTH=2;BYMONTHDAY=-1' : ''}`;
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Fire Goat 2027//EN', 'BEGIN:VEVENT', `UID:${id}`,
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Fortune Sticks//EN', 'BEGIN:VEVENT', `UID:${id}`,
     `DTSTAMP:${now.toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART;VALUE=DATE:${stamp(start)}`, `DTEND;VALUE=DATE:${stamp(end)}`,
     rule, 'SUMMARY:Birthday', 'TRANSP:TRANSPARENT', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
 }
 
 /** A pull in words, in the page's language. */
 function read(p) {
-  const m = reading(p.stem);
-  const b = WISHES.buckets.find((x) => x.id === p.bucket) || { luck: WISHES.fallback_luck };
-  return { pull: p, date: p.date, wish: p.wish, born: monthDay(p.date), master: MATRIX[p.stem].day_master,
-    who: t('who', m.day_master), tag: m.element_note, image: t('image', m.image), vibe: m.vibe[p.vibe], move: reading(STEMS[p.move]).green_light,
-    verdict: { text: pileFor(p.bucket)[p.line], tone: b.tone || 'dry', grade: b.luck ? t(b.luck[p.line]) : '' } };
+  const words = TEXT[lang];
+  const stem = STEMS[p.day % 10];
+  const m = reading(stem);
+  const y = yearly(p.day % 10);
+  const stickStem = STEMS[p.stick % 10];
+  const { grade, reason, why: key } = readStick(p.stick, p.day, p.strong);
+  const animal = words.animals[p.stick % 12];
+  const name = words.elements ? `${words.elements[Math.floor((p.stick % 10) / 2)]} ${animal}` : `${stickStem}${BRANCHES[p.stick % 12]}${animal}`;
+  const why = fillIn(words.reasons[reason][key], { animal, ruler: words.animals[ruler()], mine: words.animals[p.day % 12],
+    element: words.elements ? words.elements[Math.floor((p.stick % 10) / 2)] : reading(stickStem).day_master,
+    me: words.elements ? words.elements[Math.floor((p.day % 10) / 2)] : m.day_master });
+  const tone = (WISHES.buckets.find((b) => b.id === p.bucket) || {}).tone || 'dry';
+  return { pull: p, date: p.date, wish: p.wish, born: monthDay(p.date), master: MATRIX[stem].day_master,
+    who: t('who', { master: m.day_master }), tag: y.element_note, image: t('image', { image: m.image }), vibe: y.vibe[p.vibe],
+    // A serious wish gets no jokes beside it.
+    general: tone !== 'dry' ? [] : ['love', 'money', 'work', EXTRAS[p.extra]].map((topic, i) => {
+      const g = words.general[topic];
+      return [g.name, g[gradeFor(topic, p.stick, p.day, p.strong)][p.small[i]]];
+    }).concat([[t('green'), reading(stickStem).green_light]]),
+    verdict: { stick: t('drew', { n: p.stick + 1, name }), text: pileFor(p.bucket, grade)[p.line], tone, grade: tone === 'dry' ? t('stick', { n: p.stick + 1, name, grade: t(grade) }) : '', why: tone === 'dry' ? why : '' } };
 }
 
 // ---------- page ----------
 
 const $ = (id) => document.getElementById(id);
-// One picture in the file, shown in several places.
-for (const i of document.querySelectorAll('.goat')) i.setAttribute('href', document.querySelector('.art img').src);
+// This year's animal, shown in several places.
+document.querySelector('.art img').src = ART[ruler()];
+for (const i of document.querySelectorAll('.animal')) i.setAttribute('href', ART[ruler()]);
+// A page left open into a new year starts over when it is next looked at.
+document.addEventListener('visibilitychange', () => { if (!document.hidden && yearOf(new Date()) !== YEAR) location.reload(); });
 let idea = -1;
 const nextIdea = () => { const { ideas } = TEXT[lang].ui; idea = (idea + 1) % ideas.length; $('wish').placeholder = ideas[idea]; };
 // Text that changes by itself needs a way to stop: any tap or key ends it, and it runs once round.
@@ -432,7 +556,7 @@ function list() {
     const who = document.createElement('b');
     who.textContent = `${localDay(p.born)} · ${localMaster(p.master)}`;
     text.append(who);
-    if (p.wish) { const w = document.createElement('p'); w.textContent = t('quote', p.wish); text.append(w); }
+    if (p.wish) { const w = document.createElement('p'); w.textContent = t('quote', { wish: p.wish }); text.append(w); }
     const del = document.createElement('button');
     del.type = 'button';
     del.className = 'text';
@@ -481,9 +605,16 @@ $('cal').addEventListener('click', () => {
 
 function fill(f) {
   $('born').textContent = localDay(f.born);
-  for (const id of ['who', 'tag', 'image', 'vibe', 'move']) $(id).textContent = f[id];
-  $('asked').textContent = t('asked', f.wish);
+  for (const id of ['who', 'tag', 'image', 'vibe']) $(id).textContent = f[id];
+  $('general').parentElement.hidden = !f.general.length;
+  $('general').replaceChildren(...f.general.flatMap((pair) => pair.map((text, i) => {
+    const el = document.createElement(i ? 'dd' : 'dt');
+    el.textContent = text;
+    return el;
+  })));
+  $('asked').textContent = t('asked', { wish: f.wish });
   $('grade').textContent = f.verdict.grade;
+  $('why').textContent = f.verdict.why;
   $('verdict').textContent = f.verdict.text;
 }
 
@@ -494,6 +625,7 @@ function show(f) {
   $('reveal').className = `${f.verdict.tone} ${f.master === lastWho ? 'next' : 'first'}`;
   lastWho = f.verdict.tone === 'dry' ? f.master : '';
   $('save').hidden = f.verdict.tone === 'crisis';
+  $('film').hidden = f.verdict.tone !== 'dry' || !CLIP;
   $('ask').hidden = true;
   $('shake').hidden = true;
   $('reveal').hidden = false;
@@ -656,7 +788,8 @@ function settle(c, text, width) {
   return same.find((l) => l.slice(0, -1).every((line) => CLOSE.includes(line.slice(-1)))) || same.find(long) || lines;
 }
 
-async function draw(f) {
+/** The whole card on a canvas. A clip needs it without the answer too. */
+async function paint(f, answered = true) {
   await Promise.all(['400 40px Board', '700 40px Board'].map((s) => document.fonts.load(s)));
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
@@ -675,13 +808,17 @@ async function draw(f) {
   };
   const height = (text, weight, size, leading) => { font(weight, size); return settle(c, text, W).length * size * leading; };
 
-  const asked = t('asked', f.wish);
-  const grade = f.verdict.grade ? 60 : 0;
-  const answer = height(asked, 400, 36, 1.3) + 24 + grade + height(f.verdict.text, 700, 60, 1.2);
+  const asked = t('asked', { wish: f.wish });
+  const { grade, why, text } = f.verdict;
+  const answer = height(asked, 400, 34, 1.3) + (grade ? 12 + height(grade, 700, 42, 1.3) + height(why, 400, 34, 1.3) : 0) + 20 + height(text, 700, 56, 1.2);
   // Instagram covers roughly the top and bottom 250px, so words stay between.
-  const top = 1660 - answer - 70;
-  const words = 32 * 2 + height(f.who, 700, 66, 1.12) + height(f.tag, 400, 40, 1.3) + 47 + height(f.vibe, 400, 42, 1.36) + 47 + height(f.move, 700, 54, 1.18);
-  const art = top - words - 80; // where the goat ends and the words begin
+  const top = 1670 - answer - 66;
+  font(400, 36);
+  const column = Math.max(...f.general.map(([name]) => c.measureText(name).width)) + 28;
+  const row = ([, line]) => { font(400, 36); return settle(c, line, W - column); };
+  const words = 32 + height(f.who, 700, 54, 1.16) + height(f.tag, 400, 36, 1.3) + 22 + height(f.image, 400, 34, 1.35) + height(f.vibe, 400, 38, 1.34)
+    + (f.general.length ? 20 + 34 * 1.35 : 0) + f.general.reduce((sum, g) => sum + row(g).length * 47, 0);
+  const art = top - words - 72; // where the animal ends and the words begin
   const edge = (width) => { c.strokeStyle = color('gold'); c.lineWidth = width; c.stroke(); };
   const box = (fill, x, y, w, h) => { c.fillStyle = fill; c.beginPath(); c.rect(x, y, w, h); c.fill(); };
 
@@ -702,44 +839,206 @@ async function draw(f) {
     c.fillStyle = color('gold');
     c.fillText(localDay(f.born), L, art - 20);
   }
-  let y = block(f.who, 700, 66, 1.12, color('ink'), art + 40);
-  y = block(f.tag, 400, 40, 1.3, color('gold'), y) + 32;
-  y = block(f.image, 400, 36, 1.3, color('soft'), y);
-  y = block(f.vibe, 400, 42, 1.36, color('ink'), y) + 32;
-  y = block(t('green'), 400, 36, 1.3, color('soft'), y);
-  block(f.move, 700, 54, 1.18, color('ink'), y);
+  let y = block(f.who, 700, 54, 1.16, color('ink'), art + 32);
+  y = block(f.tag, 400, 36, 1.3, color('gold'), y) + 22;
+  y = block(f.image, 400, 34, 1.35, color('soft'), y);
+  y = block(f.vibe, 400, 38, 1.34, color('ink'), y) + 20;
+  if (f.general.length) y = block(t('general'), 400, 34, 1.35, color('soft'), y);
+  for (const g of f.general) {
+    const lines = row(g);
+    c.fillStyle = color('gold');
+    c.fillText(g[0], L, y + 32);
+    c.fillStyle = color('ink');
+    for (const line of lines) { c.fillText(line, L + column, y + 32); y += 47; }
+  }
 
   c.fillStyle = color('crimson');
   c.beginPath();
   c.moveTo(-4, top); c.lineTo(470, top); c.ellipse(540, top, 70, 40, 0, Math.PI, 0, true); c.lineTo(1084, top); c.lineTo(1084, 1924); c.lineTo(-4, 1924); c.closePath();
   c.fill(); edge(4);
-  y = block(asked, 400, 36, 1.3, '#fff', top + 70);
-  if (grade) block(f.verdict.grade, 700, 44, 1.3, '#ffe9bd', y + 16);
-  block(f.verdict.text, 700, 60, 1.2, '#fff', y + 24 + grade);
-  return new Promise((done) => canvas.toBlob(done, 'image/png'));
+  y = block(asked, 400, 34, 1.3, '#fff', top + 66);
+  if (grade) {
+    y = block(grade, 700, 42, 1.3, '#ffe9bd', y + 12);
+    y = block(why, 400, 34, 1.3, '#ffe9bd', y);
+  }
+  if (answered) block(text, 700, 56, 1.2, '#fff', y + 20);
+  return canvas;
+}
+const draw = async (f) => { const canvas = await paint(f); return new Promise((done) => canvas.toBlob(done, 'image/png')); };
+
+// ---------- the clip: the shake, the stick, the card, filmed on this phone ----------
+
+const CLIP = window.MediaRecorder && HTMLCanvasElement.prototype.captureStream
+  && ['video/mp4;codecs=avc1.42E01F', 'video/mp4', 'video/webm'].find((type) => MediaRecorder.isTypeSupported(type));
+
+/** Draws the page's own cup, shape by shape, `shake` from 0 to 1 and the lucky stick `lift` high. */
+function drawCup(c, time, shake, lift) {
+  const shape = (el) => {
+    const n = (name) => Number(el.getAttribute(name));
+    const p = new Path2D(el.getAttribute('d') || undefined);
+    if (el.tagName === 'rect') p.rect(n('x'), n('y'), n('width'), n('height'));
+    if (el.tagName === 'ellipse') p.ellipse(n('cx'), n('cy'), n('rx'), n('ry'), 0, 0, 7);
+    if (el.getAttribute('fill') !== 'none') { c.fillStyle = el.getAttribute('fill'); c.fill(p); }
+    c.strokeStyle = el.getAttribute('stroke'); c.lineWidth = n('stroke-width') || 1; c.stroke(p);
+  };
+  c.save();
+  c.translate(150, 440); c.rotate(Math.sin(time * 26) * 0.13 * shake); c.translate(-150, -440);
+  let i = 0;
+  for (const el of $('cup').children) {
+    if (el.tagName === 'image') { c.drawImage(document.querySelector('.art img'), 80, 272, 140, 153); continue; }
+    if (el.tagName !== 'g') { shape(el); continue; }
+    const [x, y, turn] = el.getAttribute('transform').match(/-?[\d.]+/g).map(Number);
+    const stick = el.firstElementChild;
+    c.save();
+    c.translate(x, y); c.rotate(turn * Math.PI / 180);
+    c.translate(0, -(stick.id === 'lucky' ? lift : 0) - Math.abs(Math.sin(time * 22 + i * 1.9)) * 24 * shake);
+    for (const part of stick.children) shape(part);
+    c.restore();
+    i += 1;
+  }
+  c.restore();
+}
+
+const SECONDS = 10;
+/** How far `time` is between two moments, eased at both ends. */
+const span = (time, from, to) => { const x = Math.min(Math.max((time - from) / (to - from), 0), 1); return x * x * (3 - 2 * x); };
+
+/** One frame of the clip, drawn in the card's own 1080 by 1920. */
+function frame(c, f, closed, open, time) {
+  const css = getComputedStyle(document.documentElement);
+  const color = (name) => css.getPropertyValue(`--${name}`).trim();
+  c.setTransform(c.canvas.width / 1080, 0, 0, c.canvas.width / 1080, 0, 0);
+  if (time < 3.9) {
+    c.fillStyle = color('ground');
+    c.fillRect(0, 0, 1080, 1920);
+    c.textAlign = 'center';
+    const say = (text, weight, size, fill, y) => {
+      c.font = `${weight} ${size}px Board, ${css.getPropertyValue('--han')}, system-ui, sans-serif`;
+      c.fillStyle = fill;
+      for (const line of settle(c, text, 860)) { c.fillText(line, 540, y); y += size * 1.25; }
+      return y;
+    };
+    const next = say(t('badge'), 400, 40, color('gold'), 300);
+    const popped = span(time, 2.3, 2.7);
+    c.globalAlpha = 1 - popped;
+    say(t('quote', { wish: f.wish }), 700, 68, color('ink'), next + 50);
+    c.globalAlpha = popped;
+    say(f.verdict.stick, 700, 68, color('gold'), next + 50);
+    c.globalAlpha = 1;
+    c.textAlign = 'left';
+    c.save();
+    c.translate(540 - 150 * 2.4, 690); c.scale(2.4, 2.4);
+    const shake = time < 0.4 ? 0 : (1 - span(time, 1.9, 2.3)) * (0.55 + 0.45 * Math.sin(time * 5) ** 2);
+    drawCup(c, time, shake, span(time, 0.5, 2.3) * 60 + popped * 85);
+    c.restore();
+  } else {
+    c.drawImage(closed, 0, 0);
+    c.globalAlpha = span(time, 5.6, 5.9);
+    if (c.globalAlpha) c.drawImage(open, 0, 0);
+    c.globalAlpha = 1;
+  }
+  // The red envelope comes up over the cup, then drops away from the card.
+  const up = span(time, 3.4, 3.9) - span(time, 4.1, 4.7);
+  if (up > 0) {
+    const y = 1920 - 1924 * up;
+    c.fillStyle = color('crimson'); c.fillRect(0, y, 1080, 1930);
+    c.fillStyle = color('gold'); c.fillRect(0, y, 1080, 5);
+  }
+}
+
+let filming = null;
+async function film(f) {
+  const job = filming = {};
+  openSaver('making');
+  $('reel').hidden = false;
+  const c = $('reel').getContext('2d');
+  try {
+    const [closed, open] = [await paint(f, false), await paint(f)];
+    if (filming !== job) return;
+    frame(c, f, closed, open, 0);
+    const recorder = new MediaRecorder($('reel').captureStream(30), { mimeType: CLIP, videoBitsPerSecond: 6e6 });
+    const parts = [];
+    recorder.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
+    const stopped = new Promise((done, fail) => { recorder.onstop = done; recorder.onerror = (e) => fail(e.error); });
+    recorder.start(1000);
+    const start = performance.now();
+    await new Promise((done) => {
+      const step = () => {
+        const time = (performance.now() - start) / 1000;
+        frame(c, f, closed, open, time);
+        if (time < SECONDS && filming === job) requestAnimationFrame(step); else done();
+      };
+      step();
+    });
+    recorder.stop();
+    await stopped;
+    recorder.stream.getTracks().forEach((track) => track.stop());
+    if (filming !== job) return;
+    const type = CLIP.split(';')[0];
+    const file = new File(parts, `fortune-${YEAR}.${type.slice(6)}`, { type });
+    if (!file.size) throw new Error('empty clip');
+    showClip(file);
+  } catch {
+    if (filming !== job) return;
+    $('reel').hidden = true;
+    $('said').textContent = t('failed');
+  }
 }
 
 let shotUrl = '';
-function openSaver(blob) {
+let clip = null;
+const canShare = (files) => matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files });
+function openSaver(said) {
   URL.revokeObjectURL(shotUrl);
-  shotUrl = URL.createObjectURL(blob);
-  $('shot').src = shotUrl;
-  $('file').href = shotUrl;
+  for (const id of ['shot', 'reel', 'clip', 'file', 'share']) $(id).hidden = true;
+  $('said').textContent = t(said);
   $('saver').hidden = false;
   $('close').focus();
 }
-function closeSaver() { $('saver').hidden = true; $('save').focus(); }
+function offer(file) {
+  shotUrl = URL.createObjectURL(file);
+  $('file').href = shotUrl;
+  $('file').download = file.name;
+  $('file').hidden = false;
+}
+function showPicture(blob) {
+  openSaver('hold');
+  offer(new File([blob], `fortune-${YEAR}.png`, { type: 'image/png' }));
+  $('shot').src = shotUrl;
+  $('shot').hidden = false;
+}
+function showClip(file) {
+  openSaver('made');
+  clip = file;
+  offer(file);
+  $('clip').src = shotUrl;
+  $('clip').hidden = false;
+  $('clip').play().catch(() => { /* the controls are there */ });
+  // Sharing has to come from a fresh tap, so the clip gets its own button.
+  if (canShare([file])) { $('share').hidden = false; $('file').hidden = true; $('share').focus(); }
+}
+function closeSaver() {
+  filming = clip = null;
+  $('clip').pause();
+  $('clip').removeAttribute('src');
+  $('saver').hidden = true;
+  $('save').focus();
+}
+$('film').addEventListener('click', () => film(current));
+$('share').addEventListener('click', async () => {
+  try { await navigator.share({ files: [clip] }); } catch (e) { if (e.name !== 'AbortError') { $('share').hidden = true; $('file').hidden = false; } }
+});
 
 $('save').addEventListener('click', async () => {
   const f = current;
   const blob = picture || await draw(f);
   if (current !== f) return;
-  const files = [new File([blob], 'fire-goat-2027.png', { type: 'image/png' })];
+  const files = [new File([blob], `fortune-${YEAR}.png`, { type: 'image/png' })];
   // A phone's share sheet has Save Image and Instagram in it. Elsewhere, or if refused, show the picture.
-  if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files })) {
+  if (canShare(files)) {
     try { await navigator.share({ files }); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
-  openSaver(blob);
+  showPicture(blob);
 });
 $('close').addEventListener('click', closeSaver);
 document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('saver').hidden) closeSaver(); else if (!$('log').hidden) closeLog(); });

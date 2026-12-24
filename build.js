@@ -13,12 +13,12 @@ const font = (f) => `data:font/woff2;base64,${fs.readFileSync(path.join(ROOT, 'f
 // "<" is escaped so no line of text can close the script tag.
 const json = (f) => JSON.stringify(JSON.parse(read(f)), null, 1).replace(/</g, '\\u003c');
 
-/** `art` is { file, ground }. `ground` is the picture's own flat background color. */
+/** `art` is { animals, ground }: twelve names from 子 to 亥, each a cut-out in art/, and the red behind them. */
 function build(art = JSON.parse(read('data/art.json'))) {
   const parts = {
     FONT_400: font('text-400.woff2'),
     FONT_700: font('text-700.woff2'),
-    ART: image(art.file),
+    ARTS: JSON.stringify(art.animals.map((name) => image(`art/${name}.webp`)), null, 1),
     ART_GROUND: art.ground,
     MATRIX: json('data/lny2027_matrix.json'),
     WISHES: json('data/wish_verdicts.json'),
