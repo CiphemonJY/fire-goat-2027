@@ -17,7 +17,7 @@ const html = build();
 
 // The logic is tested as the page runs it: the script up to the page section.
 const logic = html.slice(html.indexOf('<script>') + 8, html.indexOf('// ---------- page'));
-const page = vm.runInNewContext(`${logic}\n({ dayMaster, verdictFor, forecast })`);
+const page = vm.runInNewContext(`${logic}\n({ dayMaster, verdictFor, forecast, monthDay, calendarFile })`);
 const bucket = (w) => page.verdictFor(w, '2000-01-01').bucket;
 // Ten dates in a row cover all ten Day Masters. No real person's birthday.
 const DATES = Array.from({ length: 10 }, (_, i) => `2000-01-${String(i + 1).padStart(2, '0')}`);
@@ -79,8 +79,19 @@ test('fifteen fallback lines, seeded by birth day plus wish length', () => {
 });
 
 test('the page asks nothing of the network', () => {
-  assert.doesNotMatch(html, /\b(src|href)="?https?:|url\(https?:|fetch\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|\{\{/);
+  assert.doesNotMatch(html, /\b(src|href)="?https?:|url\(https?:|fetch\(|XMLHttpRequest|WebSocket|sendBeacon|\{\{/);
   assert.match(html, /default-src 'none'/);
+});
+
+test('the birthday shows as month and day, and the calendar file repeats every year', () => {
+  assert.equal(page.monthDay('1996-03-04'), 'March 4');
+  const file = (date, now) => page.calendarFile(date, new Date(now), 'x');
+  const next = file('1996-03-04', '2026-12-23T12:00:00');
+  for (const line of ['DTSTART;VALUE=DATE:20270304', 'DTEND;VALUE=DATE:20270305', 'RRULE:FREQ=YEARLY', 'SUMMARY:Birthday']) assert.ok(next.split('\r\n').includes(line), line);
+  assert.doesNotMatch(next, /1996/);
+  assert.match(file('1996-12-23', '2026-12-23T12:00:00'), /DTSTART;VALUE=DATE:20261223\r\nDTEND;VALUE=DATE:20261224/);
+  const leap = file('1996-02-29', '2026-12-23T12:00:00');
+  assert.match(leap, /DTSTART;VALUE=DATE:20270228\r\nDTEND;VALUE=DATE:20270301\r\nRRULE:FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1/);
 });
 
 // ---------- in a real browser, when there is one ----------
@@ -94,13 +105,19 @@ test('all ten Day Masters and five wishes render without an error', { skip: chro
     const log = window.problems; let shown = 0;
     try {
       for (const d of ${JSON.stringify(DATES)}) for (const w of ${JSON.stringify(SAMPLES)}) {
-        $('birthday').value = d; $('wish').value = w; $('ask').requestSubmit();
+        $('birthday').value = d; $('wish').value = w; $('ask').requestSubmit(); if (!$('shake').hidden) { shaking = null; show(forecast(d, w)); }
         const f = forecast(d, w);
         for (const [id, text] of [['who', f.who], ['tag', f.tag], ['vibe', f.vibe], ['move', f.move], ['verdict', f.verdict.text]])
           if (!text || $(id).textContent !== text || !$(id).offsetHeight) log.push(id + ' ' + d + ' ' + w);
         shown += 1; $('again').click();
         if ($('birthday').value !== d || $('wish').value !== '') log.push('reset ' + d);
       }
+      // The whole way through, tapping the cup as someone who can't shake the phone would.
+      lastWho = ''; $('wish').value = 'Learn to surf'; $('ask').requestSubmit();
+      if ($('shake').hidden) log.push('no cup');
+      for (let i = 0; i < 4; i += 1) $('tap').click();
+      for (let i = 0; i < 60 && $('reveal').hidden; i += 1) await new Promise((r) => setTimeout(r, 50));
+      if ($('reveal').hidden || !$('shake').hidden || $('verdict').textContent !== forecast($('birthday').value, 'Learn to surf').verdict.text) log.push('no card after the cup');
       const png = await draw(forecast('2000-01-01', 'Win the lottery'));
       if (!png || png.size < 10000) log.push('no picture');
     } catch (e) { log.push(String(e)); }

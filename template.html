@@ -8,6 +8,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data: blob:">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fire Goat">
 <meta name="theme-color" content="#1c1a17">
 <meta name="description" content="Your birthday, one wish, and a straight answer from the Year of the Fire Goat.">
 <meta property="og:title" content="2027 Fire Goat forecast">
@@ -15,21 +18,33 @@
 <style>
 @font-face{font-family:"Board";font-weight:400;src:url({{FONT_400}}) format("woff2")}
 @font-face{font-family:"Board";font-weight:700;src:url({{FONT_700}}) format("woff2")}
-@font-face{font-family:"Stems";src:url({{FONT_STEMS}}) format("woff2")}
 /* Charcoal ground, paper ink, hairlines, square corners. Crimson and gold are
    for the new year. */
-:root{--ground:#1c1a17;--line:#454038;--ink:#f5f1e9;--soft:#b9b0a1;--crimson:#b3322a;--gold:#dcb66c}
+:root{--ground:#1c1a17;--line:#454038;--ink:#f5f1e9;--soft:#b9b0a1;--crimson:#a8241d;--gold:#dcb66c;--art:{{ART_GROUND}};
+  --out:cubic-bezier(.05,.7,.1,1);--in:cubic-bezier(.3,0,.8,.15)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--ground);-webkit-text-size-adjust:100%}
+html{background:var(--ground);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 body{font:400 16px/1.45 "Board",system-ui,sans-serif;color:var(--ink);background:var(--ground)}
 [hidden]{display:none!important}
-[lang=zh]{font-family:"Stems","Songti SC","Noto Serif CJK SC",serif;font-weight:400}
 main{max-width:430px;min-height:100vh;min-height:100svh;margin:0 auto;padding:18px 24px;display:flex;flex-direction:column}
 .badge{color:var(--gold);font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-11px 0}
+button.text{min-height:44px;height:auto;padding:0;border:0;color:var(--soft);font-weight:400;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 
 form{flex:1;display:flex;flex-direction:column}
-.sun{flex:1 1 200px;min-height:96px;margin:14px 0;display:grid;place-items:center}
-.sun svg{height:100%;width:100%;max-height:342px}
+/* The envelope: a rounded flap over a red body, both edged in gold foil. */
+.envelope{flex:1;display:flex;flex-direction:column;margin:12px -8px 0;max-height:760px;background:var(--crimson);border:1px solid var(--gold);border-radius:6px}
+.flap{background:var(--art);border-bottom:2px solid var(--gold);border-radius:5px 5px 50% 50%/5px 5px 72px 72px;box-shadow:0 3px 10px #0005;overflow:hidden}
+.envelope .flap{flex:1 1 180px;height:0;min-height:96px}
+.body{padding:16px 16px 18px}
+.body .hint,.body .err{color:#ffe9bd}
+.body input{background:#0000002e;border-color:var(--gold);color:#fff}
+.body input::placeholder{color:#f0cfc0}
+.body .pick{color:#f0cfc0}
+.body .go{width:100%;background:var(--gold);border-color:var(--gold);color:#2b110d}
+.flap img,.banner svg{display:block;width:100%;height:100%;object-fit:contain}
+.flap img{padding:14px 0 20px}
+.banner svg{padding-top:8px}
 label{display:block;font-weight:700;margin-bottom:6px}
 .hint{color:var(--soft);font-weight:400;font-size:14px}
 .field{position:relative;margin-bottom:16px}
@@ -44,82 +59,166 @@ input::-webkit-date-and-time-value{text-align:left}
   input[type=date].empty{color:transparent}
 }
 button,.btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 16px;font:700 17px "Board",system-ui,sans-serif;
-  border:1px solid var(--soft);border-radius:0;background:transparent;color:var(--ink);text-decoration:none;cursor:pointer;-webkit-appearance:none;appearance:none}
-.go{background:var(--crimson);border-color:var(--crimson);color:#fff}
+  border:1px solid var(--soft);border-radius:0;background:transparent;color:var(--ink);text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-appearance:none;appearance:none;transition:transform .1s ease-out}
+button:active,.btn:active{transform:scale(.97)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 h1:focus{outline:0}
 .err{color:var(--gold);min-height:24px;font-size:15px;margin:-6px 0 6px}
 .foot{color:var(--soft);font-size:14px;margin-top:12px}
 
+#shake{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+#shake .badge{align-self:flex-start}
+#shake h1{margin-top:12px;text-wrap:balance}
+#or{color:var(--soft);min-height:24px}
+#tap{position:relative;flex:1;width:100%;min-height:0;max-height:600px;padding:0;border:0}
+#tap:active{transform:none}
+#tap svg{position:absolute;inset:0;height:100%;width:100%;overflow:visible}
+#cup{transform-origin:150px 440px}
 #reveal{flex:1;display:flex;flex-direction:column;gap:14px}
-.card{flex:1;display:flex;flex-direction:column;max-height:720px;border:1px solid var(--gold)}
-.card>div{padding:14px 18px}
-.head{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:12px;align-items:center;border-bottom:1px solid var(--line)}
+.stage{flex:1;position:relative;display:flex;flex-direction:column;margin:0 -8px;max-height:740px;overflow:hidden;overflow:clip;border-radius:0 0 6px 6px}
+.back{position:absolute;inset:56px 0 0;background:#7d1d17;border:1px solid var(--gold);border-radius:6px}
+.card{position:relative;flex:1;margin:0 12px;border:1px solid var(--gold);border-bottom:0;background:var(--ground)}
+.card{display:flex;flex-direction:column}
+.card>div{padding:12px 18px}
+.card .banner{flex:1 1 90px;height:0;min-height:90px;padding:0;background:var(--art)}
+.banner{position:relative}
+#born{position:absolute;left:0;bottom:0;padding:5px 12px 5px 18px;background:var(--ground);color:var(--gold);font-weight:700;font-size:17px}
+.front{position:absolute;inset:0;pointer-events:none;visibility:hidden}
+.front .pocket{position:absolute;inset:0;background:var(--crimson);border:1px solid var(--gold);border-radius:6px}
 h1{font-size:25px;line-height:1.15;letter-spacing:-.015em}
 .tag{color:var(--gold);font-size:15px;margin-top:5px}
-.seal{width:62px;height:62px;display:block}
-.year{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:14px}
-.year p{line-height:1.4}
+.year{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line)}
+.year p{font-size:17px;line-height:1.35}
 h2{font-size:14px;font-weight:400;color:var(--soft)}
 .move,.verdict{text-wrap:balance}
-.move{font-size:21px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
-.answer{background:var(--crimson);color:#fff}
+.year .move{font-size:21px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+/* The front of the envelope, with a thumb notch. The verdict is printed on it. */
+.answer{position:relative;padding:20px 24px 18px;background:var(--crimson);color:#fff;border:1px solid var(--gold);border-radius:0 0 6px 6px}
+.answer::before{content:"";position:absolute;left:50%;top:-1px;width:52px;height:15px;margin-left:-26px;background:var(--ground);border:1px solid var(--gold);border-top:0;border-radius:0 0 26px 26px/0 0 15px 15px}
 .answer h2{color:#fff;overflow-wrap:anywhere}
 .verdict{font-size:22px;font-weight:700;line-height:1.22;letter-spacing:-.01em;margin-top:6px}
-.gentle .answer,.crisis .answer{background:transparent;color:var(--ink);border-top:1px solid var(--line)}
-.gentle .answer h2,.crisis .answer h2{color:var(--soft)}
-.crisis .head,.crisis .year{display:none}
-.crisis .card{flex:none;margin:auto 0}
-.crisis .answer{border:0}
+.crisis .answer{border:1px solid var(--line);border-radius:0;margin:auto 0;background:none}
+.crisis .answer::before{display:none}
+.crisis .card,.crisis .back,.crisis .front{display:none!important}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.acts :only-child,.crisis #again{grid-column:1/-1}
+.extras{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;margin:-8px 0 -12px}
+button.switch{text-decoration:none;gap:8px}
+.switch i{width:40px;height:24px;padding:3px;border:1px solid var(--soft);display:block}
+.switch i::after{content:"";display:block;width:16px;height:16px;background:var(--soft);transition:transform .15s ease-out}
+.switch[aria-checked=true] i::after{transform:translateX(16px);background:var(--gold)}
+.acts>:only-child,.crisis #again{grid-column:1/-1}
+.crisis .extras,.crisis .recent{display:none}
 
 #saver{position:fixed;inset:0;z-index:2;background:var(--ground);padding:18px 24px;display:flex;flex-direction:column;align-items:center;gap:14px}
 #saver img{flex:1;min-height:0;max-width:100%;object-fit:contain;-webkit-touch-callout:default}
 #saver .acts{width:100%;max-width:382px}
-@media (min-height:740px){.year{gap:26px}.year p{font-size:20px}.year .move{font-size:27px;margin-top:4px}.verdict{font-size:25px}.card>div{padding:18px}}
+@media (min-height:740px){.year{gap:16px}.year p{font-size:18px}.year .move{font-size:24px}.verdict{font-size:25px}.card>div{padding:14px 18px}}
+#log{position:fixed;inset:0;z-index:2;background:var(--ground);padding:22px 24px;display:flex;flex-direction:column;max-width:430px;margin:0 auto}
+#log h2{font-size:25px;font-weight:700;color:var(--ink)}
+#log>p{color:var(--soft);margin:4px 0 14px}
+#list{flex:1;overflow-y:auto;list-style:none;border-top:1px solid var(--line);margin-bottom:14px;overscroll-behavior:contain}
+#list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+#list b{font-size:18px}#list p{color:var(--soft);overflow-wrap:anywhere}
+@media (max-height:739px){.card .banner{flex-basis:64px;min-height:64px}.card>div{padding:8px 16px}#reveal{gap:10px}.year{gap:7px}.year p{font-size:16px}h1{font-size:23px}.answer{padding:16px 22px 12px}.verdict{font-size:21px;margin-top:3px}}
 @media (max-height:600px){.field{margin-bottom:10px}input,button{height:46px;min-height:46px}.err{min-height:0}}
 @media (min-width:600px){main{min-height:0;height:min(100vh,844px)}}
+
+/* The pull. Only transform and opacity move, so it stays smooth. A tap anywhere
+   skips to the end. First pull: the card slides out of the
+   envelope, then the verdict comes last. A second wish
+   on the same card replays only the wish and the verdict. */
+@keyframes there{from,to{visibility:visible}}
+@keyframes slip{to{transform:translateY(101%)}}
+@keyframes out{from{transform:translateY(72%)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes land{from{opacity:0;transform:scale(1.12)}}
+@keyframes fade{from{opacity:0}}
+@keyframes ready{from{opacity:0;visibility:hidden}}
+.first .front{animation:there .75s}
+.first .front .pocket{animation:slip .5s .25s var(--in) both}
+.first .answer{animation:ready .01s .75s backwards}
+.first .card{animation:out .75s .05s var(--out) backwards}
+.first .head{animation:rise .35s .5s var(--out) backwards}
+.first #vibe{animation:rise .35s .85s var(--out) backwards}
+.first .year div{animation:rise .35s 1.05s var(--out) backwards}
+.first #asked{animation:fade .25s 1.35s backwards}
+.first .verdict{animation:land .4s 1.85s var(--out) backwards}
+.first .acts{animation:ready .25s 2.15s backwards}
+.next #asked{animation:fade .2s backwards}
+.next .verdict{animation:land .35s .45s var(--out) backwards}
+.next .acts{animation:ready .2s .7s backwards}
+.gentle.first *,.gentle.next *,.crisis *{animation:none}
+.gentle .stage{animation:fade .3s!important}
+@media (prefers-reduced-motion:reduce){
+  #reveal *{animation:none!important}
+  #reveal.first .stage,#reveal.next .answer{animation:fade .25s!important}
+  button,.btn{transition:none}
+  button:active,.btn:active{transform:none}
+}
 </style>
 </head>
 <body>
 <main>
 <form id="ask" novalidate>
-  <p class="badge">2027 FIRE GOAT // LUCK FORECAST</p>
-  <div class="sun"><svg viewBox="0 0 200 200" role="img" aria-label="Ding Wei, the Fire Goat year"><circle cx="100" cy="100" r="98" fill="#b3322a"/><text x="100" y="124" text-anchor="middle" font-family="Stems,Songti SC,serif" font-size="70" fill="#f1d08a">丁未</text></svg></div>
+  <div class="top"><p class="badge">2027 FIRE GOAT // LUCK FORECAST</p><button type="button" class="text recent">Recent pulls</button></div>
+  <div class="envelope">
+  <div class="flap art"><img src="{{ART}}" alt="{{ART_ALT}}"></div>
+  <div class="body">
   <div class="field">
-    <label for="birthday">Birthday <span class="hint">(no birth time needed)</span></label>
+    <label for="birthday">Birthday <span class="hint" id="tip"></span></label>
     <input id="birthday" class="empty" type="date" min="1900-01-01" required autocomplete="bday">
     <span class="pick" aria-hidden="true">Tap to pick a date</span>
   </div>
   <div class="field">
-    <label for="wish">One 2027 Wish</label>
+    <label for="wish">Your 2027 Wish</label>
     <input id="wish" type="text" maxlength="80" autocomplete="off" enterkeyhint="go" placeholder="Win the lottery">
   </div>
   <p class="err" id="err" role="alert"></p>
   <button class="go">Pull 2027 Forecast</button>
-  <p class="foot">Just for fun. What you type stays on this phone.</p>
+  </div>
+  </div>
+  <p class="foot">Just for fun. Pulls are saved on this phone only.</p>
 </form>
 
-<section id="reveal" hidden>
+<section id="shake" hidden>
   <p class="badge">2027 FIRE GOAT // LUCK FORECAST</p>
+  <h1 id="how" tabindex="-1">Think of your wish and shake</h1>
+  <button type="button" id="tap" aria-label="Shake the cup of fortune sticks"><svg viewBox="0 -40 300 500" aria-hidden="true"><g id="cup"><ellipse cx="150" cy="222" rx="92" ry="20" fill="#4d110d" stroke="#dcb66c" stroke-width="2"/><g transform="translate(88 188) rotate(-9)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(106 158) rotate(-5)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(123 176) rotate(-7)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(140 150) rotate(-2)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(176 164) rotate(4)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(193 182) rotate(8)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(210 170) rotate(10)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(158 160) rotate(2)"><g class="stick" id="lucky"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><path d="M58 222a92 20 0 0 0 184 0l-10 218a82 18 0 0 1-164 0z" fill="{{ART_GROUND}}" stroke="#dcb66c" stroke-width="2"/><path d="M59.500 254a90.500 20 0 0 0 181 0M67.500 424a82.500 18 0 0 0 165 0" fill="none" stroke="#dcb66c" stroke-width="2"/><image class="goat" x="80" y="272" width="140" height="153"/></g></svg></button>
+  <p id="or" aria-live="polite"></p>
+</section>
+
+<section id="reveal" hidden>
+  <div class="top"><p class="badge">2027 FIRE GOAT // LUCK FORECAST</p><button type="button" class="text recent">Recent pulls</button></div>
+  <div class="stage">
+  <div class="back"></div>
   <div class="card">
-    <div class="head">
-      <div><h1 id="who" tabindex="-1"></h1><p class="tag" id="tag"></p></div>
-      <svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#b3322a"/><text x="100" y="124" text-anchor="middle" font-family="Stems,Songti SC,serif" font-size="70" fill="#f1d08a">丁未</text></svg>
-    </div>
+    <div class="banner"><svg viewBox="0 0 759 508" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><image class="goat" width="759" height="828"/></svg><p id="born"></p></div>
+    <div class="head"><h1 id="who" tabindex="-1"></h1><p class="tag" id="tag"></p></div>
     <div class="year">
       <p id="vibe"></p>
       <div><h2>The green light</h2><p class="move" id="move"></p></div>
     </div>
-    <div class="answer"><h2 id="asked"></h2><p class="verdict" id="verdict" tabindex="-1"></p></div>
+  </div>
+  <div class="answer"><h2 id="asked"></h2><p class="verdict" id="verdict" tabindex="-1"></p></div>
+  <div class="front" aria-hidden="true"><div class="pocket"></div></div>
   </div>
   <div class="acts">
     <button type="button" id="again">Try Another Wish</button>
     <button type="button" id="save">Save Card</button>
+    <div class="extras">
+      <button type="button" class="text" id="cal">Add birthday to calendar</button>
+      <button type="button" class="text switch" id="show" role="switch" aria-checked="true">Show birthday<i></i></button>
+    </div>
   </div>
 </section>
 </main>
+
+<div id="log" role="dialog" aria-modal="true" aria-labelledby="logname" hidden>
+  <h2 id="logname">Recent pulls</h2>
+  <p>Saved on this phone only. Nothing is sent anywhere.</p>
+  <ul id="list"></ul>
+  <div class="acts"><button type="button" id="shut">Back</button><button type="button" id="wipe">Delete all</button></div>
+</div>
 
 <div id="saver" role="dialog" aria-modal="true" aria-label="Save your card" hidden>
   <p>Press and hold the picture to save it.</p>
@@ -152,17 +251,46 @@ function verdictFor(wish, date) {
   return { text: WISHES.fallback[i], tone: 'dry', bucket: 'fallback' };
 }
 
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** Month and day only. The birth year is never shown or kept. */
+const monthDay = (date) => `${MONTHS[Number(date.slice(5, 7)) - 1]} ${Number(date.slice(8, 10))}`;
+
+/** A yearly all-day event, as a calendar file. No name in it. */
+function calendarFile(date, now, id) {
+  const [month, day] = [Number(date.slice(5, 7)), Number(date.slice(8, 10))];
+  const leap = month === 2 && day === 29;
+  let year = now.getFullYear();
+  const at = () => new Date(year, month - 1, leap && new Date(year, 2, 0).getDate() === 28 ? 28 : day);
+  if (at() < new Date(now.getFullYear(), now.getMonth(), now.getDate())) year += 1;
+  const stamp = (d) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+  const start = at();
+  const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1);
+  // Born on February 29: the last day of February, every year.
+  const rule = `RRULE:FREQ=YEARLY${leap ? ';BYMONTH=2;BYMONTHDAY=-1' : ''}`;
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Fire Goat 2027//EN', 'BEGIN:VEVENT', `UID:${id}`,
+    `DTSTAMP:${now.toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART;VALUE=DATE:${stamp(start)}`, `DTEND;VALUE=DATE:${stamp(end)}`,
+    rule, 'SUMMARY:Birthday', 'TRANSP:TRANSPARENT', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+}
+
 function forecast(date, wish) {
   const m = MATRIX[dayMaster(date)];
-  return { who: `${m.day_master} × 2027\u00a0Fire\u00a0Goat`, tag: m.element_note, vibe: m.vibe, move: m.green_light, wish: wish.trim().replace(/\s+/g, ' '), verdict: verdictFor(wish, date) };
+  return { who: `${m.day_master} × 2027\u00a0Fire\u00a0Goat`, tag: m.element_note, vibe: m.vibe, move: m.green_light, wish: wish.trim().replace(/\s+/g, ' '), date, born: monthDay(date), master: m.day_master, verdict: verdictFor(wish, date) };
 }
 
 // ---------- page ----------
 
 const $ = (id) => document.getElementById(id);
+// One picture in the file, shown in several places.
+for (const i of document.querySelectorAll('.goat')) i.setAttribute('href', document.querySelector('.art img').src);
 const ideas = ['Win the lottery', 'Get a raise without working harder', 'Finally keep a plant alive', 'Reply to one text on time', 'Become a morning person', 'Open the mystery drawer'];
 let idea = 0;
-setInterval(() => { idea = (idea + 1) % ideas.length; $('wish').placeholder = ideas[idea]; }, 2800);
+const nextIdea = () => { idea = (idea + 1) % ideas.length; $('wish').placeholder = ideas[idea]; };
+// Text that changes by itself needs a way to stop: any tap or key ends it, and it runs once round.
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let turns = 0;
+const ticker = setInterval(() => { if (still.matches || turns >= ideas.length) stopIdeas(); else { nextIdea(); turns += 1; } }, 2800);
+function stopIdeas() { clearInterval(ticker); }
+for (const type of ['pointerdown', 'keydown']) addEventListener(type, stopIdeas, { once: true });
 
 const pad = (n) => String(n).padStart(2, '0');
 const now = new Date();
@@ -171,24 +299,107 @@ $('birthday').max = today;
 for (const type of ['input', 'change']) $('birthday').addEventListener(type, (e) => e.target.classList.toggle('empty', !e.target.value));
 
 let current = null;
+let last = null;
 let picture = null; // the finished PNG, made ahead so Share still counts as a tap
+let lastWho = '';
+let shown = true; // the birthday on the card
+
+// On an iPhone the calendar opens on this month, and the way back to a birth year is easy to miss.
+if (CSS.supports('-webkit-touch-callout', 'none')) $('tip').textContent = '(tap the month name to change the year)';
+
+// ---------- recent pulls: this phone only ----------
+
+const KEY = 'fire-goat-pulls';
+let pulls = [];
+try { const kept = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(kept)) pulls = kept; } catch { /* none yet, or storage is off */ }
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(pulls)); } catch { /* the list lasts until the page closes */ } };
+
+function remember(f) {
+  // Wishes about illness, loss or harm are never written down.
+  if (f.verdict.tone === 'crisis') return;
+  if (f.verdict.tone !== 'dry' && pulls.some((p) => p.born === f.born && p.master === f.master)) return;
+  const pull = { born: f.born, master: f.master, wish: f.verdict.tone === 'dry' ? f.wish : '' };
+  pulls = [pull, ...pulls.filter((p) => p.born !== pull.born || p.master !== pull.master || p.wish !== pull.wish)].slice(0, 100);
+  keep();
+}
+
+function list() {
+  $('list').replaceChildren(...pulls.map((p) => {
+    const li = document.createElement('li');
+    const text = document.createElement('div');
+    const who = document.createElement('b');
+    who.textContent = `${p.born} · ${p.master}`;
+    text.append(who);
+    if (p.wish) { const w = document.createElement('p'); w.textContent = `“${p.wish}”`; text.append(w); }
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'text';
+    del.textContent = 'Delete';
+    del.setAttribute('aria-label', `Delete ${p.born}`);
+    del.addEventListener('click', () => { pulls = pulls.filter((x) => x !== p); keep(); list(); $('shut').focus(); });
+    li.append(text, del);
+    return li;
+  }));
+  if (!pulls.length) { const li = document.createElement('li'); li.textContent = 'Nothing here yet.'; $('list').append(li); }
+  $('wipe').hidden = !pulls.length;
+  $('wipe').textContent = 'Delete all';
+}
+
+let opener = null;
+for (const b of document.querySelectorAll('.recent')) b.addEventListener('click', () => { opener = b; list(); $('log').hidden = false; $('shut').focus(); });
+const closeLog = () => { $('log').hidden = true; opener.focus(); };
+$('shut').addEventListener('click', closeLog);
+$('wipe').addEventListener('click', () => {
+  if ($('wipe').textContent === 'Delete all') { $('wipe').textContent = 'Tap again to delete'; return; }
+  pulls = []; keep(); list(); $('shut').focus();
+});
+
+// ---------- the reveal ----------
+
+function makePicture(f) {
+  picture = null;
+  const as = shown; // the switch may be tapped again while this one draws
+  draw(f).then((blob) => { if (current === f && shown === as) picture = blob; });
+}
+function showBorn(on) {
+  shown = on;
+  $('born').hidden = !on;
+  $('show').setAttribute('aria-checked', on);
+}
+$('show').addEventListener('click', () => { showBorn(!shown); makePicture(current); });
+
+$('cal').addEventListener('click', () => {
+  const file = new File([calendarFile(current.date, new Date(), crypto.randomUUID())], 'birthday.ics', { type: 'text/calendar' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file);
+  a.download = file.name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+});
 
 function show(f) {
-  current = f;
+  if (f.date !== (current || last || {}).date) showBorn(true); // a new person decides for themselves
+  current = last = f;
+  $('born').textContent = f.born;
   $('who').textContent = f.who;
   $('tag').textContent = f.tag;
   $('vibe').textContent = f.vibe;
   $('move').textContent = f.move;
   $('asked').textContent = `You wished: “${f.wish}”`;
   $('verdict').textContent = f.verdict.text;
-  $('reveal').className = f.verdict.tone;
+  $('reveal').className = `${f.verdict.tone} ${f.who === lastWho ? 'next' : 'first'}`;
+  lastWho = f.verdict.tone === 'dry' ? f.who : '';
   $('save').hidden = f.verdict.tone === 'crisis';
   $('ask').hidden = true;
+  $('shake').hidden = true;
   $('reveal').hidden = false;
   scrollTo(0, 0);
   $(f.verdict.tone === 'crisis' ? 'verdict' : 'who').focus({ preventScroll: true });
   picture = null;
-  if (f.verdict.tone !== 'crisis') draw(f).then((blob) => { if (current === f) picture = blob; });
+  if (f.verdict.tone === 'crisis') return;
+  // Drawing the picture is slow work, so it waits until nothing is moving.
+  Promise.allSettled($('reveal').getAnimations({ subtree: true }).map((a) => a.finished))
+    .then(() => { if (current === f && !picture) makePicture(f); });
 }
 
 $('ask').addEventListener('submit', (e) => {
@@ -202,10 +413,95 @@ $('ask').addEventListener('submit', (e) => {
   $('err').textContent = problem ? problem[1] : '';
   if (problem) { $(problem[0]).focus(); return; }
   document.activeElement.blur(); // puts the phone keyboard away
-  show(forecast(date, wish));
+  const f = forecast(date, wish);
+  remember(f);
+  // The same person's next wish, and any serious one, go straight to the card.
+  if (f.verdict.tone !== 'dry' || f.who === lastWho) show(f); else shakeFor(f);
 });
 
+// ---------- the fortune sticks ----------
+// Shake the phone, or tap the cup: every motion needs a way to do it without moving.
+
+let shaking = null;
+
+async function shakeFor(f) {
+  const s = shaking = { f, done: 0, force: 0, last: null, when: 0 };
+  $('ask').hidden = true;
+  $('shake').hidden = false;
+  scrollTo(0, 0);
+  $('how').focus({ preventScroll: true });
+  for (const el of document.querySelectorAll('#cup, .stick')) el.removeAttribute('style');
+  const tapOnly = () => { $('how').textContent = 'Think of your wish and tap the cup'; $('or').textContent = ''; };
+  tapOnly();
+  if (still.matches) return;
+  requestAnimationFrame(rattle);
+  if (!window.DeviceMotionEvent || !matchMedia('(pointer: coarse)').matches) return;
+  try {
+    // An iPhone asks its owner first, and only in answer to a tap.
+    if (DeviceMotionEvent.requestPermission && await DeviceMotionEvent.requestPermission() !== 'granted') return;
+  } catch { return; }
+  if (shaking !== s) return;
+  addEventListener('devicemotion', feel);
+  $('how').textContent = 'Think of your wish and shake';
+  $('or').textContent = 'Shake the phone, or tap the cup.';
+}
+
+function feel(e) {
+  const a = e.accelerationIncludingGravity;
+  if (!shaking || !a || a.x === null) return;
+  const s = shaking;
+  const now = performance.now();
+  if (s.last && now - s.when < 40) return; // the same feel at any sensor speed
+  if (s.last) {
+    const jolt = Math.hypot(a.x - s.last.x, a.y - s.last.y, a.z - s.last.z);
+    if (jolt > 7) stir(Math.min(jolt / 25, 1), 0.035); // about 1.5 seconds of real shaking
+  }
+  s.last = { x: a.x, y: a.y, z: a.z };
+  s.when = now;
+}
+
+function stir(force, progress) {
+  const s = shaking;
+  if (!s || s.done >= 1) return;
+  s.force = Math.max(s.force, force);
+  s.done += progress;
+  if (s.done >= 1) popOut(s);
+}
+
+function rattle(t) {
+  const s = shaking;
+  if (!s || s.done >= 1) return;
+  s.force *= 0.93;
+  $('cup').style.transform = `rotate(${Math.sin(t / 38) * 7 * s.force}deg)`;
+  document.querySelectorAll('.stick').forEach((el, i) => {
+    const lift = el.id === 'lucky' ? s.done * 60 : 0; // the lucky one creeps up as you go
+    el.style.transform = `translateY(${-lift - Math.abs(Math.sin(t / 45 + i * 1.9)) * 24 * s.force}px)`;
+  });
+  requestAnimationFrame(rattle);
+}
+
+async function popOut(s) {
+  removeEventListener('devicemotion', feel);
+  $('cup').style.transform = '';
+  if (!still.matches) {
+    const from = $('lucky').style.transform || 'none';
+    const pop = $('lucky').animate([{ transform: from }, { transform: 'translateY(-150px)', offset: 0.45, easing: 'ease-out' }, { transform: 'translateY(-132px)' }, { transform: 'translateY(-132px)' }],
+      { duration: 850, easing: 'cubic-bezier(.05,.7,.1,1)', fill: 'forwards' });
+    // The card comes even if the browser has paused its animations.
+    await Promise.race([pop.finished, new Promise((done) => setTimeout(done, 1100))]);
+  }
+  if (shaking !== s) return;
+  shaking = null;
+  show(s.f);
+  $('lucky').getAnimations().forEach((a) => a.cancel());
+}
+
+$('tap').addEventListener('click', () => stir(1, still.matches ? 1 : 0.25));
+
+$('reveal').addEventListener('pointerdown', () => $('reveal').getAnimations({ subtree: true }).forEach((a) => a.finish()));
+
 $('again').addEventListener('click', () => {
+  nextIdea();
   current = null;
   $('wish').value = '';
   $('reveal').hidden = true;
@@ -234,15 +530,15 @@ function wrap(c, text, width) {
 }
 
 async function draw(f) {
-  await Promise.all(['400 40px Board', '700 40px Board', '40px Stems'].map((s) => document.fonts.load(s, s.includes('Stems') ? '丁未' : 'A')));
+  await Promise.all(['400 40px Board', '700 40px Board'].map((s) => document.fonts.load(s)));
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
   canvas.height = 1920;
   const c = canvas.getContext('2d');
   const css = getComputedStyle(document.documentElement);
   const color = (name) => css.getPropertyValue(`--${name}`).trim();
-  const L = 100;
-  const W = 880;
+  const L = 112;
+  const W = 856;
   const font = (weight, size) => { c.font = `${weight} ${size}px Board, system-ui, sans-serif`; };
   const block = (text, weight, size, leading, fill, y) => {
     font(weight, size);
@@ -252,36 +548,44 @@ async function draw(f) {
   };
   const height = (text, weight, size, leading) => { font(weight, size); return wrap(c, text, W).length * size * leading; };
 
-  c.fillStyle = color('ground');
-  c.fillRect(0, 0, 1080, 1920);
-  const dry = f.verdict.tone === 'dry';
   const asked = `You wished: “${f.wish}”`;
-  const answer = height(asked, 400, 36, 1.3) + 24 + height(f.verdict.text, 700, 62, 1.2);
+  const answer = height(asked, 400, 36, 1.3) + 24 + height(f.verdict.text, 700, 60, 1.2);
   // Instagram covers roughly the top and bottom 250px, so words stay between.
-  const top = 1650 - answer - 60;
-  if (dry) { c.fillStyle = color('crimson'); c.fillRect(0, top, 1080, 1920 - top); }
-  else { c.fillStyle = color('line'); c.fillRect(L, top, W, 2); }
+  const top = 1660 - answer - 70;
+  const reading = 32 * 2 + height(f.who, 700, 66, 1.12) + height(f.tag, 400, 40, 1.3) + height(f.vibe, 400, 42, 1.36) + 47 + height(f.move, 700, 54, 1.18);
+  const art = top - reading - 80; // where the goat ends and the words begin
+  const edge = (width) => { c.strokeStyle = color('gold'); c.lineWidth = width; c.stroke(); };
+  const box = (fill, x, y, w, h) => { c.fillStyle = fill; c.beginPath(); c.rect(x, y, w, h); c.fill(); };
+
+  // The open envelope, the card standing in it, then the envelope's front.
+  box(color('ground'), 0, 0, 1080, 1920);
+  box('#7d1d17', 0, 260, 1080, 1660); edge(4);
+  box(color('ground'), 64, 90, 952, top - 80); edge(4);
+  box(color('art'), 66, 92, 948, art - 92);
+  const img = document.querySelector('.art img');
+  await img.decode();
+  const tall = art - 92 - 24; // head and horns, standing on the card's edge
+  const cut = img.naturalHeight * 508 / 828;
+  const wide = tall * img.naturalWidth / cut;
+  c.drawImage(img, 0, 0, img.naturalWidth, cut, (1080 - wide) / 2, art - tall, wide, tall);
+  if (shown) {
+    font(700, 44);
+    box(color('ground'), 66, art - 76, L - 66 + c.measureText(f.born).width + 36, 77);
+    c.fillStyle = color('gold');
+    c.fillText(f.born, L, art - 20);
+  }
+  let y = block(f.who, 700, 66, 1.12, color('ink'), art + 40);
+  y = block(f.tag, 400, 40, 1.3, color('gold'), y) + 32;
+  y = block(f.vibe, 400, 42, 1.36, color('ink'), y) + 32;
+  y = block('The green light', 400, 36, 1.3, color('soft'), y);
+  block(f.move, 700, 54, 1.18, color('ink'), y);
 
   c.fillStyle = color('crimson');
-  c.beginPath(); c.arc(880, 330, 100, 0, Math.PI * 2); c.fill();
-  c.fillStyle = '#f1d08a';
-  c.textAlign = 'center';
-  c.font = '72px Stems, serif';
-  c.fillText('丁未', 880, 356);
-  c.textAlign = 'left';
-
-  block('2027 FIRE GOAT', 400, 36, 1.3, color('gold'), 290);
-  block('LUCK FORECAST', 400, 36, 1.3, color('gold'), 338);
-  let y = block(f.who, 700, 78, 1.12, color('ink'), 480);
-  y = block(f.tag, 400, 42, 1.3, color('gold'), y + 16);
-  const rest = height(f.vibe, 400, 44, 1.38) + 60 + 48 + height(f.move, 700, 60, 1.18);
-  y += Math.max(36, (top - y - rest) / 2);
-  y = block(f.vibe, 400, 44, 1.38, color('ink'), y) + 60;
-  y = block('The green light', 400, 36, 1.3, color('soft'), y);
-  block(f.move, 700, 60, 1.18, color('ink'), y);
-
-  y = block(asked, 400, 36, 1.3, dry ? '#fff' : color('soft'), top + 60);
-  block(f.verdict.text, 700, 62, 1.2, dry ? '#fff' : color('ink'), y + 24);
+  c.beginPath();
+  c.moveTo(-4, top); c.lineTo(470, top); c.ellipse(540, top, 70, 40, 0, Math.PI, 0, true); c.lineTo(1084, top); c.lineTo(1084, 1924); c.lineTo(-4, 1924); c.closePath();
+  c.fill(); edge(4);
+  y = block(asked, 400, 36, 1.3, '#fff', top + 70);
+  block(f.verdict.text, 700, 60, 1.2, '#fff', y + 24);
   return new Promise((done) => canvas.toBlob(done, 'image/png'));
 }
 
@@ -308,7 +612,7 @@ $('save').addEventListener('click', async () => {
   openSaver(blob);
 });
 $('close').addEventListener('click', closeSaver);
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('saver').hidden) closeSaver(); });
+document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('saver').hidden) closeSaver(); else if (!$('log').hidden) closeLog(); });
 </script>
 </body>
 </html>
