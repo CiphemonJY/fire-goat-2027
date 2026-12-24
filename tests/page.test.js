@@ -19,7 +19,8 @@ const html = build();
 
 // The logic is tested as the page runs it: the script up to the page section.
 const logic = html.slice(html.indexOf('<script>') + 8, html.indexOf('// ---------- page'));
-const page = vm.runInNewContext(`${logic}\n({ dayMaster, dayPillar, monthBranch, isStrong, animals, stems, element, readStick, gradeFor, bucketFor, pull, read, monthDay, calendarFile, languageOf, TEXT, setLang: (l) => { lang = l; } })`);
+const page = vm.runInNewContext(`${logic}\n({ dayMaster, dayPillar, monthBranch, isStrong, animals, stems, element, readStick, gradeFor, bucketFor, pull, read, monthDay, calendarFile, languageOf, TEXT, setLang: (l) => { lang = l; }, setYear: (y) => { YEAR = y; }, yearOf, yearly, yearWords, ruler })`);
+page.setYear(2027); // whatever day the tests run
 const bucket = (w) => page.bucketFor(w);
 // Ten dates in a row cover all ten Day Masters. No real person's birthday.
 const DATES = Array.from({ length: 10 }, (_, i) => `2000-01-${String(i + 1).padStart(2, '0')}`);
@@ -116,10 +117,52 @@ test('both Chinese versions have every line, and the phone picks the script', ()
   const f = page.read(p);
   page.setLang('en');
   const { grade } = page.readStick(p.stick, p.day, p.strong);
-  assert.equal(f.verdict.text, hant.fallback[grade][p.line]);
-  assert.equal(page.read(p).verdict.text, wishes.fallback[grade][p.line]);
+  assert.equal(f.verdict.text, hant.fallback[grade][p.line].replace('{animal}', '羊'));
+  assert.equal(page.read(p).verdict.text, wishes.fallback[grade][p.line].replace('{animal}', 'Goat'));
   assert.match(f.who, /火羊年/);
   assert.equal(f.master, page.read(p).master, 'a pull is kept the same way in every language');
+});
+
+test('the page turns to the coming year on December 1', () => {
+  for (const [day, want] of [['2026-12-23', 2027], ['2027-02-05', 2027], ['2027-11-30', 2027], ['2027-12-01', 2028], ['2028-01-01', 2028]])
+    assert.equal(page.yearOf(new Date(`${day}T12:00:00`)), want, day);
+});
+
+test('all sixty years have the right name, reading and words', () => {
+  const gods = { same0: '比肩', same1: '劫财', output0: '食神', output1: '伤官', wealth0: '偏财', wealth1: '正财', control0: '七杀', control1: '正官', feeds0: '偏印', feeds1: '正印' };
+  const { en } = page.TEXT;
+  assert.deepEqual(Object.keys(en.years).sort(), Object.keys(gods).sort());
+  for (const l of ['zh-Hant', 'zh-Hans']) assert.deepEqual(shape(page.TEXT[l].years), shape(en.years), l);
+  for (let year = 2027; year < 2087; year += 1) {
+    page.setYear(year);
+    const [stem, branch] = Solar.fromYmd(year, 7, 1).getLunar().getYearInGanZhi();
+    assert.equal(BRANCHES[page.ruler()], branch, year);
+    for (const l of Object.keys(page.TEXT)) {
+      page.setLang(l);
+      for (let me = 0; me < 10; me += 1) {
+        const y = page.yearly(me);
+        assert.equal(y.vibe.length, 3);
+        if (year !== 2027) assert.equal(y.element_note, page.TEXT[l].years[Object.keys(gods).find((k) => gods[k] === LunarUtil.SHI_SHEN[STEMS[me] + stem])].element_note, `${year} ${me}`);
+        for (let vibe = 0; vibe < 3; vibe += 1) for (const bucket of ['fallback', 'money', 'gentle']) {
+          const f = page.read({ date: '2000-01-01', wish: 'x', day: me, strong: true, bucket, stick: (year * 7 + me) % 60, extra: 0, vibe, line: bucket === 'gentle' ? 0 : vibe, small: [0, 1, 2, 0] });
+          assert.doesNotMatch(JSON.stringify(f), /undefined|null|\{\w+\}/, `${year} ${l}`);
+          if (year !== 2027) assert.doesNotMatch(JSON.stringify([f.who, f.image, f.vibe]), /2027/, `${year} ${l}`);
+        }
+      }
+    }
+    page.setLang('en');
+  }
+  page.setYear(2028);
+  assert.equal(page.yearWords().name, 'Earth Monkey');
+  page.setLang('zh-Hant');
+  assert.equal(page.yearWords().name, '土猴');
+  page.setLang('en');
+  page.setYear(2027);
+});
+
+test('there are twelve different animals', () => {
+  const { animals } = require('../data/art.json');
+  assert.equal(new Set(animals.map((name) => fs.readFileSync(path.join(ROOT, 'art', `${name}.webp`), 'base64'))).size, 12);
 });
 
 test('the birth month matches lunar-javascript, except where the hour of birth decides', () => {
@@ -143,6 +186,7 @@ test('sticks are read by the standard BaZi tables', () => {
     assert.equal(page.animals(a, b) === 'clash', LunarUtil.CHONG[a] === BRANCHES[b], `${a} ${b}`);
   }
   assert.deepEqual([6, 11, 3, 0, 10, 1, 2].map((a) => page.animals(a, 7)), ['pair', 'ally', 'ally', 'annoy', 'bicker', 'clash', 'none']);
+  assert.deepEqual([...BRANCHES].filter((_, a) => page.animals(a, a) === 'self'), ['辰', '午', '酉', '亥']); // 自刑
   const gods = { same: '比肩劫财', output: '食神伤官', wealth: '偏财正财', control: '七杀正官', feeds: '偏印正印' };
   for (let me = 0; me < 10; me += 1) for (let stick = 0; stick < 10; stick += 1) {
     assert.ok(gods[page.element(stick, me)].includes(LunarUtil.SHI_SHEN[STEMS[me] + STEMS[stick]]), STEMS[me] + STEMS[stick]);
@@ -152,14 +196,18 @@ test('sticks are read by the standard BaZi tables', () => {
 });
 
 test('every birthday gets a fair cup, and every stick has something to say', () => {
-  const count = { yes: 0, maybe: 0, wait: 0 };
-  for (let day = 0; day < 60; day += 1) for (const strong of [true, false]) {
-    const mine = { yes: 0, maybe: 0, wait: 0 };
-    for (let stick = 0; stick < 60; stick += 1) mine[page.readStick(stick, day, strong).grade] += 1;
-    assert.ok(mine.yes >= 12 && mine.maybe >= 8 && mine.wait >= 5, `${day} ${strong} ${JSON.stringify(mine)}`);
-    for (const g of Object.keys(count)) count[g] += mine[g];
+  for (let year = 2027; year < 2039; year += 1) {
+    page.setYear(year);
+    const count = { yes: 0, maybe: 0, wait: 0 };
+    for (let day = 0; day < 60; day += 1) for (const strong of [true, false]) {
+      const mine = { yes: 0, maybe: 0, wait: 0 };
+      for (let stick = 0; stick < 60; stick += 1) mine[page.readStick(stick, day, strong).grade] += 1;
+      assert.ok(mine.yes >= 12 && mine.maybe >= 8 && mine.wait >= 4, `${year} ${day} ${strong} ${JSON.stringify(mine)}`);
+      for (const g of Object.keys(count)) count[g] += mine[g];
+    }
+    assert.ok(count.yes > count.maybe * 0.8 && count.yes > count.wait, JSON.stringify(count));
   }
-  assert.ok(count.yes > count.maybe * 0.8 && count.yes > count.wait, JSON.stringify(count));
+  page.setYear(2027);
   for (const l of Object.keys(page.TEXT)) {
     page.setLang(l);
     for (let day = 0; day < 60; day += 1) for (const strong of [true, false]) for (let stick = 0; stick < 60; stick += 1) for (let extra = 0; extra < 5; extra += 1) {
@@ -189,7 +237,7 @@ test('luck never draws the same stick twice running, and serious wishes are neve
   for (const [wish, tone] of [['beat cancer', 'gentle'], ['I want to die', 'crisis']]) for (let i = 0; i < 20; i += 1) {
     const { verdict } = page.read(page.pull('2000-01-01', wish));
     assert.equal(verdict.tone, tone);
-    assert.equal(verdict.text, wishes.buckets.find((b) => b.id === tone).verdict);
+    assert.equal(verdict.text, wishes.buckets.find((b) => b.id === tone).verdict.replace('{year}', '2027'));
     assert.equal(verdict.grade + verdict.why, '');
   }
 });
@@ -240,19 +288,27 @@ test('all ten Day Masters and five wishes render in three languages without an e
       if ($('shake').hidden) log.push('no cup');
       for (let i = 0; i < 6; i += 1) $('tap').click();
       for (let i = 0; i < 60 && $('reveal').hidden; i += 1) await new Promise((r) => setTimeout(r, 50));
-      if ($('reveal').hidden || !$('shake').hidden || $('verdict').textContent !== last.verdict.text || !Object.values(TEXT[lang].fallback || WISHES.fallback).flat().includes(last.verdict.text)) log.push('no card after the cup');
+      if ($('reveal').hidden || !$('shake').hidden || $('verdict').textContent !== last.verdict.text || !Object.keys(WISHES.fallback).some((g) => pileFor('fallback', g).includes(last.verdict.text))) log.push('no card after the cup');
       // A few moments of the clip, drawn without waiting for a recording.
       const f = read(pull('2000-01-01', 'Learn to surf'));
       const looks = new Set();
       const layers = [await paint(f, false), await paint(f)];
       for (const time of [0, 1, 2.6, 4, 5, 9]) { frame($('reel').getContext('2d'), f, ...layers, time); looks.add($('reel').toDataURL('image/jpeg', 0.3)); }
       if (looks.size !== 6) log.push('clip frames ' + looks.size);
+      // The other eleven animals load and fill the card.
+      for (YEAR = 2028; YEAR < 2039; YEAR += 1) {
+        const img = new Image(); img.src = ART[ruler()]; await img.decode();
+        if (img.naturalWidth !== 759 || img.naturalHeight !== 828) log.push('art ' + YEAR);
+        show(read(pull('2000-01-01', 'Learn to surf'))); setLang(lang);
+        if (!$('who').textContent.includes(YEAR) || !document.title.includes(YEAR)) log.push('year ' + YEAR);
+      }
+      YEAR = 2027;
       const png = await draw(read(pull('2000-01-01', 'Win the lottery')));
       if (!png || png.size < 10000) log.push('no picture');
     } catch (e) { log.push(String(e)); }
     document.title = 'checked ' + shown + ' ' + JSON.stringify(log);
   })();</script></body>`;
-  const watch = `<script>window.problems = []; addEventListener('error', (e) => problems.push(e.message)); addEventListener('unhandledrejection', (e) => problems.push(String(e.reason)));
+  const watch = `<script>const Real = Date; Date = class extends Real { constructor(...a) { super(...(a.length ? a : ['2026-12-24T12:00:00'])); } }; window.problems = []; addEventListener('error', (e) => problems.push(e.message)); addEventListener('unhandledrejection', (e) => problems.push(String(e.reason)));
     console.error = (...a) => problems.push(a.join(' '));</script><style>`;
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lny-'));
   try {

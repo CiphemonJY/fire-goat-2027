@@ -3,18 +3,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>2027 Fire Goat forecast</title>
+<title>Lunar New Year fortune sticks</title>
 <!-- connect-src falls back to 'none': the birthday and the wish cannot leave the phone. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data: blob:; media-src blob:">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Fire Goat">
+<meta name="apple-mobile-web-app-title" content="Fortune">
 <meta name="theme-color" content="#1c1a17">
-<meta name="description" content="Your birthday, one wish, and a straight answer from the Year of the Fire Goat.">
-<meta property="og:title" content="2027 Fire Goat forecast">
-<meta property="og:description" content="Your birthday, one wish, and a straight answer from the Year of the Fire Goat.">
+<meta name="description" content="Your birthday, one wish, and a straight answer from this year's animal.">
+<meta property="og:title" content="Lunar New Year fortune sticks">
+<meta property="og:description" content="Your birthday, one wish, and a straight answer from this year's animal.">
 <style>
 @font-face{font-family:"Board";font-weight:400;src:url({{FONT_400}}) format("woff2")}
 @font-face{font-family:"Board";font-weight:700;src:url({{FONT_700}}) format("woff2")}
@@ -183,7 +183,7 @@ button.switch{text-decoration:none;gap:8px}
     <select class="lang" data-label="language"><option value="en" lang="en">English</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="zh-Hans" lang="zh-Hans">简体中文</option></select>
   </div>
   <div class="envelope">
-  <div class="flap art"><img src="{{ART}}" data-alt="art"></div>
+  <div class="flap art"><img data-alt="art"></div>
   <div class="body">
   <div class="field">
     <label for="birthday"><span data-t="birthday"></span> <span class="hint" id="tip" data-t="tip" hidden></span></label>
@@ -204,7 +204,7 @@ button.switch{text-decoration:none;gap:8px}
 <section id="shake" hidden>
   <p class="badge" data-t="badge"></p>
   <h1 id="how" tabindex="-1"></h1>
-  <button type="button" id="tap" data-label="cup"><svg viewBox="0 -40 300 500" aria-hidden="true"><g id="cup"><ellipse cx="150" cy="222" rx="92" ry="20" fill="#4d110d" stroke="#dcb66c" stroke-width="2"/><g transform="translate(88 188) rotate(-9)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(106 158) rotate(-5)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(123 176) rotate(-7)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(140 150) rotate(-2)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(176 164) rotate(4)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(193 182) rotate(8)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(210 170) rotate(10)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(158 160) rotate(2)"><g class="stick" id="lucky"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><path d="M58 222a92 20 0 0 0 184 0l-10 218a82 18 0 0 1-164 0z" fill="{{ART_GROUND}}" stroke="#dcb66c" stroke-width="2"/><path d="M59.500 254a90.500 20 0 0 0 181 0M67.500 424a82.500 18 0 0 0 165 0" fill="none" stroke="#dcb66c" stroke-width="2"/><image class="goat" x="80" y="272" width="140" height="153"/></g></svg></button>
+  <button type="button" id="tap" data-label="cup"><svg viewBox="0 -40 300 500" aria-hidden="true"><g id="cup"><ellipse cx="150" cy="222" rx="92" ry="20" fill="#4d110d" stroke="#dcb66c" stroke-width="2"/><g transform="translate(88 188) rotate(-9)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(106 158) rotate(-5)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(123 176) rotate(-7)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(140 150) rotate(-2)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(176 164) rotate(4)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(193 182) rotate(8)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(210 170) rotate(10)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(158 160) rotate(2)"><g class="stick" id="lucky"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><path d="M58 222a92 20 0 0 0 184 0l-10 218a82 18 0 0 1-164 0z" fill="{{ART_GROUND}}" stroke="#dcb66c" stroke-width="2"/><path d="M59.500 254a90.500 20 0 0 0 181 0M67.500 424a82.500 18 0 0 0 165 0" fill="none" stroke="#dcb66c" stroke-width="2"/><image class="animal" x="80" y="272" width="140" height="153"/></g></svg></button>
   <p id="or" aria-live="polite"></p>
 </section>
 
@@ -215,7 +215,7 @@ button.switch{text-decoration:none;gap:8px}
   <div class="stage">
   <div class="back"></div>
   <div class="card">
-    <div class="banner"><svg viewBox="0 0 759 508" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><image class="goat" width="759" height="828"/></svg><p id="born"></p></div>
+    <div class="banner"><svg viewBox="0 0 759 508" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><image class="animal" width="759" height="828"/></svg><p id="born"></p></div>
     <div class="head"><h1 id="who" tabindex="-1"></h1><p class="tag" id="tag"></p></div>
     <div class="year">
       <div><h2 id="image"></h2><p id="vibe"></p></div>
@@ -249,7 +249,7 @@ button.switch{text-decoration:none;gap:8px}
   <img id="shot" data-alt="shot">
   <canvas id="reel" width="720" height="1280" hidden></canvas>
   <video id="clip" playsinline muted loop controls hidden></video>
-  <div class="acts"><button type="button" id="close" data-t="back"></button><a class="btn" id="file" download="fire-goat-2027.png" data-t="download"></a><button type="button" id="share" data-t="share" hidden></button></div>
+  <div class="acts"><button type="button" id="close" data-t="back"></button><a class="btn" id="file" data-t="download"></a><button type="button" id="share" data-t="share" hidden></button></div>
 </div>
 
 <script>
@@ -261,12 +261,14 @@ const TEXT = {
   'zh-Hant': {{HANT}},
   'zh-Hans': {{HANS}},
 };
+// The twelve animals, 子 to 亥, in gold foil.
+const ART = {{ARTS}};
 
 // ---------- language ----------
 
 let lang = 'en';
 const fillIn = (text, values) => text.replace(/\{(\w+)\}/g, (_, k) => values[k]);
-const t = (key, values) => fillIn(TEXT[lang].ui[key], values || {});
+const t = (key, values) => fillIn(TEXT[lang].ui[key], { ...yearWords(), ...values });
 /** English keeps its lines in the two tables. The other languages carry their own. */
 const reading = (stem) => (TEXT[lang].matrix || MATRIX)[stem];
 
@@ -279,6 +281,33 @@ function languageOf(tag) {
 // ---------- logic ----------
 
 const STEMS = '甲乙丙丁戊己庚辛壬癸';
+const BRANCHES = '子丑寅卯辰巳午未申酉戌亥';
+
+/** The year on the page. It turns to the coming one on December 1, in time for the new year. */
+const yearOf = (now) => now.getFullYear() + (now.getMonth() === 11 ? 1 : 0);
+let YEAR = yearOf(new Date());
+/** The year's place in the same cycle of 60: 1984 was 甲子. */
+const yearPillar = () => (((YEAR - 1984) % 60) + 60) % 60;
+const ruler = () => yearPillar() % 12; // the year's animal
+
+/** The year's number, animal and name, such as "Fire Goat" or 火羊, in the page's language. */
+function yearWords() {
+  const words = TEXT[lang];
+  const animal = words.animals[ruler()];
+  const stem = yearPillar() % 10;
+  const name = words.elements ? `${words.elements[Math.floor(stem / 2)]} ${animal}` : `${reading(STEMS[stem]).day_master.slice(-1)}${animal}`;
+  return { year: YEAR, animal, name, NAME: name.toUpperCase(),
+    LUCK: name.length > 9 ? 'FORECAST' : 'LUCK FORECAST' }; // a long name leaves room for one word
+}
+/** What the year means for a Day Master: how its stem stands to theirs, one of the
+ *  ten gods (十神). 2027 has lines of its own in the first table. */
+function yearly(me) {
+  if (YEAR === 2027) return reading(STEMS[me]);
+  const stem = yearPillar() % 10;
+  const y = TEXT[lang].years[element(stem, me) + ((stem + me) % 2)];
+  const values = { year: YEAR, me: reading(STEMS[me]).image, it: reading(STEMS[stem]).image };
+  return { element_note: y.element_note, vibe: y.vibe.map((line) => fillIn(line, values)) };
+}
 
 /** The day's place in the 60-day cycle, from 0 (甲子). The cycle never skips, so
  *  this is plain counting; tests/page.test.js checks every day of 1900 to 2100
@@ -301,16 +330,14 @@ const isStrong = (date) => ['same', 'feeds'].includes(element(BRANCH_ELEMENT[mon
 // ---------- the sixty sticks ----------
 // Many temples use sixty sticks, one for each stem and branch pair (甲子 to 癸亥).
 // Each is read the BaZi way: its stem against the Day Master, and its animal
-// against the Goat year and the animal of the birth day. A strong Day Master
+// against the year's animal and the animal of the birth day. A strong Day Master
 // does well with work to do, and a weak one with help.
 
-const BRANCHES = '子丑寅卯辰巳午未申酉戌亥';
-const GOAT = 7;
 
 /** How two animals get on. The first that fits wins. */
 function animals(a, b) {
   const either = (list) => list.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
-  if (a === b) return 'same';
+  if (a === b) return [4, 6, 9, 11].includes(a) ? 'self' : 'same'; // 辰午酉亥自刑
   if ((a + b) % 12 === 1) return 'pair'; // 六合
   if ((a - b + 12) % 12 === 6) return 'clash'; // 六沖
   if ((a - b + 12) % 4 === 0) return 'ally'; // 三合
@@ -324,12 +351,12 @@ function stems(stick, me) {
   if (Math.abs(stick - me) === 6) return 'clash'; // 天干相沖
   return element(stick, me);
 }
-const SCORE = { pair: 2, ally: 1, same: 0, none: 0, bicker: -1, annoy: -1, clash: -2 };
+const SCORE = { pair: 2, ally: 1, same: 0, none: 0, self: -1, bicker: -1, annoy: -1, clash: -2 };
 const HELP = ['feeds', 'same'];
 const stemScore = (how, strong) => (how === 'pair' || how === 'clash' ? SCORE[how] : HELP.includes(how) === strong ? -1 : 1);
 
 function readStick(stick, day, strong) {
-  const how = { year: animals(stick % 12, GOAT), day: animals(stick % 12, day % 12), stem: stems(stick % 10, day % 10) };
+  const how = { year: animals(stick % 12, ruler()), day: animals(stick % 12, day % 12), stem: stems(stick % 10, day % 10) };
   const score = { year: SCORE[how.year], day: SCORE[how.day], stem: stemScore(how.stem, strong) };
   const total = score.year + score.day + score.stem;
   const grade = total >= 1 ? 'yes' : total <= -2 ? 'wait' : 'maybe';
@@ -351,7 +378,7 @@ function gradeFor(topic, stick, day, strong) {
   if (topic === 'love') return bySign(SCORE[animals(stick % 12, day % 12)]);
   if (topic === 'money') return MONEY[element(stick % 10, day % 10)][strong ? 0 : 1];
   if (topic === 'work') return WORK[element(stick % 10, day % 10)][strong ? 0 : 1];
-  return bySign(SCORE[animals(stick % 12, GOAT)]);
+  return bySign(SCORE[animals(stick % 12, ruler())]);
 }
 
 /** The pile of lines for a wish, in the page's language. Serious ones hold a single line. */
@@ -359,7 +386,7 @@ function pileFor(id, grade) {
   const words = TEXT[lang];
   const pile = id === 'fallback' ? words.fallback || WISHES.fallback
     : (words.verdicts || {})[id] || WISHES.buckets.find((b) => b.id === id).verdict;
-  return typeof pile === 'string' ? [pile] : pile[grade];
+  return (typeof pile === 'string' ? [pile] : pile[grade]).map((line) => fillIn(line, yearWords()));
 }
 function bucketFor(wish) {
   const text = wish.trim().toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, ' ');
@@ -384,7 +411,7 @@ function pull(date, wish, before) {
   const { grade } = readStick(stick, day, strong);
   const extra = luck(EXTRAS.length, was.extra);
   return { date, wish: wish.trim().replace(/\s+/g, ' '), day, strong, bucket, stick, extra,
-    vibe: luck(MATRIX[STEMS[day % 10]].vibe.length, was.day === day ? was.vibe : -1),
+    vibe: luck(yearly(day % 10).vibe.length, was.day === day ? was.vibe : -1),
     line: luck(pileFor(bucket, grade).length, was.bucket === bucket ? was.line : -1),
     small: [0, 1, 2, 3].map((i) => luck(3, was.small && was.small[i])) };
 }
@@ -415,7 +442,7 @@ function calendarFile(date, now, id) {
   const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1);
   // Born on February 29: the last day of February, every year.
   const rule = `RRULE:FREQ=YEARLY${leap ? ';BYMONTH=2;BYMONTHDAY=-1' : ''}`;
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Fire Goat 2027//EN', 'BEGIN:VEVENT', `UID:${id}`,
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Fortune Sticks//EN', 'BEGIN:VEVENT', `UID:${id}`,
     `DTSTAMP:${now.toISOString().replace(/[-:]|\.\d+/g, '')}`, `DTSTART;VALUE=DATE:${stamp(start)}`, `DTEND;VALUE=DATE:${stamp(end)}`,
     rule, 'SUMMARY:Birthday', 'TRANSP:TRANSPARENT', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
 }
@@ -425,16 +452,17 @@ function read(p) {
   const words = TEXT[lang];
   const stem = STEMS[p.day % 10];
   const m = reading(stem);
+  const y = yearly(p.day % 10);
   const stickStem = STEMS[p.stick % 10];
   const { grade, reason, why: key } = readStick(p.stick, p.day, p.strong);
   const animal = words.animals[p.stick % 12];
   const name = words.elements ? `${words.elements[Math.floor((p.stick % 10) / 2)]} ${animal}` : `${stickStem}${BRANCHES[p.stick % 12]}${animal}`;
-  const why = fillIn(words.reasons[reason][key], { animal, mine: words.animals[p.day % 12],
+  const why = fillIn(words.reasons[reason][key], { animal, ruler: words.animals[ruler()], mine: words.animals[p.day % 12],
     element: words.elements ? words.elements[Math.floor((p.stick % 10) / 2)] : reading(stickStem).day_master,
     me: words.elements ? words.elements[Math.floor((p.day % 10) / 2)] : m.day_master });
   const tone = (WISHES.buckets.find((b) => b.id === p.bucket) || {}).tone || 'dry';
   return { pull: p, date: p.date, wish: p.wish, born: monthDay(p.date), master: MATRIX[stem].day_master,
-    who: t('who', { master: m.day_master }), tag: m.element_note, image: t('image', { image: m.image }), vibe: m.vibe[p.vibe],
+    who: t('who', { master: m.day_master }), tag: y.element_note, image: t('image', { image: m.image }), vibe: y.vibe[p.vibe],
     // A serious wish gets no jokes beside it.
     general: tone !== 'dry' ? [] : ['love', 'money', 'work', EXTRAS[p.extra]].map((topic, i) => {
       const g = words.general[topic];
@@ -446,8 +474,11 @@ function read(p) {
 // ---------- page ----------
 
 const $ = (id) => document.getElementById(id);
-// One picture in the file, shown in several places.
-for (const i of document.querySelectorAll('.goat')) i.setAttribute('href', document.querySelector('.art img').src);
+// This year's animal, shown in several places.
+document.querySelector('.art img').src = ART[ruler()];
+for (const i of document.querySelectorAll('.animal')) i.setAttribute('href', ART[ruler()]);
+// A page left open into a new year starts over when it is next looked at.
+document.addEventListener('visibilitychange', () => { if (!document.hidden && yearOf(new Date()) !== YEAR) location.reload(); });
 let idea = -1;
 const nextIdea = () => { const { ideas } = TEXT[lang].ui; idea = (idea + 1) % ideas.length; $('wish').placeholder = ideas[idea]; };
 // Text that changes by itself needs a way to stop: any tap or key ends it, and it runs once round.
@@ -787,7 +818,7 @@ async function paint(f, answered = true) {
   const row = ([, line]) => { font(400, 36); return settle(c, line, W - column); };
   const words = 32 + height(f.who, 700, 54, 1.16) + height(f.tag, 400, 36, 1.3) + 22 + height(f.image, 400, 34, 1.35) + height(f.vibe, 400, 38, 1.34)
     + (f.general.length ? 20 + 34 * 1.35 : 0) + f.general.reduce((sum, g) => sum + row(g).length * 47, 0);
-  const art = top - words - 72; // where the goat ends and the words begin
+  const art = top - words - 72; // where the animal ends and the words begin
   const edge = (width) => { c.strokeStyle = color('gold'); c.lineWidth = width; c.stroke(); };
   const box = (fill, x, y, w, h) => { c.fillStyle = fill; c.beginPath(); c.rect(x, y, w, h); c.fill(); };
 
@@ -944,7 +975,7 @@ async function film(f) {
     recorder.stream.getTracks().forEach((track) => track.stop());
     if (filming !== job) return;
     const type = CLIP.split(';')[0];
-    const file = new File(parts, `fire-goat-2027.${type.slice(6)}`, { type });
+    const file = new File(parts, `fortune-${YEAR}.${type.slice(6)}`, { type });
     if (!file.size) throw new Error('empty clip');
     showClip(file);
   } catch {
@@ -972,7 +1003,7 @@ function offer(file) {
 }
 function showPicture(blob) {
   openSaver('hold');
-  offer(new File([blob], 'fire-goat-2027.png', { type: 'image/png' }));
+  offer(new File([blob], `fortune-${YEAR}.png`, { type: 'image/png' }));
   $('shot').src = shotUrl;
   $('shot').hidden = false;
 }
@@ -1002,7 +1033,7 @@ $('save').addEventListener('click', async () => {
   const f = current;
   const blob = picture || await draw(f);
   if (current !== f) return;
-  const files = [new File([blob], 'fire-goat-2027.png', { type: 'image/png' })];
+  const files = [new File([blob], `fortune-${YEAR}.png`, { type: 'image/png' })];
   // A phone's share sheet has Save Image and Instagram in it. Elsewhere, or if refused, show the picture.
   if (canShare(files)) {
     try { await navigator.share({ files }); return; } catch (e) { if (e.name === 'AbortError') return; }

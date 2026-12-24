@@ -12,7 +12,7 @@
       "tone": "gentle",
       "pattern": "\\b(cancer|chemo|tumou?r|illness|sick|disease|surgery|hospital|remission|recover(y|s|ed)?|get(s)? better soon|pregnan(t|cy)|ivf|fertility|miscarriage|(have|having|for) (a|another) (baby|child|kid)|died|dead|death|passed away|grief|grieving|funeral|divorced?|save my marriage|depress(ed|ion)|anxiety|panic attacks?|sober|sobriety|stop drinking|quit drinking|addict(ion|ed)?|rehab|abuse|evict(ed|ion)|homeless|deport(ed|ation)|custody)\\b",
       "chinese": "癌|化[疗療]|[肿腫]瘤|白血病|中[风風]|生病|疾病|[绝絕重]症|重病|病(好|情|人|[愈癒])|的病|手[术術]|[医醫]院|住院|康[复復]|痊[愈癒]|健康|平安|[怀懷]孕|[怀懷]上|[试試]管|不孕|流[产產]|求子|[生有][个個]?(孩子|小孩|[宝寶]|[儿兒]子|女[儿兒])|[去过過离離]世|死了|[葬丧喪][礼禮]|悲[伤傷]|[离離]婚|挽[回救]婚姻|失[恋戀]|分手|[忧憂抑][郁鬱]|焦[虑慮]|恐慌|戒[酒毒赌賭]|成[瘾癮]|家暴|虐待|[无無]家可[归歸]|[遣驱驅](返|逐)|[监監抚撫][护護养養][权權]",
-      "verdict": "No punchline for this one. Hoping 2027 is gentle with it, and with you."
+      "verdict": "No punchline for this one. Hoping {year} is gentle with it, and with you."
     },
     {
       "id": "money",
@@ -28,14 +28,14 @@
         "maybe": [
           "Check your coat pockets first. That's the most reliable income on this chart.",
           "The jackpot is unconfirmed. A small refund looks promising.",
-          "The Goat suggests cancelling the gym you don't go to. That's your jackpot.",
+          "The {animal} suggests cancelling the gym you don't go to. That's your jackpot.",
           "Possible. Until then, dress like it already happened."
         ],
         "wait": [
           "Buy one lottery ticket and stop. Statistically, that's the peak.",
           "Keep the job and the good sandwich. Ask again in spring.",
           "The jackpot is busy. Try a jar with a label on it.",
-          "The Goat checked. That was a subscription renewing."
+          "The {animal} checked. That was a subscription renewing."
         ]
       }
     },
@@ -111,7 +111,7 @@
           "Finish assembling the bed frame first.",
           "The right one is running late. Keep your Sundays interesting.",
           "Learn to cook one dish well. It helps either way.",
-          "The Goat is still checking references."
+          "The {animal} is still checking references."
         ]
       }
     },
@@ -123,7 +123,7 @@
         "yes": [
           "Likely. Put the phone down so they can find you.",
           "Just ask. The worst answer is still shorter than your drafts folder.",
-          "The Goat likes your odds. Order the food you actually want.",
+          "The {animal} likes your odds. Order the food you actually want.",
           "Reply like a person, not a press release."
         ],
         "maybe": [
@@ -150,14 +150,14 @@
       "Do it badly in February. By June, people will call it a talent.",
       "Reasonable. Lower the bar, step over it, act surprised.",
       "Start before you feel ready. Nobody has ever felt ready.",
-      "The Goat nodded. That's rarer than it sounds."
+      "The {animal} nodded. That's rarer than it sounds."
     ],
     "maybe": [
-      "The Goat has reviewed your wish and would like to see a plan. A bad plan is fine.",
+      "The {animal} has reviewed your wish and would like to see a plan. A bad plan is fine.",
       "Possible. Annoyingly, it starts on a Tuesday and looks like work.",
       "The stars are neutral. Your group chat is not. Tell them and let guilt do the rest.",
       "Good news: nothing in your chart is stopping you. Bad news: same.",
-      "The Goat is stubborn, so borrow that. Skip the part where it eats the instructions.",
+      "The {animal} is stubborn, so borrow that. Skip the part where it eats the instructions.",
       "Ninety percent of this is showing up. The rest is telling people you showed up.",
       "Outlook decent. It improves if you close the other forty tabs.",
       "Ask a friend to check on you Friday. Pick the annoying one."
@@ -165,11 +165,11 @@
     "wait": [
       "The universe says to ask again after you've tried it twice.",
       "You already know the first step. You were hoping for a different one.",
-      "The Goat is chewing on it.",
+      "The {animal} is chewing on it.",
       "Wrong week, right wish. Ask again when the laundry is done.",
       "Hold on to this one. It's better than your backup plan.",
       "Sleep on it, then do the small part.",
-      "Right now, the Goat would like you to drink some water.",
+      "Right now, the {animal} would like you to drink some water.",
       "You're trying to do step five first."
     ]
   }

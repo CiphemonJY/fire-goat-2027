@@ -1,1 +1,1 @@
-{"file": "art/goat.webp", "ground": "#951a17"}
+{ "animals": ["rat", "ox", "tiger", "rabbit", "dragon", "snake", "horse", "goat", "monkey", "rooster", "dog", "pig"], "ground": "#951a17" }
