@@ -15,8 +15,8 @@
     "either": "Shake the phone, or tap the cup.",
     "cup": "Shake the cup of fortune sticks",
     "who": "{master} × 2027 Fire Goat",
-    "image": "By birthday, you're {image}",
-    "green": "The green light",
+    "image": "Your 2027: you're {image}",
+    "green": "Green light",
     "asked": "You wished: “{wish}”",
     "yes": "Yes",
     "maybe": "Maybe",
@@ -48,6 +48,209 @@
       "Reply to one text on time",
       "Become a morning person",
       "Open the mystery drawer"
-    ]
+    ],
+    "general": "In general",
+    "stick": "Stick {n}, {name}: {grade}"
+  },
+  "elements": [
+    "Wood",
+    "Fire",
+    "Earth",
+    "Metal",
+    "Water"
+  ],
+  "animals": [
+    "Rat",
+    "Ox",
+    "Tiger",
+    "Rabbit",
+    "Dragon",
+    "Snake",
+    "Horse",
+    "Goat",
+    "Monkey",
+    "Rooster",
+    "Dog",
+    "Pig"
+  ],
+  "reasons": {
+    "year": {
+      "pair": "The {animal} is the Goat's best match.",
+      "ally": "The {animal} and the Goat are old allies.",
+      "same": "A Goat stick in a Goat year. Loud, but friendly.",
+      "none": "The {animal} has no quarrel with the Goat.",
+      "bicker": "The {animal} and the Goat bicker.",
+      "annoy": "The {animal} gets on the Goat's nerves.",
+      "clash": "The {animal} and the Goat are opposites."
+    },
+    "day": {
+      "pair": "The {animal} pairs with your day animal, the {mine}.",
+      "ally": "The {animal} is an ally of your day animal, the {mine}.",
+      "same": "The {animal} is your own day animal.",
+      "none": "The {animal} is fine with your day animal, the {mine}.",
+      "bicker": "The {animal} bickers with your day animal, the {mine}.",
+      "annoy": "The {animal} annoys your day animal, the {mine}.",
+      "clash": "The {animal} clashes with your day animal, the {mine}."
+    },
+    "stem": {
+      "pair": "Its {element} and your {me} are a natural pair.",
+      "clash": "Its {element} clashes with your {me}.",
+      "feedsGood": "Its {element} feeds your {me}, right when it helps.",
+      "feedsBad": "Its {element} feeds a {me} that's already full.",
+      "sameGood": "It's {element}, backup for yours.",
+      "sameBad": "More {element}. You had plenty.",
+      "outputGood": "Its {element} gives your {me} somewhere to go.",
+      "outputBad": "Its {element} tires out your {me}.",
+      "wealthGood": "Your {me} can handle its {element}.",
+      "wealthBad": "Its {element} is a lot for your {me}.",
+      "controlGood": "Its {element} keeps your {me} on track.",
+      "controlBad": "Its {element} holds your {me} back."
+    }
+  },
+  "general": {
+    "love": {
+      "name": "Love",
+      "yes": [
+        "Reply first. It's working.",
+        "Someone already noticed.",
+        "Say the nice thing out loud."
+      ],
+      "maybe": [
+        "Ask better questions.",
+        "Warm. Don't rush it.",
+        "Depends who picks the place."
+      ],
+      "wait": [
+        "Don't text anyone tonight.",
+        "Not your ex. Not again.",
+        "Clean your room first."
+      ]
+    },
+    "money": {
+      "name": "Money",
+      "yes": [
+        "Check the coat pockets.",
+        "A refund finds you.",
+        "Good year to sell the junk."
+      ],
+      "maybe": [
+        "Steady. Boring. Good.",
+        "It comes in, then it's lunch.",
+        "Cancel one subscription."
+      ],
+      "wait": [
+        "Don't fund the cousin's app.",
+        "Keep the receipt.",
+        "Sleep on it, then don't."
+      ]
+    },
+    "work": {
+      "name": "Work",
+      "yes": [
+        "Ask for it. Thursday's good.",
+        "Same idea, said louder.",
+        "People noticed. Act normal."
+      ],
+      "maybe": [
+        "Busy, mostly with email.",
+        "Do the dull part first.",
+        "Fewer meetings, more snacks."
+      ],
+      "wait": [
+        "Don't hit reply all.",
+        "Let someone else fix it.",
+        "Save the big speech."
+      ]
+    },
+    "travel": {
+      "name": "Travel",
+      "yes": [
+        "Go. Pack half.",
+        "Window seat, every time.",
+        "Say yes to the weekend."
+      ],
+      "maybe": [
+        "Short trips, good food.",
+        "Check the passport date.",
+        "Likely, once there's a date."
+      ],
+      "wait": [
+        "Traffic. Leave early.",
+        "Stay in. Order noodles.",
+        "Unpack from last time."
+      ]
+    },
+    "lost": {
+      "name": "Lost things",
+      "yes": [
+        "Under the car seat.",
+        "In the other bag.",
+        "Someone's keeping it for you."
+      ],
+      "maybe": [
+        "Behind something heavy.",
+        "Ask the last friend you saw.",
+        "Exactly where you looked."
+      ],
+      "wait": [
+        "Buy a new one. It'll turn up.",
+        "The couch has it now.",
+        "Gone. Let it have a life."
+      ]
+    },
+    "moving": {
+      "name": "Moving",
+      "yes": [
+        "Good light, kind neighbors.",
+        "The next place has closets.",
+        "See it twice, then yes."
+      ],
+      "maybe": [
+        "Try moving the couch instead.",
+        "Measure the door first.",
+        "Wait for spring."
+      ],
+      "wait": [
+        "Stay. You just unpacked.",
+        "Not with that many books.",
+        "The stairs say no."
+      ]
+    },
+    "pets": {
+      "name": "Pets",
+      "yes": [
+        "They approve of you.",
+        "Extra naps, shared.",
+        "The cat will allow it."
+      ],
+      "maybe": [
+        "One more treat is fine.",
+        "They know it's vet day.",
+        "Quiet. Too quiet."
+      ],
+      "wait": [
+        "Hide the good shoes.",
+        "They've seen the suitcase.",
+        "No, not a second one."
+      ]
+    },
+    "visitors": {
+      "name": "Visitors",
+      "yes": [
+        "Good company. Find chairs.",
+        "An old friend turns up.",
+        "They're bringing dessert."
+      ],
+      "maybe": [
+        "On time, for once.",
+        "Staying for one more tea.",
+        "Someone's cousin, probably."
+      ],
+      "wait": [
+        "Running late. Eat first.",
+        "They forgot. Forgive them.",
+        "Pretend you're not home."
+      ]
+    }
   }
 }

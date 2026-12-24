@@ -75,12 +75,12 @@ h1:focus{outline:0}
 .lang{flex:none;field-sizing:content;height:44px;padding:0 20px 0 8px;margin-right:-4px;font:400 16px "Board",var(--han),system-ui,sans-serif;color:var(--soft);border:0;border-radius:0;-webkit-appearance:none;appearance:none;
   background:linear-gradient(45deg,#0000 50%,var(--soft) 50%) right 9px center/6px 6px no-repeat,linear-gradient(-45deg,#0000 50%,var(--soft) 50%) right 3px center/6px 6px no-repeat}
 .lang option{color:var(--ink);background:var(--ground)}
-:lang(zh) :is(h1,.move,.verdict){letter-spacing:0;line-height:1.3}
+:lang(zh) :is(h1,.verdict){letter-spacing:0;line-height:1.3}
 :lang(zh) :is(#vibe,#list p){text-wrap:pretty;line-height:1.5}
 
 #shake{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 #shake .badge{align-self:flex-start}
-#shake h1{margin-top:12px;text-wrap:balance}
+#shake h1{margin-top:12px;font-size:25px;text-wrap:balance}
 #or{color:var(--soft);min-height:24px}
 #tap{position:relative;flex:1;width:100%;min-height:0;max-height:600px;padding:0;border:0}
 #tap:active{transform:none}
@@ -97,20 +97,22 @@ h1:focus{outline:0}
 #born{position:absolute;left:0;bottom:0;padding:5px 12px 5px 18px;background:var(--ground);color:var(--gold);font-weight:700;font-size:17px}
 .front{position:absolute;inset:0;pointer-events:none;visibility:hidden}
 .front .pocket{position:absolute;inset:0;background:var(--crimson);border:1px solid var(--gold);border-radius:6px}
-h1{font-size:25px;line-height:1.15;letter-spacing:-.015em}
+h1{font-size:21px;line-height:1.15;letter-spacing:-.015em}
 .tag{color:var(--gold);font-size:15px;margin-top:5px}
 .year{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line)}
 .year p{font-size:17px;line-height:1.35}
 h2{font-size:14px;font-weight:400;color:var(--soft)}
-.move,.verdict{text-wrap:balance}
-.year .move{font-size:21px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.verdict{text-wrap:balance}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin-top:3px;font-size:15px;line-height:1.3}
+dt{color:var(--gold)}
 /* The front of the envelope, with a thumb notch. The verdict is printed on it. */
 .answer{position:relative;padding:20px 24px 18px;background:var(--crimson);color:#fff;border:1px solid var(--gold);border-radius:0 0 6px 6px}
 .answer::before{content:"";position:absolute;left:50%;top:-1px;width:52px;height:15px;margin-left:-26px;background:var(--ground);border:1px solid var(--gold);border-top:0;border-radius:0 0 26px 26px/0 0 15px 15px}
 .answer h2{color:#fff;overflow-wrap:anywhere}
 .grade{margin-top:6px;color:#ffe9bd;font-weight:700;font-size:17px;line-height:1.3}
-.grade:empty{display:none}
-.grade+.verdict{margin-top:0}
+.grade:empty,.why:empty{display:none}
+.why{font-size:15px;line-height:1.3;color:#ffe9bd}
+.why:not(:empty)+.verdict{margin-top:6px}
 .verdict{font-size:22px;font-weight:700;line-height:1.22;letter-spacing:-.01em;margin-top:6px}
 .crisis .answer{border:1px solid var(--line);border-radius:0;margin:auto 0;background:none}
 .crisis .answer::before{display:none}
@@ -127,14 +129,14 @@ button.switch{text-decoration:none;gap:8px}
 #saver{position:fixed;inset:0;z-index:2;background:var(--ground);padding:18px 24px;display:flex;flex-direction:column;align-items:center;gap:14px}
 #saver img{flex:1;min-height:0;max-width:100%;object-fit:contain;-webkit-touch-callout:default}
 #saver .acts{width:100%;max-width:382px}
-@media (min-height:860px){.year{gap:16px}.year p{font-size:18px}.year .move{font-size:24px}.verdict{font-size:25px}.card>div{padding:14px 18px}}
+@media (min-height:920px){.year{gap:16px}.year p{font-size:18px}dl{font-size:17px}.verdict{font-size:25px}.card>div{padding:14px 18px}}
 #log{position:fixed;inset:0;z-index:2;background:var(--ground);padding:22px 24px;display:flex;flex-direction:column;max-width:430px;margin:0 auto}
 #log h2{font-size:25px;font-weight:700;color:var(--ink)}
 #log>p{color:var(--soft);margin:4px 0 14px}
 #list{flex:1;overflow-y:auto;list-style:none;border-top:1px solid var(--line);margin-bottom:14px;overscroll-behavior:contain}
 #list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 #list b{font-size:18px}#list p{color:var(--soft);overflow-wrap:anywhere}
-@media (max-height:859px){.card .banner{flex-basis:64px;min-height:64px}.card>div{padding:8px 16px}#reveal{gap:10px}.year{gap:7px}.year p{font-size:16px}h1{font-size:23px}.answer{padding:16px 22px 12px}.verdict{font-size:21px;margin-top:3px}}
+@media (max-height:919px){#reveal .acts button:not(.text){min-height:46px;height:46px}dl{gap:1px 12px;margin-top:1px}.card .banner{flex-basis:64px;min-height:64px}.card>div{padding:8px 16px}#reveal{gap:10px}.year{gap:6px}.year p{font-size:15px}h1{font-size:19px}.answer{padding:16px 22px 12px}.verdict{font-size:21px;margin-top:3px}}
 @media (max-height:600px){.field{margin-bottom:10px}input,button,.body .pick{height:46px;min-height:46px}.err{min-height:0}}
 @media (min-width:600px){main{min-height:0;height:min(100vh,844px)}}
 
@@ -157,10 +159,10 @@ button.switch{text-decoration:none;gap:8px}
 .first .year div:first-child{animation:rise .35s .85s var(--out) backwards}
 .first .year div:last-child{animation:rise .35s 1.05s var(--out) backwards}
 .first #asked{animation:fade .25s 1.35s backwards}
-.first :is(.grade,.verdict){animation:land .4s 1.85s var(--out) backwards}
+.first :is(.grade,.why,.verdict){animation:land .4s 1.85s var(--out) backwards}
 .first .acts{animation:ready .25s 2.15s backwards}
 .next :is(#asked,.year){animation:fade .2s backwards}
-.next :is(.grade,.verdict){animation:land .35s .45s var(--out) backwards}
+.next :is(.grade,.why,.verdict){animation:land .35s .45s var(--out) backwards}
 .next .acts{animation:ready .2s .7s backwards}
 .gentle.first *,.gentle.next *,.crisis *{animation:none}
 .gentle .stage{animation:fade .3s!important}
@@ -215,10 +217,10 @@ button.switch{text-decoration:none;gap:8px}
     <div class="head"><h1 id="who" tabindex="-1"></h1><p class="tag" id="tag"></p></div>
     <div class="year">
       <div><h2 id="image"></h2><p id="vibe"></p></div>
-      <div><h2 data-t="green"></h2><p class="move" id="move"></p></div>
+      <div><h2 data-t="general"></h2><dl id="general"></dl></div>
     </div>
   </div>
-  <div class="answer"><h2 id="asked"></h2><p class="grade" id="grade"></p><p class="verdict" id="verdict" tabindex="-1"></p></div>
+  <div class="answer"><h2 id="asked"></h2><p class="grade" id="grade"></p><p class="why" id="why"></p><p class="verdict" id="verdict" tabindex="-1"></p></div>
   <div class="front" aria-hidden="true"><div class="pocket"></div></div>
   </div>
   <div class="acts">
@@ -379,132 +381,161 @@ const WISHES = {
    "id": "money",
    "pattern": "\\b(money|lott(o|ery)|jackpot|powerball|mega ?millions|rich(er)?|wealth(y)?|(m|b)illion(aire|s)?|cash|crypto|bitcoin|casino)\\b",
    "chinese": "彩票|[乐樂]透|中[大头頭]?[奖獎]|六合彩|[发發][财財]|暴富|致富|有[钱錢]|[赚賺].{0,3}[钱錢]|很多[钱錢]|富[翁豪婆]|[财財](富|神|[运運]|[务務]自由)|比特[币幣]|加密[货貨][币幣]|股票|[赌賭][场場]",
-   "verdict": [
-    "Buy one lottery ticket and stop. Statistically, that's the peak.",
-    "Check your coat pockets first. That's the most reliable income on this chart.",
-    "The jackpot is unconfirmed. A small refund looks promising.",
-    "The Goat suggests cancelling the gym you don't go to. That's your jackpot.",
-    "Possible. Until then, dress like it already happened."
-   ],
-   "luck": [
-    "wait",
-    "wait",
-    "maybe",
-    "maybe",
-    "maybe"
-   ]
+   "verdict": {
+    "yes": [
+     "It's coming, shaped like a refund you forgot about.",
+     "Small bills, good mood. Check every coat you own.",
+     "Approved. Tell no one, especially the cousin with the app idea.",
+     "Granted. Spend the first of it on good socks."
+    ],
+    "maybe": [
+     "Check your coat pockets first. That's the most reliable income on this chart.",
+     "The jackpot is unconfirmed. A small refund looks promising.",
+     "The Goat suggests cancelling the gym you don't go to. That's your jackpot.",
+     "Possible. Until then, dress like it already happened."
+    ],
+    "wait": [
+     "Buy one lottery ticket and stop. Statistically, that's the peak.",
+     "Keep the job and the good sandwich. Ask again in spring.",
+     "The jackpot is busy. Try a jar with a label on it.",
+     "The Goat checked. That was a subscription renewing."
+    ]
+   }
   },
   {
    "id": "travel",
    "pattern": "\\b(travel(l?ing)?|vacations?|holiday|trips?|flights?|passport|backpacking|cruise|road ?trip|(visit|go to|move to) (japan|tokyo|italy|paris|europe|hawaii|mexico|korea|thailand|bali|spain|greece))\\b",
    "chinese": "旅[行游遊]|[机機]票|度假|出[国國]|[护護]照|[邮郵][轮輪]|自[驾駕]|背包客|[环環][游遊岛島]|[去到].{0,3}(日本|[东東]京|大阪|北海道|[韩韓][国國]|首[尔爾]|泰[国國]|[欧歐]洲|巴黎|[义義]大利|意大利|冰[岛島]|夏威夷|[台臺][湾灣]|西班牙|希[腊臘]|巴厘|峇里)",
-   "verdict": [
-    "Book the flight before you check your calendar. Future-you will figure it out.",
-    "Go. Pack half of what you planned. You'll wear the same two shirts anyway.",
-    "Approved. The group chat that's been planning this since 2023 need not be told.",
-    "Pick the place you can't pronounce. Learn to say thank you on the plane.",
-    "Take the window seat. Ignore one email per hour of flight."
-   ],
-   "luck": [
-    "yes",
-    "yes",
-    "yes",
-    "yes",
-    "yes"
-   ]
+   "verdict": {
+    "yes": [
+     "Book the flight before you check your calendar. Future-you will figure it out.",
+     "Go. Pack half of what you planned. You'll wear the same two shirts anyway.",
+     "Approved. The group chat that's been planning this since 2023 need not be told.",
+     "Pick the place you can't pronounce. Learn to say thank you on the plane.",
+     "Take the window seat. Ignore one email per hour of flight."
+    ],
+    "maybe": [
+     "Check the passport date before you check the beaches.",
+     "Likely, once somebody stops saying \"we should\" and picks a weekend.",
+     "A small trip is certain. The big one wants a spreadsheet.",
+     "Price it on a Tuesday, then argue about window seats."
+    ],
+    "wait": [
+     "Go somewhere two hours away and call it abroad.",
+     "The bags aren't ready, and neither is the group chat.",
+     "Unpack from the last trip first.",
+     "Try the restaurant you keep calling \"so far away.\""
+    ]
+   }
   },
   {
    "id": "career",
    "pattern": "\\b(careers?|jobs?|promot(ed|ion)|(a|big|pay|get) raise|boss|coworkers?|new role|interviews?|hired|salary|quit work|at work)\\b",
    "chinese": "工作|加薪|[涨漲][薪工]|升[职職迁遷]|老[板闆]|同事|面[试試]|[辞辭离離][职職]|跳槽|事[业業]|年[终終]|[职職][场場]",
-   "verdict": [
-    "Automate the boring part first, then act very busy.",
-    "Ask on a Thursday. By Friday, everyone wants you to leave happy.",
-    "Say you'll follow up, then actually follow up. Nobody will be ready.",
-    "Promising. First, rename the file that says final_v7.",
-    "Decline one meeting this week. Nobody will notice, which tells you something."
-   ],
-   "luck": [
-    "maybe",
-    "yes",
-    "maybe",
-    "yes",
-    "wait"
-   ]
+   "verdict": {
+    "yes": [
+     "Ask on a Thursday. By Friday, everyone wants you to leave happy.",
+     "Promising. First, rename the file that says final_v7.",
+     "Walk in like the meeting was your idea.",
+     "Write down what you did this year. It's more than you think."
+    ],
+    "maybe": [
+     "Automate the boring part first, then act very busy.",
+     "Say you'll follow up, then actually follow up. Nobody will be ready.",
+     "Be nice to whoever runs the calendar. They run everything.",
+     "Your work gets louder when your emails stop apologizing."
+    ],
+    "wait": [
+     "Decline one meeting this week. Nobody will notice, which tells you something.",
+     "Let someone else touch the broken printer.",
+     "Learn the one tool everybody else is avoiding, then ask again.",
+     "Take your lunch break. All of it."
+    ]
+   }
   },
   {
    "id": "marriage",
    "pattern": "\\b((a|the|rich|find|finding|new|future) (husband|wife|spouse)|marr(y|ied|iage)|wedding|engaged|soul ?mates?|life partner|settle down)\\b",
    "chinese": "[结結]婚|[嫁娶]|(找|有|[个個]).{0,3}老[公婆]|婚[礼禮]|另一半|[终終]身大事|[对對]象",
-   "verdict": [
-    "Tell your aunties. They've had a list ready since 2019.",
-    "Good wish. Start with someone who laughs at the same wrong moments.",
-    "Approved. Be the one who texts back first. It's rarer than you think.",
-    "Look for someone who argues fairly and shares the fries.",
-    "Possible. Say yes to your friends' dinners. That's where the good ones hide."
-   ],
-   "luck": [
-    "maybe",
-    "yes",
-    "yes",
-    "maybe",
-    "maybe"
-   ]
+   "verdict": {
+    "yes": [
+     "Good wish. Start with someone who laughs at the same wrong moments.",
+     "Approved. Be the one who texts back first. It's rarer than you think.",
+     "You'll know by how they treat the waiter.",
+     "Looking good. Wear the shirt your friends don't make fun of."
+    ],
+    "maybe": [
+     "Tell your aunties. They've had a list ready since 2019.",
+     "Look for someone who argues fairly and shares the fries.",
+     "Possible. Say yes to your friends' dinners. That's where the good ones hide.",
+     "Make the list of must-haves, then cross off half."
+    ],
+    "wait": [
+     "Finish assembling the bed frame first.",
+     "The right one is running late. Keep your Sundays interesting.",
+     "Learn to cook one dish well. It helps either way.",
+     "The Goat is still checking references."
+    ]
+   }
   },
   {
    "id": "love",
    "pattern": "\\b(find(ing)? love|fall(ing)? in love|true love|love life|^love$|dating|(a|first|second|third|hot|go on) dates?|date (more|someone|again)|girlfriend|boyfriend|crush|romance|relationship|tinder|hinge)\\b",
    "chinese": "[恋戀]|[脱脫][单單]|桃花|[男女](朋)?友|[约約][会會]|真[爱愛]|[爱愛]情|[暧曖]昧|[告表]白|相[亲親]",
-   "verdict": [
-    "Your chart says stop overthinking the text and just pick a bar.",
-    "Likely. Put the phone down so they can find you.",
-    "Just ask. The worst answer is still shorter than your drafts folder.",
-    "The Goat likes your odds. Order the food you actually want.",
-    "Wear the good shoes. Leave the opening line at home."
-   ],
-   "luck": [
-    "maybe",
-    "yes",
-    "maybe",
-    "yes",
-    "maybe"
-   ]
+   "verdict": {
+    "yes": [
+     "Likely. Put the phone down so they can find you.",
+     "Just ask. The worst answer is still shorter than your drafts folder.",
+     "The Goat likes your odds. Order the food you actually want.",
+     "Reply like a person, not a press release."
+    ],
+    "maybe": [
+     "Your chart says stop overthinking the text and just pick a bar.",
+     "Wear the good shoes. Leave the opening line at home.",
+     "Your friends already have someone in mind. Let them talk.",
+     "Try a first date that isn't an interview."
+    ],
+    "wait": [
+     "Put the phone in the other room and sleep.",
+     "Stop checking who viewed your story.",
+     "Your ex is not a wish.",
+     "Wait one week. Good things text back."
+    ]
+   }
   }
  ],
- "fallback": [
-  "Approved, pending one small action by you. That's usually where these stall.",
-  "The Goat has reviewed your wish and would like to see a plan. A bad plan is fine.",
-  "Possible. Annoyingly, it starts on a Tuesday and looks like work.",
-  "Strong wish. Put it on a calendar and it becomes a threat.",
-  "The stars are neutral. Your group chat is not. Tell them and let guilt do the rest.",
-  "Granted in spirit. The paperwork is yours.",
-  "Yes, but slower than you'd like and with more spreadsheets.",
-  "The universe says to ask again after you've tried it twice.",
-  "You already know the first step. You were hoping for a different one.",
-  "Good news: nothing in your chart is stopping you. Bad news: same.",
-  "Do it badly in February. By June, people will call it a talent.",
-  "The Goat is stubborn, so borrow that. Skip the part where it eats the instructions.",
-  "Reasonable. Lower the bar, step over it, act surprised.",
-  "Ninety percent of this is showing up. The rest is telling people you showed up.",
-  "Outlook decent. It improves if you close the other forty tabs."
- ],
- "fallback_luck": [
-  "yes",
-  "maybe",
-  "maybe",
-  "yes",
-  "maybe",
-  "yes",
-  "yes",
-  "wait",
-  "wait",
-  "maybe",
-  "yes",
-  "maybe",
-  "yes",
-  "maybe",
-  "maybe"
- ]
+ "fallback": {
+  "yes": [
+   "Approved, pending one small action by you. That's usually where these stall.",
+   "Strong wish. Put it on a calendar and it becomes a threat.",
+   "Granted in spirit. The paperwork is yours.",
+   "Yes, but slower than you'd like and with more spreadsheets.",
+   "Do it badly in February. By June, people will call it a talent.",
+   "Reasonable. Lower the bar, step over it, act surprised.",
+   "Start before you feel ready. Nobody has ever felt ready.",
+   "The Goat nodded. That's rarer than it sounds."
+  ],
+  "maybe": [
+   "The Goat has reviewed your wish and would like to see a plan. A bad plan is fine.",
+   "Possible. Annoyingly, it starts on a Tuesday and looks like work.",
+   "The stars are neutral. Your group chat is not. Tell them and let guilt do the rest.",
+   "Good news: nothing in your chart is stopping you. Bad news: same.",
+   "The Goat is stubborn, so borrow that. Skip the part where it eats the instructions.",
+   "Ninety percent of this is showing up. The rest is telling people you showed up.",
+   "Outlook decent. It improves if you close the other forty tabs.",
+   "Ask a friend to check on you Friday. Pick the annoying one."
+  ],
+  "wait": [
+   "The universe says to ask again after you've tried it twice.",
+   "You already know the first step. You were hoping for a different one.",
+   "The Goat is chewing on it.",
+   "Wrong week, right wish. Ask again when the laundry is done.",
+   "Hold on to this one. It's better than your backup plan.",
+   "Sleep on it, then do the small part.",
+   "Right now, the Goat would like you to drink some water.",
+   "You're trying to do step five first."
+  ]
+ }
 };
 const TEXT = {
   en: {
@@ -524,8 +555,8 @@ const TEXT = {
   "either": "Shake the phone, or tap the cup.",
   "cup": "Shake the cup of fortune sticks",
   "who": "{master} × 2027 Fire Goat",
-  "image": "By birthday, you're {image}",
-  "green": "The green light",
+  "image": "Your 2027: you're {image}",
+  "green": "Green light",
   "asked": "You wished: “{wish}”",
   "yes": "Yes",
   "maybe": "Maybe",
@@ -557,7 +588,210 @@ const TEXT = {
    "Reply to one text on time",
    "Become a morning person",
    "Open the mystery drawer"
-  ]
+  ],
+  "general": "In general",
+  "stick": "Stick {n}, {name}: {grade}"
+ },
+ "elements": [
+  "Wood",
+  "Fire",
+  "Earth",
+  "Metal",
+  "Water"
+ ],
+ "animals": [
+  "Rat",
+  "Ox",
+  "Tiger",
+  "Rabbit",
+  "Dragon",
+  "Snake",
+  "Horse",
+  "Goat",
+  "Monkey",
+  "Rooster",
+  "Dog",
+  "Pig"
+ ],
+ "reasons": {
+  "year": {
+   "pair": "The {animal} is the Goat's best match.",
+   "ally": "The {animal} and the Goat are old allies.",
+   "same": "A Goat stick in a Goat year. Loud, but friendly.",
+   "none": "The {animal} has no quarrel with the Goat.",
+   "bicker": "The {animal} and the Goat bicker.",
+   "annoy": "The {animal} gets on the Goat's nerves.",
+   "clash": "The {animal} and the Goat are opposites."
+  },
+  "day": {
+   "pair": "The {animal} pairs with your day animal, the {mine}.",
+   "ally": "The {animal} is an ally of your day animal, the {mine}.",
+   "same": "The {animal} is your own day animal.",
+   "none": "The {animal} is fine with your day animal, the {mine}.",
+   "bicker": "The {animal} bickers with your day animal, the {mine}.",
+   "annoy": "The {animal} annoys your day animal, the {mine}.",
+   "clash": "The {animal} clashes with your day animal, the {mine}."
+  },
+  "stem": {
+   "pair": "Its {element} and your {me} are a natural pair.",
+   "clash": "Its {element} clashes with your {me}.",
+   "feedsGood": "Its {element} feeds your {me}, right when it helps.",
+   "feedsBad": "Its {element} feeds a {me} that's already full.",
+   "sameGood": "It's {element}, backup for yours.",
+   "sameBad": "More {element}. You had plenty.",
+   "outputGood": "Its {element} gives your {me} somewhere to go.",
+   "outputBad": "Its {element} tires out your {me}.",
+   "wealthGood": "Your {me} can handle its {element}.",
+   "wealthBad": "Its {element} is a lot for your {me}.",
+   "controlGood": "Its {element} keeps your {me} on track.",
+   "controlBad": "Its {element} holds your {me} back."
+  }
+ },
+ "general": {
+  "love": {
+   "name": "Love",
+   "yes": [
+    "Reply first. It's working.",
+    "Someone already noticed.",
+    "Say the nice thing out loud."
+   ],
+   "maybe": [
+    "Ask better questions.",
+    "Warm. Don't rush it.",
+    "Depends who picks the place."
+   ],
+   "wait": [
+    "Don't text anyone tonight.",
+    "Not your ex. Not again.",
+    "Clean your room first."
+   ]
+  },
+  "money": {
+   "name": "Money",
+   "yes": [
+    "Check the coat pockets.",
+    "A refund finds you.",
+    "Good year to sell the junk."
+   ],
+   "maybe": [
+    "Steady. Boring. Good.",
+    "It comes in, then it's lunch.",
+    "Cancel one subscription."
+   ],
+   "wait": [
+    "Don't fund the cousin's app.",
+    "Keep the receipt.",
+    "Sleep on it, then don't."
+   ]
+  },
+  "work": {
+   "name": "Work",
+   "yes": [
+    "Ask for it. Thursday's good.",
+    "Same idea, said louder.",
+    "People noticed. Act normal."
+   ],
+   "maybe": [
+    "Busy, mostly with email.",
+    "Do the dull part first.",
+    "Fewer meetings, more snacks."
+   ],
+   "wait": [
+    "Don't hit reply all.",
+    "Let someone else fix it.",
+    "Save the big speech."
+   ]
+  },
+  "travel": {
+   "name": "Travel",
+   "yes": [
+    "Go. Pack half.",
+    "Window seat, every time.",
+    "Say yes to the weekend."
+   ],
+   "maybe": [
+    "Short trips, good food.",
+    "Check the passport date.",
+    "Likely, once there's a date."
+   ],
+   "wait": [
+    "Traffic. Leave early.",
+    "Stay in. Order noodles.",
+    "Unpack from last time."
+   ]
+  },
+  "lost": {
+   "name": "Lost things",
+   "yes": [
+    "Under the car seat.",
+    "In the other bag.",
+    "Someone's keeping it for you."
+   ],
+   "maybe": [
+    "Behind something heavy.",
+    "Ask the last friend you saw.",
+    "Exactly where you looked."
+   ],
+   "wait": [
+    "Buy a new one. It'll turn up.",
+    "The couch has it now.",
+    "Gone. Let it have a life."
+   ]
+  },
+  "moving": {
+   "name": "Moving",
+   "yes": [
+    "Good light, kind neighbors.",
+    "The next place has closets.",
+    "See it twice, then yes."
+   ],
+   "maybe": [
+    "Try moving the couch instead.",
+    "Measure the door first.",
+    "Wait for spring."
+   ],
+   "wait": [
+    "Stay. You just unpacked.",
+    "Not with that many books.",
+    "The stairs say no."
+   ]
+  },
+  "pets": {
+   "name": "Pets",
+   "yes": [
+    "They approve of you.",
+    "Extra naps, shared.",
+    "The cat will allow it."
+   ],
+   "maybe": [
+    "One more treat is fine.",
+    "They know it's vet day.",
+    "Quiet. Too quiet."
+   ],
+   "wait": [
+    "Hide the good shoes.",
+    "They've seen the suitcase.",
+    "No, not a second one."
+   ]
+  },
+  "visitors": {
+   "name": "Visitors",
+   "yes": [
+    "Good company. Find chairs.",
+    "An old friend turns up.",
+    "They're bringing dessert."
+   ],
+   "maybe": [
+    "On time, for once.",
+    "Staying for one more tea.",
+    "Someone's cousin, probably."
+   ],
+   "wait": [
+    "Running late. Eat first.",
+    "They forgot. Forgive them.",
+    "Pretend you're not home."
+   ]
+  }
  }
 },
   'zh-Hant': {
@@ -577,12 +811,12 @@ const TEXT = {
   "either": "搖手機，或點籤筒。",
   "cup": "搖籤筒",
   "who": "{master} × 2027 火羊年",
-  "image": "照生日看，你是{image}",
-  "green": "今年的綠燈",
+  "image": "你的 2027：你是{image}",
+  "green": "綠燈",
   "asked": "你許的願：「{wish}」",
-  "yes": "上籤・會成",
-  "maybe": "中籤・有機會",
-  "wait": "下籤・先別急",
+  "yes": "上籤，會成",
+  "maybe": "中籤，有機會",
+  "wait": "下籤，先別急",
   "quote": "「{wish}」",
   "again": "再許一個願",
   "save": "儲存籤卡",
@@ -610,7 +844,9 @@ const TEXT = {
    "準時回一則訊息",
    "變成早起的人",
    "打開那個神秘抽屜"
-  ]
+  ],
+  "general": "其他運勢",
+  "stick": "第 {n} 籤 {name}：{grade}"
  },
  "matrix": {
   "甲": {
@@ -727,59 +963,334 @@ const TEXT = {
  "verdicts": {
   "crisis": "這件事比一張籤重要得多。今晚請告訴身邊的一個人。在美國，任何時候都可以打 988，電話有中文口譯。在其他地方，findahelpline.com 能查到當地專線。",
   "gentle": "這個願望，我們不開玩笑。願 2027 溫柔待它，也溫柔待你。",
-  "money": [
-   "買一張樂透就收手。就統計來說，那一刻已經是巔峰。",
-   "先翻一翻大衣口袋。這是命盤上最穩定的收入來源。",
-   "大獎待確認。小額退款倒是頗有希望。",
-   "羊建議先退掉你從來不去的健身房，那就是你的頭獎。",
-   "有可能。在那之前，先照著已經中獎的樣子穿。"
+  "money": {
+   "yes": [
+    "正在路上，長得像一筆你忘掉的退款。",
+    "小額，但心情很好。每件大衣都翻一翻。",
+    "批准。別告訴任何人，尤其是想做 App 的表弟。",
+    "准了。第一筆先買幾雙好襪子。"
+   ],
+   "maybe": [
+    "先翻一翻大衣口袋。這是命盤上最穩定的收入來源。",
+    "大獎待確認。小額退款倒是頗有希望。",
+    "羊建議先退掉你從來不去的健身房，那就是你的頭獎。",
+    "有可能。在那之前，先照著已經中獎的樣子穿。"
+   ],
+   "wait": [
+    "買一張樂透就收手。就統計來說，那一刻已經是巔峰。",
+    "工作先留著，好吃的三明治也是。春天再來問。",
+    "頭獎正在忙。先找個罐子，貼上標籤。",
+    "羊查過了，那是訂閱自動續費。"
+   ]
+  },
+  "travel": {
+   "yes": [
+    "先訂機票，再看行事曆。剩下的，未來的你會想辦法。",
+    "去。行李砍一半，反正你最後還是只穿那兩件。",
+    "批准。那個從 2023 年規劃到現在的群組，不必通知。",
+    "挑一個你唸不出名字的地方，在飛機上學會說謝謝。",
+    "選靠窗的位子。每飛一小時，就少回一封信。"
+   ],
+   "maybe": [
+    "先看護照到期日，再看海灘。",
+    "很有機會，只要有人別再說「改天」，直接挑個週末。",
+    "小旅行一定有，大的那趟要先做表格。",
+    "先把日期定下來，再來搶靠窗的位子。"
+   ],
+   "wait": [
+    "去兩小時車程外的地方，就當出國了。",
+    "行李還沒好，群組也還沒好。",
+    "先把上次的行李拆完。",
+    "去吃那間你老是嫌太遠的餐廳。"
+   ]
+  },
+  "career": {
+   "yes": [
+    "星期四去開口。到了星期五，大家都希望你開心下班。",
+    "有希望。先把檔名裡的「最終版七」改掉。",
+    "走進去，就當這場會是你要開的。",
+    "把今年做過的事寫下來，比你想的多。"
+   ],
+   "maybe": [
+    "先把最無聊的部分自動化，然後裝作很忙。",
+    "說完「我再跟進」，然後真的去跟進。沒有人會有心理準備。",
+    "對排行程的人好一點，其實都是他們說了算。",
+    "信裡少道幾次歉，你的成績會更響亮。"
+   ],
+   "wait": [
+    "這週推掉一場會議。不會有人發現，這就說明了一些事。",
+    "那台壞掉的印表機，讓別人去碰。",
+    "把大家都在躲的那個工具學會，再來問。",
+    "午休要休好，休滿。"
+   ]
+  },
+  "marriage": {
+   "yes": [
+    "好願望。先找一個會跟你在不該笑的時候一起笑的人。",
+    "批准。先當那個主動回訊息的人，這比你想的還稀有。",
+    "看對方怎麼對服務生，你就知道了。",
+    "看起來不錯。穿那件朋友不會笑你的衣服。"
+   ],
+   "maybe": [
+    "告訴你阿姨。她的名單從 2019 年就準備好了。",
+    "找一個吵架講理、薯條肯分你的人。",
+    "有可能。朋友的飯局都答應吧，好的人都躲在那裡。",
+    "把條件一條條列出來，然後劃掉一半。"
+   ],
+   "wait": [
+    "先把床架組裝完。",
+    "對的人遲到了。先把你的週末過得有意思。",
+    "先學會一道拿手菜，怎樣都不吃虧。",
+    "羊還在打聽對方的底細。"
+   ]
+  },
+  "love": {
+   "yes": [
+    "機會很大。先把手機放下，人家才找得到你。",
+    "開口問吧。最糟的答案，也比你的草稿匣短。",
+    "羊看好你。點你真正想吃的。",
+    "回訊息像個人就好，別像在發新聞稿。"
+   ],
+   "maybe": [
+    "命盤說，訊息別再改了，直接挑一間酒吧。",
+    "穿那雙好鞋，開場白就留在家裡。",
+    "朋友心裡早有人選了，讓他們說完。",
+    "第一次約會，別弄成面試。"
+   ],
+   "wait": [
+    "把手機放到另一個房間，去睡覺。",
+    "別再看誰看過你的動態了。",
+    "前任不算願望。",
+    "等一個星期，好的人會回訊息。"
+   ]
+  }
+ },
+ "fallback": {
+  "yes": [
+   "批准，就差你動一下手。通常也是卡在這一步。",
+   "好願望。寫進行事曆，它就變成威脅了。",
+   "精神上已核准，手續請自行辦理。",
+   "會成，只是比你想的慢，表格也比你想的多。",
+   "二月先亂做一通。到了六月，大家會說你有天分。",
+   "合理。把標準放低，跨過去，再裝作很驚訝。",
+   "還沒準備好就開始吧，從來沒有人準備好過。",
+   "羊點頭了。這比聽起來還稀奇。"
   ],
-  "travel": [
-   "先訂機票，再看行事曆。剩下的，未來的你會想辦法。",
-   "去。行李砍一半，反正你最後還是只穿那兩件。",
-   "批准。那個從 2023 年規劃到現在的群組，不必通知。",
-   "挑一個你唸不出名字的地方，在飛機上學會說謝謝。",
-   "選靠窗的位子。每飛一小時，就少回一封信。"
+  "maybe": [
+   "羊看過你的願望了，想再看一份計畫。爛計畫也行。",
+   "有可能。煩的是，它從某個星期二開始，而且長得很像工作。",
+   "星星保持中立，你的群組可不會。告訴他們，剩下的交給面子。",
+   "好消息：命盤裡沒有東西擋著你。壞消息：同上。",
+   "羊很固執，這點可以借來用。吃掉說明書那段就不用學了。",
+   "這件事九成靠到場，剩下一成是告訴大家你到場了。",
+   "前景尚可。關掉另外四十個分頁會更好。",
+   "請個朋友星期五來查勤，挑最煩人的那個。"
   ],
-  "career": [
-   "先把最無聊的部分自動化，然後裝作很忙。",
-   "星期四去開口。到了星期五，大家都希望你開心下班。",
-   "說完「我再跟進」，然後真的去跟進。沒有人會有心理準備。",
-   "有希望。先把檔名裡的「最終版七」改掉。",
-   "這週推掉一場會議。不會有人發現，這就說明了一些事。"
-  ],
-  "marriage": [
-   "告訴你阿姨。她的名單從 2019 年就準備好了。",
-   "好願望。先找一個會跟你在不該笑的時候一起笑的人。",
-   "批准。先當那個主動回訊息的人，這比你想的還稀有。",
-   "找一個吵架講理、薯條肯分你的人。",
-   "有可能。朋友的飯局都答應吧，好的人都躲在那裡。"
-  ],
-  "love": [
-   "命盤說，訊息別再改了，直接挑一間酒吧。",
-   "機會很大。先把手機放下，人家才找得到你。",
-   "開口問吧。最糟的答案，也比你的草稿匣短。",
-   "羊看好你。點你真正想吃的。",
-   "穿那雙好鞋，開場白就留在家裡。"
+  "wait": [
+   "宇宙說，先試兩次再來問。",
+   "第一步是什麼，你早就知道。你只是希望是別的。",
+   "羊還在嚼這件事。",
+   "願望對了，時間不對。等衣服洗完再來問。",
+   "這個願望留著，比你的備案好。",
+   "先睡一覺，再做最小的那一步。",
+   "羊現在只希望你去喝杯水。",
+   "你想先做第五步。"
   ]
  },
- "fallback": [
-  "批准，就差你動一下手。通常也是卡在這一步。",
-  "羊看過你的願望了，想再看一份計畫。爛計畫也行。",
-  "有可能。煩的是，它從某個星期二開始，而且長得很像工作。",
-  "好願望。寫進行事曆，它就變成威脅了。",
-  "星星保持中立，你的群組可不會。告訴他們，剩下的交給面子。",
-  "精神上已核准，手續請自行辦理。",
-  "會成，只是比你想的慢，表格也比你想的多。",
-  "宇宙說，先試兩次再來問。",
-  "第一步是什麼，你早就知道。你只是希望是別的。",
-  "好消息：命盤裡沒有東西擋著你。壞消息：同上。",
-  "二月先亂做一通。到了六月，大家會說你有天分。",
-  "羊很固執，這點可以借來用。吃掉說明書那段就不用學了。",
-  "合理。把標準放低，跨過去，再裝作很驚訝。",
-  "這件事九成靠到場，剩下一成是告訴大家你到場了。",
-  "前景尚可。關掉另外四十個分頁會更好。"
- ]
+ "animals": [
+  "鼠",
+  "牛",
+  "虎",
+  "兔",
+  "龍",
+  "蛇",
+  "馬",
+  "羊",
+  "猴",
+  "雞",
+  "狗",
+  "豬"
+ ],
+ "reasons": {
+  "year": {
+   "pair": "{animal}與羊六合，今年最合拍。",
+   "ally": "{animal}與羊三合，是老盟友。",
+   "same": "羊年抽到羊籤，熱鬧又友善。",
+   "none": "{animal}與羊相安無事。",
+   "bicker": "{animal}與羊相刑，愛鬥嘴。",
+   "annoy": "{animal}與羊相害，互看不順眼。",
+   "clash": "{animal}與羊相沖，方向相反。"
+  },
+  "day": {
+   "pair": "{animal}與你的日支{mine}六合。",
+   "ally": "{animal}與你的日支{mine}三合。",
+   "same": "{animal}正是你的日支。",
+   "none": "{animal}與你的日支{mine}相安無事。",
+   "bicker": "{animal}與你的日支{mine}相刑。",
+   "annoy": "{animal}與你的日支{mine}相害。",
+   "clash": "{animal}與你的日支{mine}相沖。"
+  },
+  "stem": {
+   "pair": "{element}與你的{me}相合。",
+   "clash": "{element}與你的{me}相沖。",
+   "feedsGood": "{element}生你的{me}，來得正好。",
+   "feedsBad": "你的{me}已經夠旺，{element}又來生。",
+   "sameGood": "{element}來幫你的{me}一把。",
+   "sameBad": "{element}又來一份，你本來就夠了。",
+   "outputGood": "{element}讓你的{me}有地方發揮。",
+   "outputBad": "{element}有點耗你的{me}。",
+   "wealthGood": "你的{me}剋得住{element}。",
+   "wealthBad": "{element}對你的{me}來說有點多。",
+   "controlGood": "{element}讓你的{me}更上軌道。",
+   "controlBad": "{element}剋住了你的{me}。"
+  }
+ },
+ "general": {
+  "love": {
+   "name": "感情",
+   "yes": [
+    "先回訊息，有用。",
+    "已經有人注意到你了。",
+    "好聽的話，說出口。"
+   ],
+   "maybe": [
+    "問點有意思的。",
+    "有溫度，別急。",
+    "看是誰選餐廳。"
+   ],
+   "wait": [
+    "今晚先別傳訊息。",
+    "別找前任。真的別。",
+    "先把房間收一收。"
+   ]
+  },
+  "money": {
+   "name": "財運",
+   "yes": [
+    "翻翻大衣口袋。",
+    "有筆退款在路上。",
+    "適合賣掉閒置的東西。"
+   ],
+   "maybe": [
+    "平穩，無聊，很好。",
+    "進來，然後變成午餐。",
+    "退掉一個訂閱。"
+   ],
+   "wait": [
+    "別投資表弟的新點子。",
+    "收據先留著。",
+    "先睡一覺，然後別買。"
+   ]
+  },
+  "work": {
+   "name": "工作",
+   "yes": [
+    "去開口，星期四不錯。",
+    "同一個點子，大聲一點。",
+    "大家看到了，表現正常。"
+   ],
+   "maybe": [
+    "很忙，多半在回信。",
+    "先做最無聊的那件。",
+    "少開會，多吃點心。"
+   ],
+   "wait": [
+    "別按「回覆全部」。",
+    "讓別人去修。",
+    "長篇大論先留著。"
+   ]
+  },
+  "travel": {
+   "name": "出行",
+   "yes": [
+    "去吧，行李減半。",
+    "永遠選靠窗。",
+    "週末的邀約，答應。"
+   ],
+   "maybe": [
+    "短途，吃好一點。",
+    "先看護照到期日。",
+    "先定日期，再談風景。"
+   ],
+   "wait": [
+    "會塞車，早點出門。",
+    "在家叫碗麵。",
+    "上次的行李先拆完。"
+   ]
+  },
+  "lost": {
+   "name": "失物",
+   "yes": [
+    "在車子座位底下。",
+    "在另一個包包裡。",
+    "有人幫你收著。"
+   ],
+   "maybe": [
+    "在很重的東西後面。",
+    "問上一個見到的朋友。",
+    "就在你找過的地方。"
+   ],
+   "wait": [
+    "買新的，舊的就會出現。",
+    "沙發已經收編了。",
+    "隨它去吧。"
+   ]
+  },
+  "moving": {
+   "name": "搬家",
+   "yes": [
+    "採光好，鄰居也好。",
+    "下一間有大衣櫃。",
+    "看兩次，就它了。"
+   ],
+   "maybe": [
+    "先挪沙發就好。",
+    "先量門的寬度。",
+    "等春天再說。"
+   ],
+   "wait": [
+    "別搬，你才剛拆完箱。",
+    "書太多了，不行。",
+    "樓梯不同意。"
+   ]
+  },
+  "pets": {
+   "name": "毛孩",
+   "yes": [
+    "牠認可你。",
+    "一起多睡一會兒。",
+    "貓准了。"
+   ],
+   "maybe": [
+    "再給一份零食也行。",
+    "牠知道今天要看醫生。",
+    "太安靜了，去看看。"
+   ],
+   "wait": [
+    "好鞋先藏起來。",
+    "牠看到行李箱了。",
+    "不行，別再養第二隻。"
+   ]
+  },
+  "visitors": {
+   "name": "訪客",
+   "yes": [
+    "好伴要來，多擺椅子。",
+    "老朋友會出現。",
+    "他們會帶甜點。"
+   ],
+   "maybe": [
+    "難得準時。",
+    "會再多喝一杯茶。",
+    "大概是誰的表哥。"
+   ],
+   "wait": [
+    "會遲到，你先吃。",
+    "他們忘了，原諒他們。",
+    "假裝不在家。"
+   ]
+  }
+ }
 },
   'zh-Hans': {
  "ui": {
@@ -798,12 +1309,12 @@ const TEXT = {
   "either": "摇手机，或点签筒。",
   "cup": "摇签筒",
   "who": "{master} × 2027 火羊年",
-  "image": "照生日看，你是{image}",
-  "green": "今年的绿灯",
+  "image": "你的 2027：你是{image}",
+  "green": "绿灯",
   "asked": "你许的愿：“{wish}”",
-  "yes": "上签 · 会成",
-  "maybe": "中签 · 有机会",
-  "wait": "下签 · 先别急",
+  "yes": "上签，会成",
+  "maybe": "中签，有机会",
+  "wait": "下签，先别急",
   "quote": "“{wish}”",
   "again": "再许一个愿",
   "save": "保存签卡",
@@ -831,7 +1342,9 @@ const TEXT = {
    "准时回一条消息",
    "变成早起的人",
    "打开那个神秘抽屉"
-  ]
+  ],
+  "general": "其他运势",
+  "stick": "第 {n} 签 {name}：{grade}"
  },
  "matrix": {
   "甲": {
@@ -948,66 +1461,342 @@ const TEXT = {
  "verdicts": {
   "crisis": "这件事比一张签重要得多。今晚请告诉身边的一个人。在美国，任何时候都可以打 988，电话有中文口译。在其他地方，findahelpline.com 能查到当地热线。",
   "gentle": "这个愿望，我们不开玩笑。愿 2027 温柔待它，也温柔待你。",
-  "money": [
-   "买一张彩票就收手。就统计来说，那一刻已经是巅峰。",
-   "先翻一翻大衣口袋。这是命盘上最稳定的收入来源。",
-   "大奖待确认。小额退款倒是颇有希望。",
-   "羊建议先退掉你从来不去的健身房，那就是你的头奖。",
-   "有可能。在那之前，先照着已经中奖的样子穿。"
+  "money": {
+   "yes": [
+    "正在路上，长得像一笔你忘掉的退款。",
+    "小额，但心情很好。每件大衣都翻一翻。",
+    "批准。别告诉任何人，尤其是想做 App 的表弟。",
+    "准了。第一笔先买几双好袜子。"
+   ],
+   "maybe": [
+    "先翻一翻大衣口袋。这是命盘上最稳定的收入来源。",
+    "大奖待确认。小额退款倒是颇有希望。",
+    "羊建议先退掉你从来不去的健身房，那就是你的头奖。",
+    "有可能。在那之前，先照着已经中奖的样子穿。"
+   ],
+   "wait": [
+    "买一张彩票就收手。就统计来说，那一刻已经是巅峰。",
+    "工作先留着，好吃的三明治也是。春天再来问。",
+    "头奖正在忙。先找个罐子，贴上标签。",
+    "羊查过了，那是订阅自动续费。"
+   ]
+  },
+  "travel": {
+   "yes": [
+    "先订机票，再看日历。剩下的，未来的你会想办法。",
+    "去。行李砍一半，反正你最后还是只穿那两件。",
+    "批准。那个从 2023 年规划到现在的群聊，不必通知。",
+    "挑一个你念不出名字的地方，在飞机上学会说谢谢。",
+    "选靠窗的位子。每飞一小时，就少回一封信。"
+   ],
+   "maybe": [
+    "先看护照到期日，再看海滩。",
+    "很有机会，只要有人别再说“改天”，直接挑个周末。",
+    "小旅行一定有，大的那趟要先做表格。",
+    "先把日期定下来，再来抢靠窗的位子。"
+   ],
+   "wait": [
+    "去两小时车程外的地方，就当出国了。",
+    "行李还没好，群聊也还没好。",
+    "先把上次的行李拆完。",
+    "去吃那间你老是嫌太远的餐厅。"
+   ]
+  },
+  "career": {
+   "yes": [
+    "星期四去开口。到了星期五，大家都希望你开心下班。",
+    "有希望。先把文件名里的“最终版七”改掉。",
+    "走进去，就当这场会是你要开的。",
+    "把今年做过的事写下来，比你想的多。"
+   ],
+   "maybe": [
+    "先把最无聊的部分自动化，然后装作很忙。",
+    "说完“我再跟进”，然后真的去跟进。没有人会有心理准备。",
+    "对排行程的人好一点，其实都是他们说了算。",
+    "信里少道几次歉，你的成绩会更响亮。"
+   ],
+   "wait": [
+    "这周推掉一场会议。不会有人发现，这就说明了一些事。",
+    "那台坏掉的打印机，让别人去碰。",
+    "把大家都在躲的那个工具学会，再来问。",
+    "午休要休好，休满。"
+   ]
+  },
+  "marriage": {
+   "yes": [
+    "好愿望。先找一个会跟你在不该笑的时候一起笑的人。",
+    "批准。先当那个主动回消息的人，这比你想的还稀有。",
+    "看对方怎么对服务员，你就知道了。",
+    "看起来不错。穿那件朋友不会笑你的衣服。"
+   ],
+   "maybe": [
+    "告诉你阿姨。她的名单从 2019 年就准备好了。",
+    "找一个吵架讲理、薯条肯分你的人。",
+    "有可能。朋友的饭局都答应吧，好的人都躲在那里。",
+    "把条件一条条列出来，然后划掉一半。"
+   ],
+   "wait": [
+    "先把床架组装完。",
+    "对的人迟到了。先把你的周末过得有意思。",
+    "先学会一道拿手菜，怎样都不吃亏。",
+    "羊还在打听对方的底细。"
+   ]
+  },
+  "love": {
+   "yes": [
+    "机会很大。先把手机放下，人家才找得到你。",
+    "开口问吧。最糟的答案，也比你的草稿箱短。",
+    "羊看好你。点你真正想吃的。",
+    "回消息像个人就好，别像在发新闻稿。"
+   ],
+   "maybe": [
+    "命盘说，消息别再改了，直接挑一间酒吧。",
+    "穿那双好鞋，开场白就留在家里。",
+    "朋友心里早有人选了，让他们说完。",
+    "第一次约会，别弄成面试。"
+   ],
+   "wait": [
+    "把手机放到另一个房间，去睡觉。",
+    "别再看谁看过你的动态了。",
+    "前任不算愿望。",
+    "等一个星期，好的人会回消息。"
+   ]
+  }
+ },
+ "fallback": {
+  "yes": [
+   "批准，就差你动一下手。通常也是卡在这一步。",
+   "好愿望。写进日历，它就变成威胁了。",
+   "精神上已核准，手续请自行办理。",
+   "会成，只是比你想的慢，表格也比你想的多。",
+   "二月先乱做一通。到了六月，大家会说你有天分。",
+   "合理。把标准放低，跨过去，再装作很惊讶。",
+   "还没准备好就开始吧，从来没有人准备好过。",
+   "羊点头了。这比听起来还稀奇。"
   ],
-  "travel": [
-   "先订机票，再看日历。剩下的，未来的你会想办法。",
-   "去。行李砍一半，反正你最后还是只穿那两件。",
-   "批准。那个从 2023 年规划到现在的群聊，不必通知。",
-   "挑一个你念不出名字的地方，在飞机上学会说谢谢。",
-   "选靠窗的位子。每飞一小时，就少回一封信。"
+  "maybe": [
+   "羊看过你的愿望了，想再看一份计划。烂计划也行。",
+   "有可能。烦的是，它从某个星期二开始，而且长得很像工作。",
+   "星星保持中立，你的群聊可不会。告诉他们，剩下的交给面子。",
+   "好消息：命盘里没有东西挡着你。坏消息：同上。",
+   "羊很固执，这点可以借来用。吃掉说明书那段就不用学了。",
+   "这件事九成靠到场，剩下一成是告诉大家你到场了。",
+   "前景尚可。关掉另外四十个标签页会更好。",
+   "请个朋友星期五来查岗，挑最烦人的那个。"
   ],
-  "career": [
-   "先把最无聊的部分自动化，然后装作很忙。",
-   "星期四去开口。到了星期五，大家都希望你开心下班。",
-   "说完“我再跟进”，然后真的去跟进。没有人会有心理准备。",
-   "有希望。先把文件名里的“最终版七”改掉。",
-   "这周推掉一场会议。不会有人发现，这就说明了一些事。"
-  ],
-  "marriage": [
-   "告诉你阿姨。她的名单从 2019 年就准备好了。",
-   "好愿望。先找一个会跟你在不该笑的时候一起笑的人。",
-   "批准。先当那个主动回消息的人，这比你想的还稀有。",
-   "找一个吵架讲理、薯条肯分你的人。",
-   "有可能。朋友的饭局都答应吧，好的人都躲在那里。"
-  ],
-  "love": [
-   "命盘说，消息别再改了，直接挑一间酒吧。",
-   "机会很大。先把手机放下，人家才找得到你。",
-   "开口问吧。最糟的答案，也比你的草稿箱短。",
-   "羊看好你。点你真正想吃的。",
-   "穿那双好鞋，开场白就留在家里。"
+  "wait": [
+   "宇宙说，先试两次再来问。",
+   "第一步是什么，你早就知道。你只是希望是别的。",
+   "羊还在嚼这件事。",
+   "愿望对了，时间不对。等衣服洗完再来问。",
+   "这个愿望留着，比你的备选方案好。",
+   "先睡一觉，再做最小的那一步。",
+   "羊现在只希望你去喝杯水。",
+   "你想先做第五步。"
   ]
  },
- "fallback": [
-  "批准，就差你动一下手。通常也是卡在这一步。",
-  "羊看过你的愿望了，想再看一份计划。烂计划也行。",
-  "有可能。烦的是，它从某个星期二开始，而且长得很像工作。",
-  "好愿望。写进日历，它就变成威胁了。",
-  "星星保持中立，你的群聊可不会。告诉他们，剩下的交给面子。",
-  "精神上已核准，手续请自行办理。",
-  "会成，只是比你想的慢，表格也比你想的多。",
-  "宇宙说，先试两次再来问。",
-  "第一步是什么，你早就知道。你只是希望是别的。",
-  "好消息：命盘里没有东西挡着你。坏消息：同上。",
-  "二月先乱做一通。到了六月，大家会说你有天分。",
-  "羊很固执，这点可以借来用。吃掉说明书那段就不用学了。",
-  "合理。把标准放低，跨过去，再装作很惊讶。",
-  "这件事九成靠到场，剩下一成是告诉大家你到场了。",
-  "前景尚可。关掉另外四十个标签页会更好。"
- ]
+ "animals": [
+  "鼠",
+  "牛",
+  "虎",
+  "兔",
+  "龙",
+  "蛇",
+  "马",
+  "羊",
+  "猴",
+  "鸡",
+  "狗",
+  "猪"
+ ],
+ "reasons": {
+  "year": {
+   "pair": "{animal}与羊六合，今年最合拍。",
+   "ally": "{animal}与羊三合，是老盟友。",
+   "same": "羊年抽到羊签，热闹又友善。",
+   "none": "{animal}与羊相安无事。",
+   "bicker": "{animal}与羊相刑，爱斗嘴。",
+   "annoy": "{animal}与羊相害，互看不顺眼。",
+   "clash": "{animal}与羊相冲，方向相反。"
+  },
+  "day": {
+   "pair": "{animal}与你的日支{mine}六合。",
+   "ally": "{animal}与你的日支{mine}三合。",
+   "same": "{animal}正是你的日支。",
+   "none": "{animal}与你的日支{mine}相安无事。",
+   "bicker": "{animal}与你的日支{mine}相刑。",
+   "annoy": "{animal}与你的日支{mine}相害。",
+   "clash": "{animal}与你的日支{mine}相冲。"
+  },
+  "stem": {
+   "pair": "{element}与你的{me}相合。",
+   "clash": "{element}与你的{me}相冲。",
+   "feedsGood": "{element}生你的{me}，来得正好。",
+   "feedsBad": "你的{me}已经够旺，{element}又来生。",
+   "sameGood": "{element}来帮你的{me}一把。",
+   "sameBad": "{element}又来一份，你本来就够了。",
+   "outputGood": "{element}让你的{me}有地方发挥。",
+   "outputBad": "{element}有点耗你的{me}。",
+   "wealthGood": "你的{me}克得住{element}。",
+   "wealthBad": "{element}对你的{me}来说有点多。",
+   "controlGood": "{element}让你的{me}更上轨道。",
+   "controlBad": "{element}克住了你的{me}。"
+  }
+ },
+ "general": {
+  "love": {
+   "name": "感情",
+   "yes": [
+    "先回消息，有用。",
+    "已经有人注意到你了。",
+    "好听的话，说出口。"
+   ],
+   "maybe": [
+    "问点有意思的。",
+    "有温度，别急。",
+    "看是谁选餐厅。"
+   ],
+   "wait": [
+    "今晚先别传消息。",
+    "别找前任。真的别。",
+    "先把房间收一收。"
+   ]
+  },
+  "money": {
+   "name": "财运",
+   "yes": [
+    "翻翻大衣口袋。",
+    "有笔退款在路上。",
+    "适合卖掉闲置的东西。"
+   ],
+   "maybe": [
+    "平稳，无聊，很好。",
+    "进来，然后变成午餐。",
+    "退掉一个订阅。"
+   ],
+   "wait": [
+    "别投资表弟的新点子。",
+    "小票先留着。",
+    "先睡一觉，然后别买。"
+   ]
+  },
+  "work": {
+   "name": "工作",
+   "yes": [
+    "去开口，星期四不错。",
+    "同一个点子，大声一点。",
+    "大家看到了，表现正常。"
+   ],
+   "maybe": [
+    "很忙，多半在回信。",
+    "先做最无聊的那件。",
+    "少开会，多吃点心。"
+   ],
+   "wait": [
+    "别按“回复全部”。",
+    "让别人去修。",
+    "长篇大论先留着。"
+   ]
+  },
+  "travel": {
+   "name": "出行",
+   "yes": [
+    "去吧，行李减半。",
+    "永远选靠窗。",
+    "周末的邀约，答应。"
+   ],
+   "maybe": [
+    "短途，吃好一点。",
+    "先看护照到期日。",
+    "先定日期，再谈风景。"
+   ],
+   "wait": [
+    "会堵车，早点出门。",
+    "在家叫碗面。",
+    "上次的行李先拆完。"
+   ]
+  },
+  "lost": {
+   "name": "失物",
+   "yes": [
+    "在车子座位底下。",
+    "在另一个包里。",
+    "有人帮你收着。"
+   ],
+   "maybe": [
+    "在很重的东西后面。",
+    "问上一个见到的朋友。",
+    "就在你找过的地方。"
+   ],
+   "wait": [
+    "买新的，旧的就会出现。",
+    "沙发已经收编了。",
+    "随它去吧。"
+   ]
+  },
+  "moving": {
+   "name": "搬家",
+   "yes": [
+    "采光好，邻居也好。",
+    "下一间有大衣柜。",
+    "看两次，就它了。"
+   ],
+   "maybe": [
+    "先挪沙发就好。",
+    "先量门的宽度。",
+    "等春天再说。"
+   ],
+   "wait": [
+    "别搬，你才刚拆完箱。",
+    "书太多了，不行。",
+    "楼梯不同意。"
+   ]
+  },
+  "pets": {
+   "name": "宠物",
+   "yes": [
+    "它认可你。",
+    "一起多睡一会儿。",
+    "猫准了。"
+   ],
+   "maybe": [
+    "再给一份零食也行。",
+    "它知道今天要看医生。",
+    "太安静了，去看看。"
+   ],
+   "wait": [
+    "好鞋先藏起来。",
+    "它看到行李箱了。",
+    "不行，别再养第二只。"
+   ]
+  },
+  "visitors": {
+   "name": "访客",
+   "yes": [
+    "好伴要来，多摆椅子。",
+    "老朋友会出现。",
+    "他们会带甜点。"
+   ],
+   "maybe": [
+    "难得准时。",
+    "会再多喝一杯茶。",
+    "大概是谁的表哥。"
+   ],
+   "wait": [
+    "会迟到，你先吃。",
+    "他们忘了，原谅他们。",
+    "假装不在家。"
+   ]
+  }
+ }
 },
 };
 
 // ---------- language ----------
 
 let lang = 'en';
-const t = (key, value) => TEXT[lang].ui[key].replace(/\{\w+\}/, () => value);
+const fillIn = (text, values) => text.replace(/\{(\w+)\}/g, (_, k) => values[k]);
+const t = (key, values) => fillIn(TEXT[lang].ui[key], values || {});
 /** English keeps its lines in the two tables. The other languages carry their own. */
 const reading = (stem) => (TEXT[lang].matrix || MATRIX)[stem];
 
@@ -1021,19 +1810,86 @@ function languageOf(tag) {
 
 const STEMS = '甲乙丙丁戊己庚辛壬癸';
 
-/** Day Master for a calendar date. The 60-day cycle never skips, so this is
- *  plain counting; tests/page.test.js checks every day of 1900 to 2100 against
- *  lunar-javascript. */
-function dayMaster(date) {
-  const n = (Date.parse(`${date}T00:00:00Z`) / 86400000 - 10957 + 54) % 10;
-  return STEMS[(n + 10) % 10];
+/** The day's place in the 60-day cycle, from 0 (甲子). The cycle never skips, so
+ *  this is plain counting; tests/page.test.js checks every day of 1900 to 2100
+ *  against lunar-javascript. */
+const dayPillar = (date) => (((Date.parse(`${date}T00:00:00Z`) / 86400000 - 10957 + 54) % 60) + 60) % 60;
+const dayMaster = (date) => STEMS[dayPillar(date) % 10];
+
+/** The month branch, from 0 (子). BaZi months turn when the sun passes every 30
+ *  degrees, not on the 1st, so this works out where the sun was at noon in China. */
+function monthBranch(date) {
+  const d = Date.parse(`${date}T04:00:00Z`) / 86400000 - 10957.5; // days since noon on 1 January 2000
+  const g = (357.529 + 0.98560028 * d) * Math.PI / 180;
+  const sun = 280.459 + 0.98564736 * d + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g);
+  return (((Math.floor((sun + 45) / 30) + 2) % 12) + 12) % 12; // 315 degrees opens 寅
+}
+const BRANCH_ELEMENT = [4, 2, 0, 0, 2, 1, 1, 2, 3, 3, 2, 4]; // wood 0, fire 1, earth 2, metal 3, water 4
+/** Strong when the birth month's element is the Day Master's own, or feeds it (得令). */
+const isStrong = (date) => ['same', 'feeds'].includes(element(BRANCH_ELEMENT[monthBranch(date)] * 2, dayPillar(date) % 10));
+
+// ---------- the sixty sticks ----------
+// Many temples use sixty sticks, one for each stem and branch pair (甲子 to 癸亥).
+// Each is read the BaZi way: its stem against the Day Master, and its animal
+// against the Goat year and the animal of the birth day. A strong Day Master
+// does well with work to do, and a weak one with help.
+
+const BRANCHES = '子丑寅卯辰巳午未申酉戌亥';
+const GOAT = 7;
+
+/** How two animals get on. The first that fits wins. */
+function animals(a, b) {
+  const either = (list) => list.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
+  if (a === b) return 'same';
+  if ((a + b) % 12 === 1) return 'pair'; // 六合
+  if ((a - b + 12) % 12 === 6) return 'clash'; // 六沖
+  if ((a - b + 12) % 4 === 0) return 'ally'; // 三合
+  if ((a + b) % 12 === 7) return 'annoy'; // 六害
+  return either([[1, 10], [10, 7], [0, 3]]) ? 'bicker' : 'none'; // 相刑
+}
+/** What the stick's element does to the Day Master's. */
+const element = (stick, me) => ['same', 'feeds', 'control', 'wealth', 'output'][(Math.floor(me / 2) - Math.floor(stick / 2) + 5) % 5];
+function stems(stick, me) {
+  if ((stick + 5) % 10 === me) return 'pair'; // 天干五合
+  if (Math.abs(stick - me) === 6) return 'clash'; // 天干相沖
+  return element(stick, me);
+}
+const SCORE = { pair: 2, ally: 1, same: 0, none: 0, bicker: -1, annoy: -1, clash: -2 };
+const HELP = ['feeds', 'same'];
+const stemScore = (how, strong) => (how === 'pair' || how === 'clash' ? SCORE[how] : HELP.includes(how) === strong ? -1 : 1);
+
+function readStick(stick, day, strong) {
+  const how = { year: animals(stick % 12, GOAT), day: animals(stick % 12, day % 12), stem: stems(stick % 10, day % 10) };
+  const score = { year: SCORE[how.year], day: SCORE[how.day], stem: stemScore(how.stem, strong) };
+  const total = score.year + score.day + score.stem;
+  const grade = total >= 1 ? 'yes' : total <= -2 ? 'wait' : 'maybe';
+  // The reason shown is the one that weighed most. For a maybe, the calmest one.
+  const weight = (k) => ({ yes: score[k], maybe: -Math.abs(score[k]), wait: -score[k] })[grade];
+  const reason = ['year', 'day', 'stem'].reduce((best, k) => (weight(k) > weight(best) ? k : best));
+  const why = reason === 'stem' && !(how.stem in SCORE && how.stem !== 'same') ? `${how.stem}${score.stem > 0 ? 'Good' : 'Bad'}` : how[reason];
+  return { grade, reason, why };
 }
 
-/** The pile of lines a wish belongs to, in the page's language. */
-function pileFor(id) {
+// The rest of a temple slip: a word on each part of life. Love is read from the
+// animal of the birth day, money and work from the stems, the others from the year.
+// Each pair is for a strong Day Master, then a weak one.
+const MONEY = { wealth: ['yes', 'maybe'], output: ['yes', 'wait'], feeds: ['maybe', 'maybe'], control: ['maybe', 'wait'], same: ['wait', 'yes'] };
+const WORK = { control: ['yes', 'wait'], feeds: ['maybe', 'yes'], wealth: ['yes', 'maybe'], same: ['wait', 'maybe'], output: ['maybe', 'wait'] };
+const EXTRAS = ['travel', 'lost', 'moving', 'pets', 'visitors'];
+const bySign = (n) => (n > 0 ? 'yes' : n < 0 ? 'wait' : 'maybe');
+function gradeFor(topic, stick, day, strong) {
+  if (topic === 'love') return bySign(SCORE[animals(stick % 12, day % 12)]);
+  if (topic === 'money') return MONEY[element(stick % 10, day % 10)][strong ? 0 : 1];
+  if (topic === 'work') return WORK[element(stick % 10, day % 10)][strong ? 0 : 1];
+  return bySign(SCORE[animals(stick % 12, GOAT)]);
+}
+
+/** The pile of lines for a wish, in the page's language. Serious ones hold a single line. */
+function pileFor(id, grade) {
   const words = TEXT[lang];
-  if (id === 'fallback') return words.fallback || WISHES.fallback;
-  return [].concat((words.verdicts || {})[id] || WISHES.buckets.find((b) => b.id === id).verdict);
+  const pile = id === 'fallback' ? words.fallback || WISHES.fallback
+    : (words.verdicts || {})[id] || WISHES.buckets.find((b) => b.id === id).verdict;
+  return typeof pile === 'string' ? [pile] : pile[grade];
 }
 function bucketFor(wish) {
   const text = wish.trim().toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, ' ');
@@ -1047,16 +1903,20 @@ function luck(n, before) {
   return others[Math.floor(Math.random() * others.length)];
 }
 
-/** One pull, kept as numbers so it reads the same in every language. The birthday
- *  sets the Day Master and the wish sets the pile. Luck picks the lines. */
+/** One pull, kept as numbers so it reads the same in every language. Luck picks
+ *  the stick, BaZi says how it stands, and luck picks among the lines that fit. */
 function pull(date, wish, before) {
-  const stem = dayMaster(date);
-  const bucket = bucketFor(wish);
   const was = before || {};
-  return { date, wish: wish.trim().replace(/\s+/g, ' '), stem, bucket,
-    vibe: luck(MATRIX[stem].vibe.length, was.stem === stem ? was.vibe : -1),
-    move: luck(STEMS.length, was.move),
-    line: luck(pileFor(bucket).length, was.bucket === bucket ? was.line : -1) };
+  const day = dayPillar(date);
+  const bucket = bucketFor(wish);
+  const stick = luck(60, was.stick);
+  const strong = isStrong(date);
+  const { grade } = readStick(stick, day, strong);
+  const extra = luck(EXTRAS.length, was.extra);
+  return { date, wish: wish.trim().replace(/\s+/g, ' '), day, strong, bucket, stick, extra,
+    vibe: luck(MATRIX[STEMS[day % 10]].vibe.length, was.day === day ? was.vibe : -1),
+    line: luck(pileFor(bucket, grade).length, was.bucket === bucket ? was.line : -1),
+    small: [0, 1, 2, 3].map((i) => luck(3, was.small && was.small[i])) };
 }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -1092,11 +1952,25 @@ function calendarFile(date, now, id) {
 
 /** A pull in words, in the page's language. */
 function read(p) {
-  const m = reading(p.stem);
-  const b = WISHES.buckets.find((x) => x.id === p.bucket) || { luck: WISHES.fallback_luck };
-  return { pull: p, date: p.date, wish: p.wish, born: monthDay(p.date), master: MATRIX[p.stem].day_master,
-    who: t('who', m.day_master), tag: m.element_note, image: t('image', m.image), vibe: m.vibe[p.vibe], move: reading(STEMS[p.move]).green_light,
-    verdict: { text: pileFor(p.bucket)[p.line], tone: b.tone || 'dry', grade: b.luck ? t(b.luck[p.line]) : '' } };
+  const words = TEXT[lang];
+  const stem = STEMS[p.day % 10];
+  const m = reading(stem);
+  const stickStem = STEMS[p.stick % 10];
+  const { grade, reason, why: key } = readStick(p.stick, p.day, p.strong);
+  const animal = words.animals[p.stick % 12];
+  const name = words.elements ? `${words.elements[Math.floor((p.stick % 10) / 2)]} ${animal}` : `${stickStem}${BRANCHES[p.stick % 12]}${animal}`;
+  const why = fillIn(words.reasons[reason][key], { animal, mine: words.animals[p.day % 12],
+    element: words.elements ? words.elements[Math.floor((p.stick % 10) / 2)] : reading(stickStem).day_master,
+    me: words.elements ? words.elements[Math.floor((p.day % 10) / 2)] : m.day_master });
+  const tone = (WISHES.buckets.find((b) => b.id === p.bucket) || {}).tone || 'dry';
+  return { pull: p, date: p.date, wish: p.wish, born: monthDay(p.date), master: MATRIX[stem].day_master,
+    who: t('who', { master: m.day_master }), tag: m.element_note, image: t('image', { image: m.image }), vibe: m.vibe[p.vibe],
+    // A serious wish gets no jokes beside it.
+    general: tone !== 'dry' ? [] : ['love', 'money', 'work', EXTRAS[p.extra]].map((topic, i) => {
+      const g = words.general[topic];
+      return [g.name, g[gradeFor(topic, p.stick, p.day, p.strong)][p.small[i]]];
+    }).concat([[t('green'), reading(stickStem).green_light]]),
+    verdict: { text: pileFor(p.bucket, grade)[p.line], tone, grade: tone === 'dry' ? t('stick', { n: p.stick + 1, name, grade: t(grade) }) : '', why: tone === 'dry' ? why : '' } };
 }
 
 // ---------- page ----------
@@ -1181,7 +2055,7 @@ function list() {
     const who = document.createElement('b');
     who.textContent = `${localDay(p.born)} · ${localMaster(p.master)}`;
     text.append(who);
-    if (p.wish) { const w = document.createElement('p'); w.textContent = t('quote', p.wish); text.append(w); }
+    if (p.wish) { const w = document.createElement('p'); w.textContent = t('quote', { wish: p.wish }); text.append(w); }
     const del = document.createElement('button');
     del.type = 'button';
     del.className = 'text';
@@ -1230,9 +2104,16 @@ $('cal').addEventListener('click', () => {
 
 function fill(f) {
   $('born').textContent = localDay(f.born);
-  for (const id of ['who', 'tag', 'image', 'vibe', 'move']) $(id).textContent = f[id];
-  $('asked').textContent = t('asked', f.wish);
+  for (const id of ['who', 'tag', 'image', 'vibe']) $(id).textContent = f[id];
+  $('general').parentElement.hidden = !f.general.length;
+  $('general').replaceChildren(...f.general.flatMap((pair) => pair.map((text, i) => {
+    const el = document.createElement(i ? 'dd' : 'dt');
+    el.textContent = text;
+    return el;
+  })));
+  $('asked').textContent = t('asked', { wish: f.wish });
   $('grade').textContent = f.verdict.grade;
+  $('why').textContent = f.verdict.why;
   $('verdict').textContent = f.verdict.text;
 }
 
@@ -1424,13 +2305,17 @@ async function draw(f) {
   };
   const height = (text, weight, size, leading) => { font(weight, size); return settle(c, text, W).length * size * leading; };
 
-  const asked = t('asked', f.wish);
-  const grade = f.verdict.grade ? 60 : 0;
-  const answer = height(asked, 400, 36, 1.3) + 24 + grade + height(f.verdict.text, 700, 60, 1.2);
+  const asked = t('asked', { wish: f.wish });
+  const { grade, why, text } = f.verdict;
+  const answer = height(asked, 400, 34, 1.3) + (grade ? 12 + height(grade, 700, 42, 1.3) + height(why, 400, 34, 1.3) : 0) + 20 + height(text, 700, 56, 1.2);
   // Instagram covers roughly the top and bottom 250px, so words stay between.
-  const top = 1660 - answer - 70;
-  const words = 32 * 2 + height(f.who, 700, 66, 1.12) + height(f.tag, 400, 40, 1.3) + 47 + height(f.vibe, 400, 42, 1.36) + 47 + height(f.move, 700, 54, 1.18);
-  const art = top - words - 80; // where the goat ends and the words begin
+  const top = 1670 - answer - 66;
+  font(400, 36);
+  const column = Math.max(...f.general.map(([name]) => c.measureText(name).width)) + 28;
+  const row = ([, line]) => { font(400, 36); return settle(c, line, W - column); };
+  const words = 32 + height(f.who, 700, 54, 1.16) + height(f.tag, 400, 36, 1.3) + 22 + height(f.image, 400, 34, 1.35) + height(f.vibe, 400, 38, 1.34)
+    + (f.general.length ? 20 + 34 * 1.35 : 0) + f.general.reduce((sum, g) => sum + row(g).length * 47, 0);
+  const art = top - words - 72; // where the goat ends and the words begin
   const edge = (width) => { c.strokeStyle = color('gold'); c.lineWidth = width; c.stroke(); };
   const box = (fill, x, y, w, h) => { c.fillStyle = fill; c.beginPath(); c.rect(x, y, w, h); c.fill(); };
 
@@ -1451,20 +2336,29 @@ async function draw(f) {
     c.fillStyle = color('gold');
     c.fillText(localDay(f.born), L, art - 20);
   }
-  let y = block(f.who, 700, 66, 1.12, color('ink'), art + 40);
-  y = block(f.tag, 400, 40, 1.3, color('gold'), y) + 32;
-  y = block(f.image, 400, 36, 1.3, color('soft'), y);
-  y = block(f.vibe, 400, 42, 1.36, color('ink'), y) + 32;
-  y = block(t('green'), 400, 36, 1.3, color('soft'), y);
-  block(f.move, 700, 54, 1.18, color('ink'), y);
+  let y = block(f.who, 700, 54, 1.16, color('ink'), art + 32);
+  y = block(f.tag, 400, 36, 1.3, color('gold'), y) + 22;
+  y = block(f.image, 400, 34, 1.35, color('soft'), y);
+  y = block(f.vibe, 400, 38, 1.34, color('ink'), y) + 20;
+  if (f.general.length) y = block(t('general'), 400, 34, 1.35, color('soft'), y);
+  for (const g of f.general) {
+    const lines = row(g);
+    c.fillStyle = color('gold');
+    c.fillText(g[0], L, y + 32);
+    c.fillStyle = color('ink');
+    for (const line of lines) { c.fillText(line, L + column, y + 32); y += 47; }
+  }
 
   c.fillStyle = color('crimson');
   c.beginPath();
   c.moveTo(-4, top); c.lineTo(470, top); c.ellipse(540, top, 70, 40, 0, Math.PI, 0, true); c.lineTo(1084, top); c.lineTo(1084, 1924); c.lineTo(-4, 1924); c.closePath();
   c.fill(); edge(4);
-  y = block(asked, 400, 36, 1.3, '#fff', top + 70);
-  if (grade) block(f.verdict.grade, 700, 44, 1.3, '#ffe9bd', y + 16);
-  block(f.verdict.text, 700, 60, 1.2, '#fff', y + 24 + grade);
+  y = block(asked, 400, 34, 1.3, '#fff', top + 66);
+  if (grade) {
+    y = block(grade, 700, 42, 1.3, '#ffe9bd', y + 12);
+    y = block(why, 400, 34, 1.3, '#ffe9bd', y);
+  }
+  block(text, 700, 56, 1.2, '#fff', y + 20);
   return new Promise((done) => canvas.toBlob(done, 'image/png'));
 }
 
