@@ -24,6 +24,7 @@
     "quote": "“{wish}”",
     "again": "Try Another Wish",
     "save": "Save Card",
+    "clip": "Save Clip",
     "calendar": "Add birthday to calendar",
     "show": "Show birthday",
     "private": "Saved on this phone only. Nothing is sent anywhere.",
@@ -34,6 +35,10 @@
     "sure": "Tap again to delete",
     "saver": "Save your card",
     "hold": "Press and hold the picture to save it.",
+    "making": "Making your clip. It takes about ten seconds.",
+    "made": "Your clip is ready.",
+    "share": "Share clip",
+    "failed": "This browser couldn't make the clip. Save Card still works.",
     "shot": "Your 2027 forecast card",
     "download": "Download",
     "art": "A goat in gold foil, with curling horns, a sun, flames and clouds",
@@ -50,7 +55,8 @@
       "Open the mystery drawer"
     ],
     "general": "In general",
-    "stick": "Stick {n}, {name}: {grade}"
+    "stick": "Stick {n}, {name}: {grade}",
+    "drew": "Stick {n}, {name}"
   },
   "elements": [
     "Wood",

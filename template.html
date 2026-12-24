@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <title>2027 Fire Goat forecast</title>
 <!-- connect-src falls back to 'none': the birthday and the wish cannot leave the phone. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data: blob:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data: blob:; media-src blob:">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="mobile-web-app-capable" content="yes">
@@ -123,11 +123,13 @@ button.switch{text-decoration:none;gap:8px}
 .switch i{width:40px;height:24px;padding:3px;border:1px solid var(--soft);display:block}
 .switch i::after{content:"";display:block;width:16px;height:16px;background:var(--soft);transition:transform .15s ease-out}
 .switch[aria-checked=true] i::after{transform:translateX(16px);background:var(--gold)}
+.acts:has(#film){grid-template-columns:1.4fr 1fr 1fr;gap:12px 8px}
+.acts:has(#film)>button{padding:0 4px;font-size:15px}
 .acts>:only-child,.crisis #again{grid-column:1/-1}
 .crisis .extras,.crisis .recent{display:none}
 
 #saver{position:fixed;inset:0;z-index:2;background:var(--ground);padding:18px 24px;display:flex;flex-direction:column;align-items:center;gap:14px}
-#saver img{flex:1;min-height:0;max-width:100%;object-fit:contain;-webkit-touch-callout:default}
+#saver :is(img,canvas,video){flex:1;min-height:0;max-width:100%;object-fit:contain;-webkit-touch-callout:default}
 #saver .acts{width:100%;max-width:382px}
 @media (min-height:920px){.year{gap:16px}.year p{font-size:18px}dl{font-size:17px}.verdict{font-size:25px}.card>div{padding:14px 18px}}
 #log{position:fixed;inset:0;z-index:2;background:var(--ground);padding:22px 24px;display:flex;flex-direction:column;max-width:430px;margin:0 auto}
@@ -226,6 +228,7 @@ button.switch{text-decoration:none;gap:8px}
   <div class="acts">
     <button type="button" id="again" data-t="again"></button>
     <button type="button" id="save" data-t="save"></button>
+    <button type="button" id="film" data-t="clip"></button>
     <div class="extras">
       <button type="button" class="text" id="cal" data-t="calendar"></button>
       <button type="button" class="text switch" id="show" role="switch" aria-checked="true"><span data-t="show"></span><i></i></button>
@@ -242,9 +245,11 @@ button.switch{text-decoration:none;gap:8px}
 </div>
 
 <div id="saver" role="dialog" aria-modal="true" data-label="saver" hidden>
-  <p data-t="hold"></p>
+  <p id="said" role="status"></p>
   <img id="shot" data-alt="shot">
-  <div class="acts"><button type="button" id="close" data-t="back"></button><a class="btn" id="file" download="fire-goat-2027.png" data-t="download"></a></div>
+  <canvas id="reel" width="720" height="1280" hidden></canvas>
+  <video id="clip" playsinline muted loop controls hidden></video>
+  <div class="acts"><button type="button" id="close" data-t="back"></button><a class="btn" id="file" download="fire-goat-2027.png" data-t="download"></a><button type="button" id="share" data-t="share" hidden></button></div>
 </div>
 
 <script>
@@ -435,7 +440,7 @@ function read(p) {
       const g = words.general[topic];
       return [g.name, g[gradeFor(topic, p.stick, p.day, p.strong)][p.small[i]]];
     }).concat([[t('green'), reading(stickStem).green_light]]),
-    verdict: { text: pileFor(p.bucket, grade)[p.line], tone, grade: tone === 'dry' ? t('stick', { n: p.stick + 1, name, grade: t(grade) }) : '', why: tone === 'dry' ? why : '' } };
+    verdict: { stick: t('drew', { n: p.stick + 1, name }), text: pileFor(p.bucket, grade)[p.line], tone, grade: tone === 'dry' ? t('stick', { n: p.stick + 1, name, grade: t(grade) }) : '', why: tone === 'dry' ? why : '' } };
 }
 
 // ---------- page ----------
@@ -589,6 +594,7 @@ function show(f) {
   $('reveal').className = `${f.verdict.tone} ${f.master === lastWho ? 'next' : 'first'}`;
   lastWho = f.verdict.tone === 'dry' ? f.master : '';
   $('save').hidden = f.verdict.tone === 'crisis';
+  $('film').hidden = f.verdict.tone !== 'dry' || !CLIP;
   $('ask').hidden = true;
   $('shake').hidden = true;
   $('reveal').hidden = false;
@@ -751,7 +757,8 @@ function settle(c, text, width) {
   return same.find((l) => l.slice(0, -1).every((line) => CLOSE.includes(line.slice(-1)))) || same.find(long) || lines;
 }
 
-async function draw(f) {
+/** The whole card on a canvas. A clip needs it without the answer too. */
+async function paint(f, answered = true) {
   await Promise.all(['400 40px Board', '700 40px Board'].map((s) => document.fonts.load(s)));
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
@@ -823,20 +830,173 @@ async function draw(f) {
     y = block(grade, 700, 42, 1.3, '#ffe9bd', y + 12);
     y = block(why, 400, 34, 1.3, '#ffe9bd', y);
   }
-  block(text, 700, 56, 1.2, '#fff', y + 20);
-  return new Promise((done) => canvas.toBlob(done, 'image/png'));
+  if (answered) block(text, 700, 56, 1.2, '#fff', y + 20);
+  return canvas;
+}
+const draw = async (f) => { const canvas = await paint(f); return new Promise((done) => canvas.toBlob(done, 'image/png')); };
+
+// ---------- the clip: the shake, the stick, the card, filmed on this phone ----------
+
+const CLIP = window.MediaRecorder && HTMLCanvasElement.prototype.captureStream
+  && ['video/mp4;codecs=avc1.42E01F', 'video/mp4', 'video/webm'].find((type) => MediaRecorder.isTypeSupported(type));
+
+/** Draws the page's own cup, shape by shape, `shake` from 0 to 1 and the lucky stick `lift` high. */
+function drawCup(c, time, shake, lift) {
+  const shape = (el) => {
+    const n = (name) => Number(el.getAttribute(name));
+    const p = new Path2D(el.getAttribute('d') || undefined);
+    if (el.tagName === 'rect') p.rect(n('x'), n('y'), n('width'), n('height'));
+    if (el.tagName === 'ellipse') p.ellipse(n('cx'), n('cy'), n('rx'), n('ry'), 0, 0, 7);
+    if (el.getAttribute('fill') !== 'none') { c.fillStyle = el.getAttribute('fill'); c.fill(p); }
+    c.strokeStyle = el.getAttribute('stroke'); c.lineWidth = n('stroke-width') || 1; c.stroke(p);
+  };
+  c.save();
+  c.translate(150, 440); c.rotate(Math.sin(time * 26) * 0.13 * shake); c.translate(-150, -440);
+  let i = 0;
+  for (const el of $('cup').children) {
+    if (el.tagName === 'image') { c.drawImage(document.querySelector('.art img'), 80, 272, 140, 153); continue; }
+    if (el.tagName !== 'g') { shape(el); continue; }
+    const [x, y, turn] = el.getAttribute('transform').match(/-?[\d.]+/g).map(Number);
+    const stick = el.firstElementChild;
+    c.save();
+    c.translate(x, y); c.rotate(turn * Math.PI / 180);
+    c.translate(0, -(stick.id === 'lucky' ? lift : 0) - Math.abs(Math.sin(time * 22 + i * 1.9)) * 24 * shake);
+    for (const part of stick.children) shape(part);
+    c.restore();
+    i += 1;
+  }
+  c.restore();
+}
+
+const SECONDS = 10;
+/** How far `time` is between two moments, eased at both ends. */
+const span = (time, from, to) => { const x = Math.min(Math.max((time - from) / (to - from), 0), 1); return x * x * (3 - 2 * x); };
+
+/** One frame of the clip, drawn in the card's own 1080 by 1920. */
+function frame(c, f, closed, open, time) {
+  const css = getComputedStyle(document.documentElement);
+  const color = (name) => css.getPropertyValue(`--${name}`).trim();
+  c.setTransform(c.canvas.width / 1080, 0, 0, c.canvas.width / 1080, 0, 0);
+  if (time < 3.9) {
+    c.fillStyle = color('ground');
+    c.fillRect(0, 0, 1080, 1920);
+    c.textAlign = 'center';
+    const say = (text, weight, size, fill, y) => {
+      c.font = `${weight} ${size}px Board, ${css.getPropertyValue('--han')}, system-ui, sans-serif`;
+      c.fillStyle = fill;
+      for (const line of settle(c, text, 860)) { c.fillText(line, 540, y); y += size * 1.25; }
+      return y;
+    };
+    const next = say(t('badge'), 400, 40, color('gold'), 300);
+    const popped = span(time, 2.3, 2.7);
+    c.globalAlpha = 1 - popped;
+    say(t('quote', { wish: f.wish }), 700, 68, color('ink'), next + 50);
+    c.globalAlpha = popped;
+    say(f.verdict.stick, 700, 68, color('gold'), next + 50);
+    c.globalAlpha = 1;
+    c.textAlign = 'left';
+    c.save();
+    c.translate(540 - 150 * 2.4, 690); c.scale(2.4, 2.4);
+    const shake = time < 0.4 ? 0 : (1 - span(time, 1.9, 2.3)) * (0.55 + 0.45 * Math.sin(time * 5) ** 2);
+    drawCup(c, time, shake, span(time, 0.5, 2.3) * 60 + popped * 85);
+    c.restore();
+  } else {
+    c.drawImage(closed, 0, 0);
+    c.globalAlpha = span(time, 5.6, 5.9);
+    if (c.globalAlpha) c.drawImage(open, 0, 0);
+    c.globalAlpha = 1;
+  }
+  // The red envelope comes up over the cup, then drops away from the card.
+  const up = span(time, 3.4, 3.9) - span(time, 4.1, 4.7);
+  if (up > 0) {
+    const y = 1920 - 1924 * up;
+    c.fillStyle = color('crimson'); c.fillRect(0, y, 1080, 1930);
+    c.fillStyle = color('gold'); c.fillRect(0, y, 1080, 5);
+  }
+}
+
+let filming = null;
+async function film(f) {
+  const job = filming = {};
+  openSaver('making');
+  $('reel').hidden = false;
+  const c = $('reel').getContext('2d');
+  try {
+    const [closed, open] = [await paint(f, false), await paint(f)];
+    if (filming !== job) return;
+    frame(c, f, closed, open, 0);
+    const recorder = new MediaRecorder($('reel').captureStream(30), { mimeType: CLIP, videoBitsPerSecond: 6e6 });
+    const parts = [];
+    recorder.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
+    const stopped = new Promise((done, fail) => { recorder.onstop = done; recorder.onerror = (e) => fail(e.error); });
+    recorder.start(1000);
+    const start = performance.now();
+    await new Promise((done) => {
+      const step = () => {
+        const time = (performance.now() - start) / 1000;
+        frame(c, f, closed, open, time);
+        if (time < SECONDS && filming === job) requestAnimationFrame(step); else done();
+      };
+      step();
+    });
+    recorder.stop();
+    await stopped;
+    recorder.stream.getTracks().forEach((track) => track.stop());
+    if (filming !== job) return;
+    const type = CLIP.split(';')[0];
+    const file = new File(parts, `fire-goat-2027.${type.slice(6)}`, { type });
+    if (!file.size) throw new Error('empty clip');
+    showClip(file);
+  } catch {
+    if (filming !== job) return;
+    $('reel').hidden = true;
+    $('said').textContent = t('failed');
+  }
 }
 
 let shotUrl = '';
-function openSaver(blob) {
+let clip = null;
+const canShare = (files) => matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files });
+function openSaver(said) {
   URL.revokeObjectURL(shotUrl);
-  shotUrl = URL.createObjectURL(blob);
-  $('shot').src = shotUrl;
-  $('file').href = shotUrl;
+  for (const id of ['shot', 'reel', 'clip', 'file', 'share']) $(id).hidden = true;
+  $('said').textContent = t(said);
   $('saver').hidden = false;
   $('close').focus();
 }
-function closeSaver() { $('saver').hidden = true; $('save').focus(); }
+function offer(file) {
+  shotUrl = URL.createObjectURL(file);
+  $('file').href = shotUrl;
+  $('file').download = file.name;
+  $('file').hidden = false;
+}
+function showPicture(blob) {
+  openSaver('hold');
+  offer(new File([blob], 'fire-goat-2027.png', { type: 'image/png' }));
+  $('shot').src = shotUrl;
+  $('shot').hidden = false;
+}
+function showClip(file) {
+  openSaver('made');
+  clip = file;
+  offer(file);
+  $('clip').src = shotUrl;
+  $('clip').hidden = false;
+  $('clip').play().catch(() => { /* the controls are there */ });
+  // Sharing has to come from a fresh tap, so the clip gets its own button.
+  if (canShare([file])) { $('share').hidden = false; $('file').hidden = true; $('share').focus(); }
+}
+function closeSaver() {
+  filming = clip = null;
+  $('clip').pause();
+  $('clip').removeAttribute('src');
+  $('saver').hidden = true;
+  $('save').focus();
+}
+$('film').addEventListener('click', () => film(current));
+$('share').addEventListener('click', async () => {
+  try { await navigator.share({ files: [clip] }); } catch (e) { if (e.name !== 'AbortError') { $('share').hidden = true; $('file').hidden = false; } }
+});
 
 $('save').addEventListener('click', async () => {
   const f = current;
@@ -844,10 +1004,10 @@ $('save').addEventListener('click', async () => {
   if (current !== f) return;
   const files = [new File([blob], 'fire-goat-2027.png', { type: 'image/png' })];
   // A phone's share sheet has Save Image and Instagram in it. Elsewhere, or if refused, show the picture.
-  if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files })) {
+  if (canShare(files)) {
     try { await navigator.share({ files }); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
-  openSaver(blob);
+  showPicture(blob);
 });
 $('close').addEventListener('click', closeSaver);
 document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (!$('saver').hidden) closeSaver(); else if (!$('log').hidden) closeLog(); });

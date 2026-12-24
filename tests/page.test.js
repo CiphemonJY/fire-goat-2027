@@ -241,6 +241,12 @@ test('all ten Day Masters and five wishes render in three languages without an e
       for (let i = 0; i < 6; i += 1) $('tap').click();
       for (let i = 0; i < 60 && $('reveal').hidden; i += 1) await new Promise((r) => setTimeout(r, 50));
       if ($('reveal').hidden || !$('shake').hidden || $('verdict').textContent !== last.verdict.text || !Object.values(TEXT[lang].fallback || WISHES.fallback).flat().includes(last.verdict.text)) log.push('no card after the cup');
+      // A few moments of the clip, drawn without waiting for a recording.
+      const f = read(pull('2000-01-01', 'Learn to surf'));
+      const looks = new Set();
+      const layers = [await paint(f, false), await paint(f)];
+      for (const time of [0, 1, 2.6, 4, 5, 9]) { frame($('reel').getContext('2d'), f, ...layers, time); looks.add($('reel').toDataURL('image/jpeg', 0.3)); }
+      if (looks.size !== 6) log.push('clip frames ' + looks.size);
       const png = await draw(read(pull('2000-01-01', 'Win the lottery')));
       if (!png || png.size < 10000) log.push('no picture');
     } catch (e) { log.push(String(e)); }

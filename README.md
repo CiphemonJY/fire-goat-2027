@@ -20,6 +20,7 @@ Those add up to yes, maybe or not yet, and the card gives the reason. This is a 
 
 - **It's for fun.** It doesn't predict anything about your health, money or future.
 - **It stays on your phone.** The page makes no network calls. Recent pulls are kept on that phone, without the birth year, until you delete them.
+- **Save Clip** films a ten-second video of the shake and the card, right on the phone.
 - **No AI at runtime.** Every line is already in the page. Luck picks the stick and BaZi reads it.
 - **English, 繁體中文 and 简体中文.** It starts in your phone's language and remembers if you switch.
 - **Serious wishes aren't a joke.** A wish about illness, loss or harm always gets a kind line, never a random one.
