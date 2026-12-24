@@ -105,13 +105,19 @@ test('all ten Day Masters and five wishes render without an error', { skip: chro
     const log = window.problems; let shown = 0;
     try {
       for (const d of ${JSON.stringify(DATES)}) for (const w of ${JSON.stringify(SAMPLES)}) {
-        $('birthday').value = d; $('wish').value = w; $('ask').requestSubmit();
+        $('birthday').value = d; $('wish').value = w; $('ask').requestSubmit(); if (!$('shake').hidden) { shaking = null; show(forecast(d, w)); }
         const f = forecast(d, w);
         for (const [id, text] of [['who', f.who], ['tag', f.tag], ['vibe', f.vibe], ['move', f.move], ['verdict', f.verdict.text]])
           if (!text || $(id).textContent !== text || !$(id).offsetHeight) log.push(id + ' ' + d + ' ' + w);
         shown += 1; $('again').click();
         if ($('birthday').value !== d || $('wish').value !== '') log.push('reset ' + d);
       }
+      // The whole way through, tapping the cup as someone who can't shake the phone would.
+      lastWho = ''; $('wish').value = 'Learn to surf'; $('ask').requestSubmit();
+      if ($('shake').hidden) log.push('no cup');
+      for (let i = 0; i < 4; i += 1) $('tap').click();
+      for (let i = 0; i < 60 && $('reveal').hidden; i += 1) await new Promise((r) => setTimeout(r, 50));
+      if ($('reveal').hidden || !$('shake').hidden || $('verdict').textContent !== forecast($('birthday').value, 'Learn to surf').verdict.text) log.push('no card after the cup');
       const png = await draw(forecast('2000-01-01', 'Win the lottery'));
       if (!png || png.size < 10000) log.push('no picture');
     } catch (e) { log.push(String(e)); }

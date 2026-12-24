@@ -4,6 +4,8 @@ Your birthday, one wish, and a straight answer from the Year of the Fire Goat, w
 
 **[Pull your forecast](https://ciphemonjy.github.io/fire-goat-2027/)**
 
+Type a birthday and a wish, then shake your phone like a cup of fortune sticks until one pops out, or tap the cup. Your card slides out of a red envelope.
+
 Your birthday gives your Day Master, one of ten in a BaZi birth chart. The card says how it gets along with 2027, hands you one lucky move, and reviews your wish.
 
 - **It's for fun.** It doesn't predict anything about your health, money or future.
@@ -22,5 +24,7 @@ npm test
 ```
 
 Checked against [lunar-javascript](https://github.com/6tail/lunar-javascript) (MIT). Fonts: Zen Kaku Gothic New (SIL OFL). Code: MIT.
+
+The gold goat is original art, drawn with the Z-Image-Turbo image model.
 
 Made by [CiphemonJY](https://github.com/CiphemonJY).

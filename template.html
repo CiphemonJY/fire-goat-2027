@@ -20,7 +20,7 @@
 @font-face{font-family:"Board";font-weight:700;src:url({{FONT_700}}) format("woff2")}
 /* Charcoal ground, paper ink, hairlines, square corners. Crimson and gold are
    for the new year. */
-:root{--ground:#1c1a17;--line:#454038;--ink:#f5f1e9;--soft:#b9b0a1;--crimson:#b3322a;--gold:#dcb66c;--art:{{ART_GROUND}};
+:root{--ground:#1c1a17;--line:#454038;--ink:#f5f1e9;--soft:#b9b0a1;--crimson:#a8241d;--gold:#dcb66c;--art:{{ART_GROUND}};
   --out:cubic-bezier(.05,.7,.1,1);--in:cubic-bezier(.3,0,.8,.15)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--ground);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
@@ -42,7 +42,9 @@ form{flex:1;display:flex;flex-direction:column}
 .body input::placeholder{color:#f0cfc0}
 .body .pick{color:#f0cfc0}
 .body .go{width:100%;background:var(--gold);border-color:var(--gold);color:#2b110d}
-.flap img,.banner img{display:block;width:100%;height:100%;object-fit:contain}
+.flap img,.banner svg{display:block;width:100%;height:100%;object-fit:contain}
+.flap img{padding:14px 0 20px}
+.banner svg{padding-top:8px}
 label{display:block;font-weight:700;margin-bottom:6px}
 .hint{color:var(--soft);font-weight:400;font-size:14px}
 .field{position:relative;margin-bottom:16px}
@@ -64,6 +66,14 @@ h1:focus{outline:0}
 .err{color:var(--gold);min-height:24px;font-size:15px;margin:-6px 0 6px}
 .foot{color:var(--soft);font-size:14px;margin-top:12px}
 
+#shake{flex:1;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+#shake .badge{align-self:flex-start}
+#shake h1{margin-top:12px;text-wrap:balance}
+#or{color:var(--soft);min-height:24px}
+#tap{position:relative;flex:1;width:100%;min-height:0;max-height:600px;padding:0;border:0}
+#tap:active{transform:none}
+#tap svg{position:absolute;inset:0;height:100%;width:100%;overflow:visible}
+#cup{transform-origin:150px 440px}
 #reveal{flex:1;display:flex;flex-direction:column;gap:14px}
 .stage{flex:1;position:relative;display:flex;flex-direction:column;margin:0 -8px;max-height:740px;overflow:hidden;overflow:clip;border-radius:0 0 6px 6px}
 .back{position:absolute;inset:56px 0 0;background:#7d1d17;border:1px solid var(--gold);border-radius:6px}
@@ -74,7 +84,6 @@ h1:focus{outline:0}
 .banner{position:relative}
 #born{position:absolute;left:0;bottom:0;padding:5px 12px 5px 18px;background:var(--ground);color:var(--gold);font-weight:700;font-size:17px}
 .front{position:absolute;inset:0;pointer-events:none;visibility:hidden}
-.front .flap{position:absolute;inset:0 0 auto;height:46%;transform-origin:top}
 .front .pocket{position:absolute;inset:0;background:var(--crimson);border:1px solid var(--gold);border-radius:6px}
 h1{font-size:25px;line-height:1.15;letter-spacing:-.015em}
 .tag{color:var(--gold);font-size:15px;margin-top:5px}
@@ -110,33 +119,31 @@ button.switch{text-decoration:none;gap:8px}
 #list{flex:1;overflow-y:auto;list-style:none;border-top:1px solid var(--line);margin-bottom:14px;overscroll-behavior:contain}
 #list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 #list b{font-size:18px}#list p{color:var(--soft);overflow-wrap:anywhere}
-@media (max-height:739px){.card .banner{flex-basis:64px;min-height:64px}.card>div{padding:10px 16px}#reveal{gap:12px}}
+@media (max-height:739px){.card .banner{flex-basis:64px;min-height:64px}.card>div{padding:8px 16px}#reveal{gap:10px}.year{gap:7px}.year p{font-size:16px}h1{font-size:23px}.answer{padding:16px 22px 12px}.verdict{font-size:21px;margin-top:3px}}
 @media (max-height:600px){.field{margin-bottom:10px}input,button{height:46px;min-height:46px}.err{min-height:0}}
 @media (min-width:600px){main{min-height:0;height:min(100vh,844px)}}
 
 /* The pull. Only transform and opacity move, so it stays smooth. A tap anywhere
-   skips to the end. First pull: the flap opens, the card slides
-   out, then the verdict comes last. A second wish
+   skips to the end. First pull: the card slides out of the
+   envelope, then the verdict comes last. A second wish
    on the same card replays only the wish and the verdict. */
 @keyframes there{from,to{visibility:visible}}
-@keyframes open{0%{transform:none;animation-timing-function:ease-in-out}30%{transform:scaleY(1.03);animation-timing-function:var(--in)}100%{transform:scaleY(0)}}
 @keyframes slip{to{transform:translateY(101%)}}
 @keyframes out{from{transform:translateY(72%)}}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 @keyframes land{from{opacity:0;transform:scale(1.12)}}
 @keyframes fade{from{opacity:0}}
 @keyframes ready{from{opacity:0;visibility:hidden}}
-.first .front{animation:there 1.25s}
-.first .front .flap{animation:open .5s .1s both}
-.first .front .pocket{animation:slip .5s .7s var(--in) both}
-.first .answer{animation:ready .01s 1.2s backwards}
-.first .card{animation:out .75s .5s var(--out) backwards}
-.first .head{animation:rise .35s .95s var(--out) backwards}
-.first #vibe{animation:rise .35s 1.3s var(--out) backwards}
-.first .year div{animation:rise .35s 1.5s var(--out) backwards}
-.first #asked{animation:fade .25s 1.8s backwards}
-.first .verdict{animation:land .4s 2.3s var(--out) backwards}
-.first .acts{animation:ready .25s 2.6s backwards}
+.first .front{animation:there .75s}
+.first .front .pocket{animation:slip .5s .25s var(--in) both}
+.first .answer{animation:ready .01s .75s backwards}
+.first .card{animation:out .75s .05s var(--out) backwards}
+.first .head{animation:rise .35s .5s var(--out) backwards}
+.first #vibe{animation:rise .35s .85s var(--out) backwards}
+.first .year div{animation:rise .35s 1.05s var(--out) backwards}
+.first #asked{animation:fade .25s 1.35s backwards}
+.first .verdict{animation:land .4s 1.85s var(--out) backwards}
+.first .acts{animation:ready .25s 2.15s backwards}
 .next #asked{animation:fade .2s backwards}
 .next .verdict{animation:land .35s .45s var(--out) backwards}
 .next .acts{animation:ready .2s .7s backwards}
@@ -173,12 +180,19 @@ button.switch{text-decoration:none;gap:8px}
   <p class="foot">Just for fun. Pulls are saved on this phone only.</p>
 </form>
 
+<section id="shake" hidden>
+  <p class="badge">2027 FIRE GOAT // LUCK FORECAST</p>
+  <h1 id="how" tabindex="-1">Think of your wish and shake</h1>
+  <button type="button" id="tap" aria-label="Shake the cup of fortune sticks"><svg viewBox="0 -40 300 500" aria-hidden="true"><g id="cup"><ellipse cx="150" cy="222" rx="92" ry="20" fill="#4d110d" stroke="#dcb66c" stroke-width="2"/><g transform="translate(88 188) rotate(-9)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(106 158) rotate(-5)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(123 176) rotate(-7)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(140 150) rotate(-2)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(176 164) rotate(4)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(193 182) rotate(8)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(210 170) rotate(10)"><g class="stick"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><g transform="translate(158 160) rotate(2)"><g class="stick" id="lucky"><rect x="-8" y="-90" width="16" height="330" rx="5" fill="#e6c88f" stroke="#8a6330"/><path d="M-8 -85a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v31h-16z" fill="#c23a2e" stroke="#8a6330"/></g></g><path d="M58 222a92 20 0 0 0 184 0l-10 218a82 18 0 0 1-164 0z" fill="{{ART_GROUND}}" stroke="#dcb66c" stroke-width="2"/><path d="M59.500 254a90.500 20 0 0 0 181 0M67.500 424a82.500 18 0 0 0 165 0" fill="none" stroke="#dcb66c" stroke-width="2"/><image class="goat" x="80" y="272" width="140" height="153"/></g></svg></button>
+  <p id="or" aria-live="polite"></p>
+</section>
+
 <section id="reveal" hidden>
   <div class="top"><p class="badge">2027 FIRE GOAT // LUCK FORECAST</p><button type="button" class="text recent">Recent pulls</button></div>
   <div class="stage">
   <div class="back"></div>
   <div class="card">
-    <div class="banner"><img src="{{ART}}" alt=""><p id="born"></p></div>
+    <div class="banner"><svg viewBox="0 0 759 508" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><image class="goat" width="759" height="828"/></svg><p id="born"></p></div>
     <div class="head"><h1 id="who" tabindex="-1"></h1><p class="tag" id="tag"></p></div>
     <div class="year">
       <p id="vibe"></p>
@@ -186,7 +200,7 @@ button.switch{text-decoration:none;gap:8px}
     </div>
   </div>
   <div class="answer"><h2 id="asked"></h2><p class="verdict" id="verdict" tabindex="-1"></p></div>
-  <div class="front" aria-hidden="true"><div class="pocket"></div><div class="flap"><img src="{{ART}}" alt=""></div></div>
+  <div class="front" aria-hidden="true"><div class="pocket"></div></div>
   </div>
   <div class="acts">
     <button type="button" id="again">Try Another Wish</button>
@@ -266,6 +280,8 @@ function forecast(date, wish) {
 // ---------- page ----------
 
 const $ = (id) => document.getElementById(id);
+// One picture in the file, shown in several places.
+for (const i of document.querySelectorAll('.goat')) i.setAttribute('href', document.querySelector('.art img').src);
 const ideas = ['Win the lottery', 'Get a raise without working harder', 'Finally keep a plant alive', 'Reply to one text on time', 'Become a morning person', 'Open the mystery drawer'];
 let idea = 0;
 const nextIdea = () => { idea = (idea + 1) % ideas.length; $('wish').placeholder = ideas[idea]; };
@@ -375,6 +391,7 @@ function show(f) {
   lastWho = f.verdict.tone === 'dry' ? f.who : '';
   $('save').hidden = f.verdict.tone === 'crisis';
   $('ask').hidden = true;
+  $('shake').hidden = true;
   $('reveal').hidden = false;
   scrollTo(0, 0);
   $(f.verdict.tone === 'crisis' ? 'verdict' : 'who').focus({ preventScroll: true });
@@ -398,8 +415,88 @@ $('ask').addEventListener('submit', (e) => {
   document.activeElement.blur(); // puts the phone keyboard away
   const f = forecast(date, wish);
   remember(f);
-  show(f);
+  // The same person's next wish, and any serious one, go straight to the card.
+  if (f.verdict.tone !== 'dry' || f.who === lastWho) show(f); else shakeFor(f);
 });
+
+// ---------- the fortune sticks ----------
+// Shake the phone, or tap the cup: every motion needs a way to do it without moving.
+
+let shaking = null;
+
+async function shakeFor(f) {
+  const s = shaking = { f, done: 0, force: 0, last: null, when: 0 };
+  $('ask').hidden = true;
+  $('shake').hidden = false;
+  scrollTo(0, 0);
+  $('how').focus({ preventScroll: true });
+  for (const el of document.querySelectorAll('#cup, .stick')) el.removeAttribute('style');
+  const tapOnly = () => { $('how').textContent = 'Think of your wish and tap the cup'; $('or').textContent = ''; };
+  tapOnly();
+  if (still.matches) return;
+  requestAnimationFrame(rattle);
+  if (!window.DeviceMotionEvent || !matchMedia('(pointer: coarse)').matches) return;
+  try {
+    // An iPhone asks its owner first, and only in answer to a tap.
+    if (DeviceMotionEvent.requestPermission && await DeviceMotionEvent.requestPermission() !== 'granted') return;
+  } catch { return; }
+  if (shaking !== s) return;
+  addEventListener('devicemotion', feel);
+  $('how').textContent = 'Think of your wish and shake';
+  $('or').textContent = 'Shake the phone, or tap the cup.';
+}
+
+function feel(e) {
+  const a = e.accelerationIncludingGravity;
+  if (!shaking || !a || a.x === null) return;
+  const s = shaking;
+  const now = performance.now();
+  if (s.last && now - s.when < 40) return; // the same feel at any sensor speed
+  if (s.last) {
+    const jolt = Math.hypot(a.x - s.last.x, a.y - s.last.y, a.z - s.last.z);
+    if (jolt > 7) stir(Math.min(jolt / 25, 1), 0.035); // about 1.5 seconds of real shaking
+  }
+  s.last = { x: a.x, y: a.y, z: a.z };
+  s.when = now;
+}
+
+function stir(force, progress) {
+  const s = shaking;
+  if (!s || s.done >= 1) return;
+  s.force = Math.max(s.force, force);
+  s.done += progress;
+  if (s.done >= 1) popOut(s);
+}
+
+function rattle(t) {
+  const s = shaking;
+  if (!s || s.done >= 1) return;
+  s.force *= 0.93;
+  $('cup').style.transform = `rotate(${Math.sin(t / 38) * 7 * s.force}deg)`;
+  document.querySelectorAll('.stick').forEach((el, i) => {
+    const lift = el.id === 'lucky' ? s.done * 60 : 0; // the lucky one creeps up as you go
+    el.style.transform = `translateY(${-lift - Math.abs(Math.sin(t / 45 + i * 1.9)) * 24 * s.force}px)`;
+  });
+  requestAnimationFrame(rattle);
+}
+
+async function popOut(s) {
+  removeEventListener('devicemotion', feel);
+  $('cup').style.transform = '';
+  if (!still.matches) {
+    const from = $('lucky').style.transform || 'none';
+    const pop = $('lucky').animate([{ transform: from }, { transform: 'translateY(-150px)', offset: 0.45, easing: 'ease-out' }, { transform: 'translateY(-132px)' }, { transform: 'translateY(-132px)' }],
+      { duration: 850, easing: 'cubic-bezier(.05,.7,.1,1)', fill: 'forwards' });
+    // The card comes even if the browser has paused its animations.
+    await Promise.race([pop.finished, new Promise((done) => setTimeout(done, 1100))]);
+  }
+  if (shaking !== s) return;
+  shaking = null;
+  show(s.f);
+  $('lucky').getAnimations().forEach((a) => a.cancel());
+}
+
+$('tap').addEventListener('click', () => stir(1, still.matches ? 1 : 0.25));
 
 $('reveal').addEventListener('pointerdown', () => $('reveal').getAnimations({ subtree: true }).forEach((a) => a.finish()));
 
@@ -467,8 +564,10 @@ async function draw(f) {
   box(color('art'), 66, 92, 948, art - 92);
   const img = document.querySelector('.art img');
   await img.decode();
-  const size = Math.min(900, art - 130);
-  c.drawImage(img, (1080 - size) / 2, art - size - 14, size, size);
+  const tall = art - 92 - 24; // head and horns, standing on the card's edge
+  const cut = img.naturalHeight * 508 / 828;
+  const wide = tall * img.naturalWidth / cut;
+  c.drawImage(img, 0, 0, img.naturalWidth, cut, (1080 - wide) / 2, art - tall, wide, tall);
   if (shown) {
     font(700, 44);
     box(color('ground'), 66, art - 76, L - 66 + c.measureText(f.born).width + 36, 77);
