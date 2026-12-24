@@ -17,8 +17,8 @@ const html = build();
 
 // The logic is tested as the page runs it: the script up to the page section.
 const logic = html.slice(html.indexOf('<script>') + 8, html.indexOf('// ---------- page'));
-const page = vm.runInNewContext(`${logic}\n({ dayMaster, verdictFor, forecast, monthDay, calendarFile, languageOf, TEXT, setLang: (l) => { lang = l; } })`);
-const bucket = (w) => page.verdictFor(w).bucket;
+const page = vm.runInNewContext(`${logic}\n({ dayMaster, bucketFor, pull, read, monthDay, calendarFile, languageOf, TEXT, setLang: (l) => { lang = l; } })`);
+const bucket = (w) => page.bucketFor(w);
 // Ten dates in a row cover all ten Day Masters. No real person's birthday.
 const DATES = Array.from({ length: 10 }, (_, i) => `2000-01-${String(i + 1).padStart(2, '0')}`);
 const SAMPLES = ['Win the lottery', 'Find love', 'Get a raise without working harder', 'Take a real vacation', 'Finally keep a plant alive'];
@@ -53,7 +53,8 @@ test('ten Day Masters, named right and tagged by how Ding (Yin Fire) meets each 
   for (const [stem, m] of Object.entries(matrix)) {
     assert.equal(m.day_master, want[stem][0]);
     assert.match(m.element_note, want[stem][1], stem);
-    assert.ok(m.vibe && m.green_light, stem);
+    assert.ok(m.green_light && m.image, stem);
+    assert.equal(new Set(m.vibe).size, 3, stem);
   }
 });
 
@@ -90,7 +91,10 @@ test('both Chinese versions have every line, and the phone picks the script', ()
   for (const [name, zh] of Object.entries({ hant, hans })) {
     assert.deepEqual(Object.keys(zh.ui), Object.keys(en.ui), name);
     assert.deepEqual(Object.keys(zh.matrix), Object.keys(matrix), name);
-    for (const m of Object.values(zh.matrix)) for (const key of Object.keys(matrix.甲)) assert.ok(m[key], `${name} ${key}`);
+    for (const m of Object.values(zh.matrix)) {
+      for (const key of Object.keys(matrix.甲)) assert.ok(m[key], `${name} ${key}`);
+      assert.equal(new Set(m.vibe).size, 3, name);
+    }
     assert.deepEqual(Object.keys(zh.verdicts), wishes.buckets.map((b) => b.id), name);
     assert.equal(new Set(zh.fallback).size, 15, name);
     for (const b of wishes.buckets) assert.equal([].concat(zh.verdicts[b.id]).length, [].concat(b.verdict).length, `${name} ${b.id}`);
@@ -98,27 +102,40 @@ test('both Chinese versions have every line, and the phone picks the script', ()
   }
   for (const [tag, want] of Object.entries({ 'en-US': 'en', '': 'en', 'es-MX': 'en', 'zh-TW': 'zh-Hant', 'zh-HK': 'zh-Hant', 'zh-Hant-US': 'zh-Hant', 'zh-CN': 'zh-Hans', 'zh-Hans-HK': 'zh-Hans', zh: 'zh-Hans' }))
     assert.equal(page.languageOf(tag), want, tag);
+  // The same pull reads the same line in every language.
+  const p = page.pull('2000-01-01', 'gloves');
   page.setLang('zh-Hant');
-  const f = page.forecast('2000-01-01', 'gloves');
+  const f = page.read(p);
   page.setLang('en');
-  assert.ok(hant.fallback.includes(f.verdict.text));
+  assert.equal(f.verdict.text, hant.fallback[p.line]);
+  assert.equal(page.read(p).verdict.text, wishes.fallback[p.line]);
   assert.match(f.who, /火羊年/);
-  assert.equal(f.master, page.forecast('2000-01-01', 'gloves').master, 'a pull is kept the same way in every language');
+  assert.equal(f.master, page.read(p).master, 'a pull is kept the same way in every language');
 });
 
-test('luck picks the line, from the right pile, and never the same one twice running', () => {
+test('luck picks every line, from the right pile, and never the same one twice running', () => {
   assert.equal(new Set(wishes.fallback).size, 15);
+  assert.equal(wishes.fallback_luck.length, 15);
   const piles = { plants: wishes.fallback, ...Object.fromEntries(['money', 'travel', 'career', 'marriage', 'love'].map((id) => [id, wishes.buckets.find((b) => b.id === id).verdict])) };
   for (const [wish, pile] of Object.entries(piles)) {
-    assert.deepEqual(pile.map((_, i) => page.verdictFor(wish, (i + 0.5) / pile.length).text), pile, wish);
-    assert.equal(page.verdictFor(wish, 0.9999999).text, pile[pile.length - 1]);
-    for (let i = 0; i < 200; i += 1) assert.notEqual(page.forecast('2000-01-01', wish, pile[0]).verdict.text, pile[0]);
+    const seen = { line: new Set(), move: new Set(), vibe: new Set() };
+    let p = null;
+    for (let i = 0; i < 600; i += 1) {
+      const next = page.pull('2000-01-01', wish, p);
+      for (const key of Object.keys(seen)) { if (p) assert.notEqual(next[key], p[key], key); seen[key].add(next[key]); }
+      const f = page.read(next);
+      assert.equal(f.verdict.text, pile[next.line]);
+      assert.match(f.verdict.grade, /^(Yes|Maybe|Not yet)$/);
+      p = next;
+    }
+    assert.deepEqual([seen.line.size, seen.move.size, seen.vibe.size], [pile.length, 10, 3], wish);
   }
-  // Serious wishes are never left to luck.
-  for (const [wish, tone] of [['beat cancer', 'gentle'], ['I want to die', 'crisis']]) for (const luck of [0, 0.5, 0.99]) {
-    const v = page.verdictFor(wish, luck);
-    assert.equal(v.tone, tone);
-    assert.equal(v.text, wishes.buckets.find((b) => b.id === tone).verdict);
+  // Serious wishes are never left to luck, and never graded.
+  for (const [wish, tone] of [['beat cancer', 'gentle'], ['I want to die', 'crisis']]) for (let i = 0; i < 20; i += 1) {
+    const { verdict } = page.read(page.pull('2000-01-01', wish));
+    assert.equal(verdict.tone, tone);
+    assert.equal(verdict.text, wishes.buckets.find((b) => b.id === tone).verdict);
+    assert.equal(verdict.grade, '');
   }
 });
 
@@ -148,11 +165,18 @@ test('all ten Day Masters and five wishes render in three languages without an e
   const check = `<script>(async () => {
     const log = window.problems; let shown = 0;
     try {
-      for (const l of Object.keys(TEXT)) { $('lang').value = l; $('lang').dispatchEvent(new Event('change')); for (const d of ${JSON.stringify(DATES)}) for (const w of ${JSON.stringify(SAMPLES)}) {
-        $('birthday').value = d; $('wish').value = w; $('ask').requestSubmit(); if (!$('shake').hidden) { shaking = null; show(forecast(d, w)); }
+      for (const l of Object.keys(TEXT)) { const pick = document.querySelector('.lang'); pick.value = l; pick.dispatchEvent(new Event('change')); for (const d of ${JSON.stringify(DATES)}) for (const w of ${JSON.stringify(SAMPLES)}) {
+        $('birthday').value = d; $('birthday').dispatchEvent(new Event('input')); $('wish').value = w; $('ask').requestSubmit(); if (!$('shake').hidden) { shaking = null; show(read(pull(d, w))); }
         const f = last;
-        for (const [id, text] of [['who', f.who], ['tag', f.tag], ['vibe', f.vibe], ['move', f.move], ['verdict', f.verdict.text]])
+        if (!$('picked').textContent.includes('2000') || $('picked').textContent === t('pick')) log.push('picked ' + d);
+        for (const [id, text] of [['who', f.who], ['tag', f.tag], ['image', f.image], ['vibe', f.vibe], ['grade', f.verdict.grade], ['move', f.move], ['verdict', f.verdict.text]])
           if (!text || $(id).textContent !== text || !$(id).offsetHeight) log.push(id + ' ' + d + ' ' + w);
+        // Switching language on the card keeps the pull and changes the words.
+        const card = document.querySelectorAll('.lang')[1]; const other = l === 'en' ? 'zh-Hant' : 'en';
+        card.value = other; card.dispatchEvent(new Event('change'));
+        if ($('vibe').textContent === f.vibe) log.push('card language ' + l);
+        card.value = l; card.dispatchEvent(new Event('change'));
+        if ($('vibe').textContent !== f.vibe || $('verdict').textContent !== f.verdict.text) log.push('card kept ' + l);
         shown += 1; $('again').click();
         if ($('birthday').value !== d || $('wish').value !== '') log.push('reset ' + d);
       } }
@@ -162,7 +186,7 @@ test('all ten Day Masters and five wishes render in three languages without an e
       for (let i = 0; i < 6; i += 1) $('tap').click();
       for (let i = 0; i < 60 && $('reveal').hidden; i += 1) await new Promise((r) => setTimeout(r, 50));
       if ($('reveal').hidden || !$('shake').hidden || $('verdict').textContent !== last.verdict.text || !(TEXT[lang].fallback || WISHES.fallback).includes(last.verdict.text)) log.push('no card after the cup');
-      const png = await draw(forecast('2000-01-01', 'Win the lottery'));
+      const png = await draw(read(pull('2000-01-01', 'Win the lottery')));
       if (!png || png.size < 10000) log.push('no picture');
     } catch (e) { log.push(String(e)); }
     document.title = 'checked ' + shown + ' ' + JSON.stringify(log);
