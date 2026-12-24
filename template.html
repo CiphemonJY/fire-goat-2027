@@ -662,32 +662,40 @@ let shaking = null;
 // Each push lifts the lucky stick by a random amount. This is only the show: the answer is already drawn.
 const between = (low, high) => low + Math.random() * (high - low);
 
-async function shakeFor(f) {
+function shakeFor(f) {
   const s = shaking = { f, done: 0, lift: 0, force: 0, last: null, when: 0 };
   $('ask').hidden = true;
   $('shake').hidden = false;
   scrollTo(0, 0);
   $('how').focus({ preventScroll: true });
   for (const el of document.querySelectorAll('#cup, .stick')) el.removeAttribute('style');
-  const tapOnly = () => { $('how').textContent = t('tap'); $('or').textContent = ''; };
-  tapOnly();
-  if (still.matches) return;
-  requestAnimationFrame(rattle);
-  if (!window.DeviceMotionEvent || !matchMedia('(pointer: coarse)').matches) return;
-  try {
-    // An iPhone asks its owner first, and only in answer to a tap.
-    if (DeviceMotionEvent.requestPermission && await DeviceMotionEvent.requestPermission() !== 'granted') return;
-  } catch { return; }
-  if (shaking !== s) return;
-  addEventListener('devicemotion', feel);
-  $('how').textContent = t('shake');
-  $('or').textContent = t('either');
+  $('how').textContent = t('tap');
+  $('or').textContent = '';
+  if (!still.matches) requestAnimationFrame(rattle);
+  listen(s);
+}
+
+/** Starts listening for a shake. An iPhone asks its owner first, and only in answer to a tap. */
+async function listen(s) {
+  if (!window.DeviceMotionEvent) return;
+  if (DeviceMotionEvent.requestPermission) {
+    let answer;
+    try { answer = await DeviceMotionEvent.requestPermission(); } catch { return; } // the next tap on the cup asks again
+    s.answered = true;
+    if (shaking !== s) return;
+    if (answer !== 'granted') { $('or').textContent = t('off'); return; }
+  }
+  if (shaking === s && s.done < 1) addEventListener('devicemotion', feel);
 }
 
 function feel(e) {
   const a = e.accelerationIncludingGravity;
-  if (!shaking || !a || a.x === null) return;
   const s = shaking;
+  if (!s || !a || a.x === null) return;
+  if (!s.last) { // the first real reading: this phone can feel a shake, so say so now and not before
+    $('how').textContent = t('shake');
+    $('or').textContent = t('either');
+  }
   const now = performance.now();
   if (s.last && now - s.when < 40) return; // the same feel at any sensor speed
   if (s.last) {
@@ -735,7 +743,10 @@ async function popOut(s) {
   $('lucky').getAnimations().forEach((a) => a.cancel());
 }
 
-$('tap').addEventListener('click', () => stir(1, still.matches ? 1 : between(0.17, 0.45)));
+$('tap').addEventListener('click', () => {
+  if (shaking && !shaking.last && !shaking.answered) listen(shaking);
+  stir(1, still.matches ? 1 : between(0.17, 0.45));
+});
 
 $('reveal').addEventListener('pointerdown', () => $('reveal').getAnimations({ subtree: true }).forEach((a) => a.finish()));
 

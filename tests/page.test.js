@@ -264,6 +264,22 @@ const chrome = [process.env.CHROME, '/usr/bin/google-chrome', '/usr/bin/chromium
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', 'C:/Program Files/Google/Chrome/Application/chrome.exe',
 ].find((p) => p && fs.existsSync(p));
 
+/** Runs `check` inside the built page and gives back the title it leaves. */
+function inBrowser(check) {
+  const watch = `<script>const Real = Date; Date = class extends Real { constructor(...a) { super(...(a.length ? a : ['2026-12-24T12:00:00'])); } }; window.problems = []; addEventListener('error', (e) => problems.push(e.message)); addEventListener('unhandledrejection', (e) => problems.push(String(e.reason)));
+    console.error = (...a) => problems.push(a.join(' '));</script><style>`;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lny-'));
+  try {
+    const file = path.join(dir, 'page.html');
+    fs.writeFileSync(file, html.replace('<style>', () => watch).replace('</body>', () => check));
+    const r = spawnSync(chrome, ['--headless', '--no-sandbox', '--disable-gpu', `--user-data-dir=${dir}/profile`,
+      '--virtual-time-budget=20000', '--dump-dom', pathToFileURL(file).href], { encoding: 'utf8', timeout: 60000, maxBuffer: 1e7 });
+    return (/<title>(.*?)<\/title>/.exec(r.stdout) || [])[1];
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
+  }
+}
+
 test('all ten Day Masters and five wishes render in three languages without an error', { skip: chrome ? false : 'no Chrome found; set CHROME' }, () => {
   const check = `<script>(async () => {
     const log = window.problems; let shown = 0;
@@ -308,16 +324,37 @@ test('all ten Day Masters and five wishes render in three languages without an e
     } catch (e) { log.push(String(e)); }
     document.title = 'checked ' + shown + ' ' + JSON.stringify(log);
   })();</script></body>`;
-  const watch = `<script>const Real = Date; Date = class extends Real { constructor(...a) { super(...(a.length ? a : ['2026-12-24T12:00:00'])); } }; window.problems = []; addEventListener('error', (e) => problems.push(e.message)); addEventListener('unhandledrejection', (e) => problems.push(String(e.reason)));
-    console.error = (...a) => problems.push(a.join(' '));</script><style>`;
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lny-'));
-  try {
-    const file = path.join(dir, 'page.html');
-    fs.writeFileSync(file, html.replace('<style>', () => watch).replace('</body>', () => check));
-    const r = spawnSync(chrome, ['--headless', '--no-sandbox', '--disable-gpu', `--user-data-dir=${dir}/profile`,
-      '--virtual-time-budget=20000', '--dump-dom', pathToFileURL(file).href], { encoding: 'utf8', timeout: 60000, maxBuffer: 1e7 });
-    assert.equal((/<title>(.*?)<\/title>/.exec(r.stdout) || [])[1], 'checked 150 []', r.stderr);
-  } finally {
-    fs.rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
-  }
+  assert.equal(inBrowser(check), 'checked 150 []');
+});
+
+test('the cup listens for a shake, and says so when it cannot', { skip: chrome ? false : 'no Chrome found; set CHROME' }, () => {
+  const check = `<script>(async () => {
+    const log = window.problems;
+    try {
+      // Shaking: "shake" is only promised once the phone reports movement, and a refusal says so.
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      const real = performance.now.bind(performance); let clock = 0;
+      const move = (x) => { clock += 45; performance.now = () => clock; const e = new Event('devicemotion'); e.accelerationIncludingGravity = { x, y: 0, z: 9.8 }; dispatchEvent(e); performance.now = real; };
+      for (const answer of [null, 'granted', 'denied', 'too soon']) {
+        let asks = 0;
+        DeviceMotionEvent.requestPermission = answer && (async () => { asks += 1; if (answer === 'too soon' && asks === 1) throw new Error('no tap'); return answer === 'denied' ? 'denied' : 'granted'; });
+        $('reveal').hidden = true;
+        shakeFor(read(pull('2000-01-01', 'Learn to surf')));
+        await wait(10);
+        if ($('how').textContent !== t('tap')) log.push('promised a shake: ' + answer);
+        if (answer === 'too soon') { $('tap').click(); await wait(10); }
+        const before = shaking.done;
+        for (let i = 0; i < 20; i += 1) move(Math.sin(i) * 2); // carried, not shaken
+        if (shaking.done !== before) log.push('too easy: ' + answer);
+        const words = answer === 'denied' ? [t('tap'), t('off')] : [t('shake'), t('either')];
+        if ($('how').textContent !== words[0] || $('or').textContent !== words[1]) log.push('shake words: ' + answer);
+        for (let i = 0; i < 250; i += 1) move(i % 2 ? 9 : -9);
+        if (answer === 'denied') { if (shaking.done) log.push('felt without leave'); for (let i = 0; i < 6; i += 1) $('tap').click(); }
+        for (let i = 0; i < 60 && $('reveal').hidden; i += 1) await wait(50);
+        if ($('reveal').hidden) log.push('no card after a shake: ' + answer);
+      }
+    } catch (e) { log.push(String(e)); }
+    document.title = 'checked ' + JSON.stringify(log);
+  })();</script></body>`;
+  assert.equal(inBrowser(check), 'checked []');
 });
