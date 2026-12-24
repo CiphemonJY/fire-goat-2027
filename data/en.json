@@ -13,6 +13,7 @@
     "shake": "Think of your wish and shake",
     "tap": "Think of your wish and tap the cup",
     "either": "Shake the phone, or tap the cup.",
+    "off": "Motion is off for this page, so tap the cup.",
     "cup": "Shake the cup of fortune sticks",
     "who": "{master} × {year} {name}",
     "image": "Your {year}: you're {image}",
