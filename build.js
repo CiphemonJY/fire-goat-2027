@@ -1,21 +1,26 @@
 #!/usr/bin/env node
 'use strict';
 /* Builds index.html, one file that works offline, from template.html,
- * data/lny2027_matrix.json, data/wish_verdicts.json and fonts/. */
+ * data/lny2027_matrix.json, data/wish_verdicts.json, data/art.json and fonts/. */
 const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = __dirname;
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const TYPES = { '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
+const image = (f) => `data:${TYPES[path.extname(f)]};base64,${fs.readFileSync(path.resolve(ROOT, f)).toString('base64')}`;
 const font = (f) => `data:font/woff2;base64,${fs.readFileSync(path.join(ROOT, 'fonts', f)).toString('base64')}`;
 // "<" is escaped so no line of text can close the script tag.
 const json = (f) => JSON.stringify(JSON.parse(read(f)), null, 1).replace(/</g, '\\u003c');
 
-function build() {
+/** `art` is { file, ground, alt }. `ground` is the picture's own flat background color. */
+function build(art = JSON.parse(read('data/art.json'))) {
   const parts = {
     FONT_400: font('text-400.woff2'),
     FONT_700: font('text-700.woff2'),
-    FONT_STEMS: font('stems-branches.woff2'),
+    ART: image(art.file),
+    ART_GROUND: art.ground,
+    ART_ALT: art.alt,
     MATRIX: json('data/lny2027_matrix.json'),
     WISHES: json('data/wish_verdicts.json'),
   };

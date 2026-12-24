@@ -21,6 +21,6 @@ npm run build
 npm test
 ```
 
-Checked against [lunar-javascript](https://github.com/6tail/lunar-javascript) (MIT). Fonts: Zen Kaku Gothic New and Noto Serif SC (SIL OFL). Code: MIT.
+Checked against [lunar-javascript](https://github.com/6tail/lunar-javascript) (MIT). Fonts: Zen Kaku Gothic New (SIL OFL). Code: MIT.
 
 Made by [CiphemonJY](https://github.com/CiphemonJY).
