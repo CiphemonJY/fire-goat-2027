@@ -4,33 +4,75 @@
       "id": "crisis",
       "tone": "crisis",
       "pattern": "\\b(suicid(e|al)|kill(ing)? myself|end(ing)? (my life|it all)|(want|wish|like) to die|(hurt|harm)(ing)? myself|self[- ]?harm|not wake up|wish i (was|were) dead)\\b",
+      "chinese": "自[杀殺残殘]|[轻輕]生|不想活|活不下去|想死|去死|[寻尋]死|[伤傷]害自己|[结結]束(自己的?)?生命|(不要|不想)再?醒|一了百了|死了算了|割腕",
       "verdict": "This one is bigger than a card. Please tell someone near you tonight. In the US you can call or text 988 at any hour. Elsewhere, findahelpline.com lists local lines."
     },
     {
       "id": "gentle",
       "tone": "gentle",
       "pattern": "\\b(cancer|chemo|tumou?r|illness|sick|disease|surgery|hospital|remission|recover(y|s|ed)?|get(s)? better soon|pregnan(t|cy)|ivf|fertility|miscarriage|(have|having|for) (a|another) (baby|child|kid)|died|dead|death|passed away|grief|grieving|funeral|divorced?|save my marriage|depress(ed|ion)|anxiety|panic attacks?|sober|sobriety|stop drinking|quit drinking|addict(ion|ed)?|rehab|abuse|evict(ed|ion)|homeless|deport(ed|ation)|custody)\\b",
+      "chinese": "癌|化[疗療]|[肿腫]瘤|白血病|中[风風]|生病|疾病|[绝絕重]症|重病|病(好|情|人|[愈癒])|的病|手[术術]|[医醫]院|住院|康[复復]|痊[愈癒]|健康|平安|[怀懷]孕|[怀懷]上|[试試]管|不孕|流[产產]|求子|[生有][个個]?(孩子|小孩|[宝寶]|[儿兒]子|女[儿兒])|[去过過离離]世|死了|[葬丧喪][礼禮]|悲[伤傷]|[离離]婚|挽[回救]婚姻|失[恋戀]|分手|[忧憂抑][郁鬱]|焦[虑慮]|恐慌|戒[酒毒赌賭]|成[瘾癮]|家暴|虐待|[无無]家可[归歸]|[遣驱驅](返|逐)|[监監抚撫][护護养養][权權]",
       "verdict": "No punchline for this one. Hoping 2027 is gentle with it, and with you."
     },
     {
       "id": "money",
       "pattern": "\\b(money|lott(o|ery)|jackpot|powerball|mega ?millions|rich(er)?|wealth(y)?|(m|b)illion(aire|s)?|cash|crypto|bitcoin|casino)\\b",
-      "verdict": "Buy one lottery ticket and stop. Statistically, that's the peak."
+      "chinese": "彩票|[乐樂]透|中[大头頭]?[奖獎]|六合彩|[发發][财財]|暴富|致富|有[钱錢]|[赚賺].{0,3}[钱錢]|很多[钱錢]|富[翁豪婆]|[财財](富|神|[运運]|[务務]自由)|比特[币幣]|加密[货貨][币幣]|股票|[赌賭][场場]",
+      "verdict": [
+        "Buy one lottery ticket and stop. Statistically, that's the peak.",
+        "Check your coat pockets first. That's the most reliable income on this chart.",
+        "The jackpot is unconfirmed. A small refund looks promising.",
+        "The Goat suggests cancelling the gym you don't go to. That's your jackpot.",
+        "Possible. Until then, dress like it already happened."
+      ]
     },
     {
       "id": "travel",
       "pattern": "\\b(travel(l?ing)?|vacations?|holiday|trips?|flights?|passport|backpacking|cruise|road ?trip|(visit|go to|move to) (japan|tokyo|italy|paris|europe|hawaii|mexico|korea|thailand|bali|spain|greece))\\b",
-      "verdict": "Book the flight before you check your calendar. Future-you will figure it out."
+      "chinese": "旅[行游遊]|[机機]票|度假|出[国國]|[护護]照|[邮郵][轮輪]|自[驾駕]|背包客|[环環][游遊岛島]|[去到].{0,3}(日本|[东東]京|大阪|北海道|[韩韓][国國]|首[尔爾]|泰[国國]|[欧歐]洲|巴黎|[义義]大利|意大利|冰[岛島]|夏威夷|[台臺][湾灣]|西班牙|希[腊臘]|巴厘|峇里)",
+      "verdict": [
+        "Book the flight before you check your calendar. Future-you will figure it out.",
+        "Go. Pack half of what you planned. You'll wear the same two shirts anyway.",
+        "Approved. The group chat that's been planning this since 2023 need not be told.",
+        "Pick the place you can't pronounce. Learn to say thank you on the plane.",
+        "Take the window seat. Ignore one email per hour of flight."
+      ]
     },
     {
       "id": "career",
       "pattern": "\\b(careers?|jobs?|promot(ed|ion)|(a|big|pay|get) raise|boss|coworkers?|new role|interviews?|hired|salary|quit work|at work)\\b",
-      "verdict": "Automate the boring part first, then act very busy."
+      "chinese": "工作|加薪|[涨漲][薪工]|升[职職迁遷]|老[板闆]|同事|面[试試]|[辞辭离離][职職]|跳槽|事[业業]|年[终終]|[职職][场場]",
+      "verdict": [
+        "Automate the boring part first, then act very busy.",
+        "Ask on a Thursday. By Friday, everyone wants you to leave happy.",
+        "Say you'll follow up, then actually follow up. Nobody will be ready.",
+        "Promising. First, rename the file that says final_v7.",
+        "Decline one meeting this week. Nobody will notice, which tells you something."
+      ]
+    },
+    {
+      "id": "marriage",
+      "pattern": "\\b((a|the|rich|find|finding|new|future) (husband|wife|spouse)|marr(y|ied|iage)|wedding|engaged|soul ?mates?|life partner|settle down)\\b",
+      "chinese": "[结結]婚|[嫁娶]|(找|有|[个個]).{0,3}老[公婆]|婚[礼禮]|另一半|[终終]身大事|[对對]象",
+      "verdict": [
+        "Tell your aunties. They've had a list ready since 2019.",
+        "Good wish. Start with someone who laughs at the same wrong moments.",
+        "Approved. Be the one who texts back first. It's rarer than you think.",
+        "Look for someone who argues fairly and shares the fries.",
+        "Possible. Say yes to your friends' dinners. That's where the good ones hide."
+      ]
     },
     {
       "id": "love",
-      "pattern": "\\b(find(ing)? love|fall(ing)? in love|true love|love life|^love$|dating|(a|first|second|third|hot|go on) dates?|date (more|someone|again)|girlfriend|boyfriend|soul ?mate|(a|rich|find|new) (husband|wife)|marr(y|ied|iage)|wedding|engaged|crush|romance|relationship|tinder|hinge)\\b",
-      "verdict": "Your chart says stop overthinking the text and just pick a bar."
+      "pattern": "\\b(find(ing)? love|fall(ing)? in love|true love|love life|^love$|dating|(a|first|second|third|hot|go on) dates?|date (more|someone|again)|girlfriend|boyfriend|crush|romance|relationship|tinder|hinge)\\b",
+      "chinese": "[恋戀]|[脱脫][单單]|桃花|[男女](朋)?友|[约約][会會]|真[爱愛]|[爱愛]情|[暧曖]昧|[告表]白|相[亲親]",
+      "verdict": [
+        "Your chart says stop overthinking the text and just pick a bar.",
+        "Likely. Put the phone down so they can find you.",
+        "Just ask. The worst answer is still shorter than your drafts folder.",
+        "The Goat likes your odds. Order the food you actually want.",
+        "Wear the good shoes. Leave the opening line at home."
+      ]
     }
   ],
   "fallback": [

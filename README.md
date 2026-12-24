@@ -6,16 +6,18 @@ Your birthday, one wish, and a straight answer from the Year of the Fire Goat, w
 
 Type a birthday and a wish, then shake your phone like a cup of fortune sticks until one pops out, or tap the cup. Your card slides out of a red envelope.
 
-Your birthday gives your Day Master, one of ten in a BaZi birth chart. The card says how it gets along with 2027, hands you one lucky move, and reviews your wish.
+Your birthday gives your Day Master, one of ten in a BaZi birth chart. The card says how it gets along with 2027 and hands you one lucky move. The stick you shake out reviews your wish, and like a real one, it's luck.
 
 - **It's for fun.** It doesn't predict anything about your health, money or future.
 - **It stays on your phone.** The page makes no network calls. Recent pulls are kept on that phone, without the birth year, until you delete them.
-- **No AI at runtime.** The same birthday and wish always get the same answer.
+- **No AI at runtime.** Every line is already in the page. The birthday sets your card and luck picks the verdict.
+- **English, 繁體中文 and 简体中文.** It starts in your phone's language and remembers if you switch.
+- **Serious wishes aren't a joke.** A wish about illness, loss or harm always gets a kind line, never a random one.
 - **No birth time needed.** The day turns at midnight here. Some schools turn it at 11 PM, so a late-night birth may differ.
 
 ## Change the jokes
 
-They are in `data/`. Then:
+They are in `data/`: the two tables for English, and one file for each Chinese version. Then:
 
 ```
 npm install

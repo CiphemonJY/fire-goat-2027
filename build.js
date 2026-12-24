@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 /* Builds index.html, one file that works offline, from template.html,
- * data/lny2027_matrix.json, data/wish_verdicts.json, data/art.json and fonts/. */
+ * the tables in data/ and fonts/. */
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -13,16 +13,18 @@ const font = (f) => `data:font/woff2;base64,${fs.readFileSync(path.join(ROOT, 'f
 // "<" is escaped so no line of text can close the script tag.
 const json = (f) => JSON.stringify(JSON.parse(read(f)), null, 1).replace(/</g, '\\u003c');
 
-/** `art` is { file, ground, alt }. `ground` is the picture's own flat background color. */
+/** `art` is { file, ground }. `ground` is the picture's own flat background color. */
 function build(art = JSON.parse(read('data/art.json'))) {
   const parts = {
     FONT_400: font('text-400.woff2'),
     FONT_700: font('text-700.woff2'),
     ART: image(art.file),
     ART_GROUND: art.ground,
-    ART_ALT: art.alt,
     MATRIX: json('data/lny2027_matrix.json'),
     WISHES: json('data/wish_verdicts.json'),
+    EN: json('data/en.json'),
+    HANT: json('data/zh-Hant.json'),
+    HANS: json('data/zh-Hans.json'),
   };
   return read('template.html').replace(/\{\{(\w+)\}\}/g, (_, k) => parts[k]);
 }
